@@ -18,6 +18,8 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
 	public DbSet<Recipe> Recipes => Set<Recipe>();
 	public DbSet<RecipeIngredient> RecipeIngredients => Set<RecipeIngredient>();
 	public DbSet<RecipeStep> RecipeSteps => Set<RecipeStep>();
+	public DbSet<HouseholdUtensil> HouseholdUtensils => Set<HouseholdUtensil>();
+	public DbSet<RecipeUtensil> RecipeUtensils => Set<RecipeUtensil>();
 	public DbSet<DataProtectionKey> DataProtectionKeys => Set<DataProtectionKey>();
 
 	/// <summary>

@@ -8,6 +8,10 @@ namespace RecipeApp.Domain.Entities;
 public class Recipe
 {
 	public int Id { get; set; }
+
+	// Stable key of the recipes shipped with the app, null for recipes written by users
+	public string? Code { get; set; }
+
 	public required string Title { get; set; }
 	public string? Description { get; set; }
 	public required string Language { get; set; }
@@ -17,10 +21,11 @@ public class Recipe
 	public int CookTimeMinutes { get; set; }
 	public Difficulty Difficulty { get; set; }
 
-	// Null if the author deleted their account: the recipe stays available
+	// Null for shipped recipes, and if the author deleted their account: the recipe stays available
 	public int? AuthorId { get; set; }
 	public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
 	public List<RecipeIngredient> Ingredients { get; set; } = [];
 	public List<RecipeStep> Steps { get; set; } = [];
+	public List<RecipeUtensil> Utensils { get; set; } = [];
 }

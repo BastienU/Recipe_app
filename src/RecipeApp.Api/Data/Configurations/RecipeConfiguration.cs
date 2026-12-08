@@ -8,6 +8,8 @@ public class RecipeConfiguration : IEntityTypeConfiguration<Recipe>
 {
 	public void Configure(EntityTypeBuilder<Recipe> builder)
 	{
+		builder.Property(r => r.Code).HasMaxLength(60);
+		builder.HasIndex(r => r.Code).IsUnique();
 		builder.Property(r => r.Title).HasMaxLength(150);
 		builder.Property(r => r.Description).HasMaxLength(2000);
 		builder.Property(r => r.Language).HasMaxLength(5);
@@ -54,6 +56,20 @@ public class RecipeStepConfiguration : IEntityTypeConfiguration<RecipeStep>
 		builder.HasOne(s => s.Recipe)
 			.WithMany(r => r.Steps)
 			.HasForeignKey(s => s.RecipeId)
+			.OnDelete(DeleteBehavior.Cascade);
+	}
+}
+
+public class RecipeUtensilConfiguration : IEntityTypeConfiguration<RecipeUtensil>
+{
+	public void Configure(EntityTypeBuilder<RecipeUtensil> builder)
+	{
+		builder.HasKey(u => new { u.RecipeId, u.Utensil });
+		builder.Property(u => u.Utensil).HasConversion<string>().HasMaxLength(30);
+
+		builder.HasOne(u => u.Recipe)
+			.WithMany(r => r.Utensils)
+			.HasForeignKey(u => u.RecipeId)
 			.OnDelete(DeleteBehavior.Cascade);
 	}
 }

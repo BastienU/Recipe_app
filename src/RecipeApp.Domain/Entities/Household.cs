@@ -12,4 +12,5 @@ public class Household
 
 	public List<HouseholdMember> Members { get; set; } = [];
 	public List<StockItem> StockItems { get; set; } = [];
+	public List<HouseholdUtensil> Utensils { get; set; } = [];
 }

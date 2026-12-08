@@ -28,6 +28,7 @@ public static class HouseholdEndpoints
 		member.MapGet("/", GetHousehold);
 		member.MapPost("/invite-code", RegenerateInviteCode);
 		member.MapDelete("/members/me", LeaveHousehold);
+		member.MapPut("/utensils", SetUtensils);
 	}
 
 	/// <summary>
@@ -56,6 +57,9 @@ public static class HouseholdEndpoints
 		var userId = user.GetUserId();
 		var household = new Household { Name = name, InviteCode = await codes.GenerateUniqueAsync() };
 		household.Members.Add(new HouseholdMember { UserId = userId, Role = HouseholdRole.Owner });
+		// Found in almost every kitchen; the owner adjusts the list in the settings
+		household.Utensils.Add(new HouseholdUtensil { Utensil = Utensil.Hob });
+		household.Utensils.Add(new HouseholdUtensil { Utensil = Utensil.Oven });
 		db.Households.Add(household);
 		await db.SaveChangesAsync();
 
@@ -91,7 +95,7 @@ public static class HouseholdEndpoints
 	private static async Task<IResult> GetHousehold(int householdId, ClaimsPrincipal user, AppDbContext db)
 	{
 		var userId = user.GetUserId();
-		var household = await db.Households.FirstAsync(h => h.Id == householdId);
+		var household = await db.Households.Include(h => h.Utensils).FirstAsync(h => h.Id == householdId);
 		var members = await db.HouseholdMembers
 			.Where(m => m.HouseholdId == householdId)
 			.OrderBy(m => m.JoinedAt)
@@ -100,7 +104,8 @@ public static class HouseholdEndpoints
 
 		var isOwner = members.Any(m => m.UserId == userId && m.Role == HouseholdRole.Owner);
 		var memberDtos = members.Select(m => new HouseholdMemberDto(m.Email ?? "", m.Role == HouseholdRole.Owner, m.JoinedAt)).ToList();
-		return Results.Ok(new HouseholdDetailsDto(household.Id, household.Name, isOwner, household.InviteCode, memberDtos));
+		var utensils = household.Utensils.Select(u => u.Utensil.ToString()).OrderBy(u => u).ToList();
+		return Results.Ok(new HouseholdDetailsDto(household.Id, household.Name, isOwner, household.InviteCode, memberDtos, utensils));
 	}
 
 	/// <summary>
@@ -146,6 +151,27 @@ public static class HouseholdEndpoints
 		if (appUser.LastHouseholdId == householdId)
 			appUser.LastHouseholdId = null;
 
+		await db.SaveChangesAsync();
+		return Results.NoContent();
+	}
+
+	/// <summary>
+	/// Replaces the household's utensils. Any member can change them.
+	/// </summary>
+	private static async Task<IResult> SetUtensils(int householdId, SetUtensilsRequest request, AppDbContext db)
+	{
+		var wanted = new List<Utensil>();
+		foreach (var name in request.Utensils ?? [])
+		{
+			if (!Enum.TryParse<Utensil>(name, out var utensil) || !Enum.IsDefined(utensil))
+				return Results.ValidationProblem(new Dictionary<string, string[]> { ["Utensils"] = [$"Unknown utensil {name}."] });
+			wanted.Add(utensil);
+		}
+
+		var household = await db.Households.Include(h => h.Utensils).FirstAsync(h => h.Id == householdId);
+		household.Utensils.RemoveAll(existing => !wanted.Contains(existing.Utensil));
+		foreach (var utensil in wanted.Distinct().Where(w => household.Utensils.All(e => e.Utensil != w)))
+			household.Utensils.Add(new HouseholdUtensil { Utensil = utensil });
 		await db.SaveChangesAsync();
 		return Results.NoContent();
 	}

@@ -33,3 +33,17 @@ public class HouseholdMemberConfiguration : IEntityTypeConfiguration<HouseholdMe
 			.OnDelete(DeleteBehavior.Cascade);
 	}
 }
+
+public class HouseholdUtensilConfiguration : IEntityTypeConfiguration<HouseholdUtensil>
+{
+	public void Configure(EntityTypeBuilder<HouseholdUtensil> builder)
+	{
+		builder.HasKey(u => new { u.HouseholdId, u.Utensil });
+		builder.Property(u => u.Utensil).HasConversion<string>().HasMaxLength(30);
+
+		builder.HasOne(u => u.Household)
+			.WithMany(h => h.Utensils)
+			.HasForeignKey(u => u.HouseholdId)
+			.OnDelete(DeleteBehavior.Cascade);
+	}
+}
