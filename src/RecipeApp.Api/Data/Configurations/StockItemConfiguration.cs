@@ -9,6 +9,7 @@ public class StockItemConfiguration : IEntityTypeConfiguration<StockItem>
 	public void Configure(EntityTypeBuilder<StockItem> builder)
 	{
 		builder.Property(s => s.Quantity).HasPrecision(10, 2);
+		builder.Property(s => s.PackageSize).HasPrecision(10, 2);
 		builder.Property(s => s.Location).HasConversion<string>().HasMaxLength(20);
 		builder.ToTable(t => t.HasCheckConstraint("CK_StockItems_Quantity", "\"Quantity\" > 0"));
 

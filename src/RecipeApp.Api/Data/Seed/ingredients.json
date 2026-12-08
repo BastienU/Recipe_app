@@ -1365,11 +1365,10 @@
  {
   "code": "yogurt",
   "category": "Dairy",
-  "unit": "Piece",
+  "unit": "Gram",
   "unitWeightGrams": 125,
   "fr": {
    "name": "Yaourt nature",
-   "plural": "Yaourts nature",
    "aliases": [
     "yaourt",
     "yogourt"
@@ -1393,7 +1392,8 @@
   },
   "en": {
    "name": "Greek yogurt"
-  }
+  },
+  "unitWeightGrams": 150
  },
  {
   "code": "fromage-blanc",
@@ -1407,7 +1407,8 @@
    "aliases": [
     "quark"
    ]
-  }
+  },
+  "unitWeightGrams": 100
  },
  {
   "code": "coconut-milk",

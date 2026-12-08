@@ -35,6 +35,16 @@ public class UnitConverterTests
 		Assert.Equal(expected, UnitConverter.Format(quantity, baseUnit, "fr"));
 	}
 
+	[Theory]
+	[InlineData(300, 100, "3 × 100 g")]
+	[InlineData(700, 500, "1 × 500 g + 200 g")]
+	[InlineData(200, 500, "200 g (sur 500 g)")]
+	[InlineData(300, 0, "300 g")]
+	public void FormatStock_ShowsPackages(decimal quantity, decimal packageSize, string expected)
+	{
+		Assert.Equal(expected, UnitConverter.FormatStock(quantity, packageSize == 0 ? null : packageSize, "Gram", "fr"));
+	}
+
 	/// <summary>
 	/// InlineData can't hold a nullable decimal: 0 stands for "piece weight unknown".
 	/// </summary>

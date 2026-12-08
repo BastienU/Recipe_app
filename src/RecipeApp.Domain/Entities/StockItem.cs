@@ -17,6 +17,10 @@ public class StockItem
 
 	// Expressed in the ingredient's base unit
 	public decimal Quantity { get; set; }
+
+	// Size of one package (pot, pack...) in the same unit, when the batch was entered as "3 × 100 g"
+	public decimal? PackageSize { get; set; }
+
 	public DateOnly? ExpiryDate { get; set; }
 	public StorageLocation Location { get; set; }
 	public DateTime AddedAt { get; set; } = DateTime.UtcNow;

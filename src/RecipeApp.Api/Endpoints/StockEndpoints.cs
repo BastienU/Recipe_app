@@ -53,7 +53,7 @@ public static class StockEndpoints
 	/// </summary>
 	private static async Task<IResult> AddItem(int householdId, SaveStockItemRequest request, string? culture, AppDbContext db)
 	{
-		var (errors, ingredient, quantity, location) = await ValidateAsync(request, db);
+		var (errors, ingredient, quantity, packageSize, location) = await ValidateAsync(request, db);
 		if (errors.Count > 0)
 			return Results.ValidationProblem(errors);
 
@@ -63,6 +63,7 @@ public static class StockEndpoints
 			IngredientId = ingredient!.Id,
 			Ingredient = ingredient,
 			Quantity = quantity,
+			PackageSize = packageSize,
 			ExpiryDate = request.ExpiryDate,
 			Location = location
 		};
@@ -82,13 +83,14 @@ public static class StockEndpoints
 		if (item is null)
 			return Results.NotFound();
 
-		var (errors, ingredient, quantity, location) = await ValidateAsync(request, db);
+		var (errors, ingredient, quantity, packageSize, location) = await ValidateAsync(request, db);
 		if (errors.Count > 0)
 			return Results.ValidationProblem(errors);
 
 		item.IngredientId = ingredient!.Id;
 		item.Ingredient = ingredient;
 		item.Quantity = quantity;
+		item.PackageSize = packageSize;
 		item.ExpiryDate = request.ExpiryDate;
 		item.Location = location;
 		await db.SaveChangesAsync();
@@ -108,9 +110,9 @@ public static class StockEndpoints
 	}
 
 	/// <summary>
-	/// Checks the request and converts the typed quantity to the ingredient's base unit.
+	/// Checks the request and converts the typed quantity (or package size) to the ingredient's base unit.
 	/// </summary>
-	private static async Task<(Dictionary<string, string[]> Errors, Ingredient? Ingredient, decimal Quantity, StorageLocation Location)> ValidateAsync(
+	private static async Task<(Dictionary<string, string[]> Errors, Ingredient? Ingredient, decimal Quantity, decimal? PackageSize, StorageLocation Location)> ValidateAsync(
 		SaveStockItemRequest request, AppDbContext db)
 	{
 		var errors = new Dictionary<string, string[]>();
@@ -124,20 +126,28 @@ public static class StockEndpoints
 			errors["Location"] = ["Unknown location."];
 
 		decimal quantity = 0;
-		if (request.Quantity <= 0 || request.Quantity > MaxQuantity)
+		decimal? packageSize = null;
+		if (request.Quantity <= 0 || request.Quantity > MaxQuantity || request.PackageSize <= 0 || request.PackageSize > MaxQuantity)
 			errors["Quantity"] = ["The quantity must be positive."];
 		else if (ingredient is not null)
 		{
-			var converted = UnitConverter.ToBase(request.Quantity, request.Unit, ingredient.BaseUnit.ToString(), ingredient.UnitWeightGrams);
+			// With packages, the unit applies to one package and the quantity is their number
+			var typedAmount = request.PackageSize ?? request.Quantity;
+			var converted = UnitConverter.ToBase(typedAmount, request.Unit, ingredient.BaseUnit.ToString(), ingredient.UnitWeightGrams);
 			if (converted is null)
 				errors["Unit"] = ["This unit doesn't fit the ingredient."];
 			else if (converted <= 0)
 				errors["Quantity"] = ["The quantity is too small."];
-			else
+			else if (request.PackageSize is null)
 				quantity = converted.Value;
+			else
+			{
+				packageSize = converted.Value;
+				quantity = Math.Round(converted.Value * request.Quantity, 2);
+			}
 		}
 
-		return (errors, ingredient, quantity, location);
+		return (errors, ingredient, quantity, packageSize, location);
 	}
 
 	/// <summary>
@@ -149,6 +159,7 @@ public static class StockEndpoints
 			item.Id,
 			IngredientCatalog.ToDto(item.Ingredient, culture)!,
 			item.Quantity,
+			item.PackageSize,
 			item.ExpiryDate,
 			item.Location.ToString(),
 			item.AddedAt);

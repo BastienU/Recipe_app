@@ -83,4 +83,23 @@ public static class UnitConverter
 			_ => quantity.ToString("0.##", format)
 		};
 	}
+
+	/// <summary>
+	/// Formats a stock batch: "3 × 100 g" for whole packages, "1 × 500 g + 200 g" when one is opened,
+	/// "200 g (sur 500 g)" for a single opened package, or the plain quantity without packages.
+	/// </summary>
+	public static string FormatStock(decimal quantity, decimal? packageSize, string baseUnit, string culture)
+	{
+		if (packageSize is null || packageSize <= 0)
+			return Format(quantity, baseUnit, culture);
+
+		var size = Format(packageSize.Value, baseUnit, culture);
+		var fullPackages = Math.Floor(quantity / packageSize.Value);
+		var rest = quantity - fullPackages * packageSize.Value;
+		if (rest == 0)
+			return $"{fullPackages:0} × {size}";
+		if (fullPackages == 0)
+			return $"{Format(rest, baseUnit, culture)} ({(culture == "en" ? "of" : "sur")} {size})";
+		return $"{fullPackages:0} × {size} + {Format(rest, baseUnit, culture)}";
+	}
 }

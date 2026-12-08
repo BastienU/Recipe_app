@@ -44,7 +44,7 @@ else
 			else
 			{
 				<p class="mb-2"><strong>@adding.Name</strong></p>
-				<StockItemForm Ingredient="adding" Error="addError" OnSubmit="AddAsync" OnCancel="() => adding = null" />
+				<StockItemForm Ingredient="adding" Error="@addError" OnSubmit="AddAsync" OnCancel="() => adding = null" />
 			}
 		</div>
 	</div>
@@ -66,14 +66,14 @@ else
 					@if (editingId == item.Id)
 					{
 						<p class="mb-2"><strong>@item.Ingredient.Name</strong></p>
-						<StockItemForm Ingredient="item.Ingredient" Item="item" SubmitLabel="Enregistrer" Error="editError"
+						<StockItemForm Ingredient="item.Ingredient" Item="item" SubmitLabel="Enregistrer" Error="@editError"
 									   OnSubmit="request => UpdateAsync(item.Id, request)" OnCancel="() => editingId = null" />
 					}
 					else
 					{
 						<div class="d-flex justify-content-between align-items-center gap-2">
 							<span>
-								@DisplayName(item) <span class="text-muted">— @UnitConverter.Format(item.Quantity, item.Ingredient.BaseUnit, AppCulture.Current)</span>
+								@DisplayName(item) <span class="text-muted">— @UnitConverter.FormatStock(item.Quantity, item.PackageSize, item.Ingredient.BaseUnit, AppCulture.Current)</span>
 								@if (item.ExpiryDate is not null)
 								{
 									<span class="badge ms-1 @ExpiryClass(item.ExpiryDate.Value)">@ExpiryLabel(item.ExpiryDate.Value)</span>

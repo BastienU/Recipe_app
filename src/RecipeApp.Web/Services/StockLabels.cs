@@ -14,7 +14,7 @@ public static class StockLabels
 		("Freezer", "Congélateur")
 	];
 
-	private static readonly HashSet<string> FridgeCategories = ["Meat", "Fish", "Seafood", "Dairy", "Cheese", "Egg", "Herb"];
+	private static readonly HashSet<string> FridgeCategories = ["Vegetable", "Meat", "Fish", "Seafood", "Dairy", "Cheese", "Egg", "Herb"];
 
 	/// <summary>
 	/// Short label of a unit for a quantity field.
@@ -33,7 +33,7 @@ public static class StockLabels
 	}
 
 	/// <summary>
-	/// Where an ingredient of this category is usually kept: fresh products in the fridge, the rest in the pantry.
+	/// Where an ingredient of this category is usually kept: fresh products (vegetables included) in the fridge, the rest in the pantry.
 	/// </summary>
 	public static string DefaultLocation(string category)
 	{

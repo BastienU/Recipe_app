@@ -1,11 +1,29 @@
 @using RecipeApp.Shared.Units
 @using RecipeApp.Shared.Stock
 
+<div class="form-check mb-2">
+	<input class="form-check-input" type="checkbox" id="by-package-@Ingredient.Id" @bind="byPackage" />
+	<label class="form-check-label" for="by-package-@Ingredient.Id">En pots ou paquets (ex. : 3 pots de 100 g)</label>
+</div>
 <div class="d-flex gap-2 flex-wrap align-items-end">
-	<div>
-		<label class="form-label small mb-0">Quantité</label>
-		<input type="number" class="form-control quantity-input" min="0" step="any" @bind="quantity" />
-	</div>
+	@if (byPackage)
+	{
+		<div>
+			<label class="form-label small mb-0">Nombre</label>
+			<input type="number" class="form-control quantity-input" min="0" step="any" @bind="packageCount" />
+		</div>
+		<div>
+			<label class="form-label small mb-0">Contenance d'un pot</label>
+			<input type="number" class="form-control quantity-input" min="0" step="any" @bind="packageSize" />
+		</div>
+	}
+	else
+	{
+		<div>
+			<label class="form-label small mb-0">Quantité</label>
+			<input type="number" class="form-control quantity-input" min="0" step="any" @bind="quantity" />
+		</div>
+	}
 	<div>
 		<label class="form-label small mb-0">Unité</label>
 		<select class="form-select" @bind="unit">
@@ -29,7 +47,7 @@
 		</select>
 	</div>
 	<div>
-		<button class="btn btn-primary" disabled="@(quantity is null or <= 0)" @onclick="SubmitAsync">@SubmitLabel</button>
+		<button class="btn btn-primary" disabled="@(!IsValid)" @onclick="SubmitAsync">@SubmitLabel</button>
 		<button class="btn btn-link" @onclick="OnCancel">Annuler</button>
 	</div>
 </div>
@@ -60,10 +78,15 @@
 
 	private List<InputUnit> allowedUnits = [];
 	private decimal? quantity;
+	private bool byPackage;
+	private decimal? packageCount;
+	private decimal? packageSize;
 	private InputUnit unit;
 	private DateOnly? expiryDate;
 	private string location = "Fridge";
 	private int? initializedFor;
+
+	private bool IsValid => byPackage ? packageCount > 0 && packageSize > 0 : quantity > 0;
 
 	/// <summary>
 	/// Fills the fields once per ingredient: values of the edited batch, or sensible defaults.
@@ -77,15 +100,22 @@
 		allowedUnits = UnitConverter.AllowedUnits(Ingredient.BaseUnit, Ingredient.UnitWeightGrams);
 		unit = UnitConverter.DefaultUnit(Ingredient.BaseUnit);
 		quantity = Item?.Quantity ?? (Ingredient.BaseUnit == "Piece" ? 1 : null);
+		byPackage = Item?.PackageSize is not null;
+		packageSize = Item?.PackageSize;
+		packageCount = Item?.PackageSize is > 0 ? Math.Round(Item.Quantity / Item.PackageSize.Value, 2) : 1;
 		expiryDate = Item?.ExpiryDate;
 		location = Item?.Location ?? StockLabels.DefaultLocation(Ingredient.Category);
 	}
 
 	/// <summary>
 	/// Hands the typed values to the parent page, which calls the API.
+	/// With packages, the unit applies to one package.
 	/// </summary>
 	private async Task SubmitAsync()
 	{
-		await OnSubmit.InvokeAsync(new SaveStockItemRequest(Ingredient.Id, quantity!.Value, unit, expiryDate, location));
+		var request = byPackage
+			? new SaveStockItemRequest(Ingredient.Id, packageCount!.Value, unit, packageSize, expiryDate, location)
+			: new SaveStockItemRequest(Ingredient.Id, quantity!.Value, unit, null, expiryDate, location);
+		await OnSubmit.InvokeAsync(request);
 	}
 }
