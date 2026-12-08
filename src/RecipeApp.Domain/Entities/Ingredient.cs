@@ -8,6 +8,10 @@ namespace RecipeApp.Domain.Entities;
 public class Ingredient
 {
 	public int Id { get; set; }
+
+	// Stable key of the ingredients shipped with the app ("tomato"), null for ingredients added by users
+	public string? Code { get; set; }
+
 	public IngredientCategory Category { get; set; }
 	public BaseUnit BaseUnit { get; set; }
 

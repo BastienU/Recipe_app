@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using RecipeApp.Api.Data;
+using RecipeApp.Api.Data.Seed;
 using RecipeApp.Api.Endpoints;
 using RecipeApp.Api.Services;
 
@@ -43,8 +44,13 @@ builder.Services.AddCors(options => options.AddDefaultPolicy(policy =>
 	policy.WithOrigins(allowedOrigins).AllowAnyHeader().AllowAnyMethod()));
 
 builder.Services.AddScoped<InviteCodeGenerator>();
+builder.Services.AddScoped<IngredientSeeder>();
 
 var app = builder.Build();
+
+// Keeps the ingredients shipped with the app in sync with the database at each start
+using (var scope = app.Services.CreateScope())
+	await scope.ServiceProvider.GetRequiredService<IngredientSeeder>().SeedAsync();
 
 if (app.Environment.IsDevelopment())
 	app.MapOpenApi();

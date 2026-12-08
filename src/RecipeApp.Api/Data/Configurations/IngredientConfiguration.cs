@@ -8,6 +8,8 @@ public class IngredientConfiguration : IEntityTypeConfiguration<Ingredient>
 {
 	public void Configure(EntityTypeBuilder<Ingredient> builder)
 	{
+		builder.Property(i => i.Code).HasMaxLength(60);
+		builder.HasIndex(i => i.Code).IsUnique();
 		builder.Property(i => i.Category).HasConversion<string>().HasMaxLength(30);
 		builder.Property(i => i.BaseUnit).HasConversion<string>().HasMaxLength(20);
 		builder.Property(i => i.UnitWeightGrams).HasPrecision(8, 2);

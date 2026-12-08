@@ -1,0 +1,3240 @@
+[
+ {
+  "code": "tomato",
+  "category": "Vegetable",
+  "unit": "Piece",
+  "unitWeightGrams": 120,
+  "fr": {
+   "name": "Tomate"
+  },
+  "en": {
+   "name": "Tomato",
+   "plural": "Tomatoes"
+  }
+ },
+ {
+  "code": "cherry-tomato",
+  "category": "Vegetable",
+  "unit": "Piece",
+  "unitWeightGrams": 15,
+  "fr": {
+   "name": "Tomate cerise"
+  },
+  "en": {
+   "name": "Cherry tomato",
+   "plural": "Cherry tomatoes"
+  }
+ },
+ {
+  "code": "onion",
+  "category": "Vegetable",
+  "unit": "Piece",
+  "unitWeightGrams": 150,
+  "fr": {
+   "name": "Oignon",
+   "aliases": [
+    "ognon"
+   ]
+  },
+  "en": {
+   "name": "Onion"
+  }
+ },
+ {
+  "code": "red-onion",
+  "category": "Vegetable",
+  "unit": "Piece",
+  "unitWeightGrams": 150,
+  "parent": "onion",
+  "fr": {
+   "name": "Oignon rouge"
+  },
+  "en": {
+   "name": "Red onion"
+  }
+ },
+ {
+  "code": "spring-onion",
+  "category": "Vegetable",
+  "unit": "Piece",
+  "unitWeightGrams": 30,
+  "parent": "onion",
+  "fr": {
+   "name": "Oignon nouveau",
+   "aliases": [
+    "cébette"
+   ]
+  },
+  "en": {
+   "name": "Spring onion"
+  }
+ },
+ {
+  "code": "shallot",
+  "category": "Vegetable",
+  "unit": "Piece",
+  "unitWeightGrams": 30,
+  "fr": {
+   "name": "Échalote"
+  },
+  "en": {
+   "name": "Shallot"
+  }
+ },
+ {
+  "code": "garlic-clove",
+  "category": "Vegetable",
+  "unit": "Piece",
+  "unitWeightGrams": 5,
+  "fr": {
+   "name": "Gousse d'ail",
+   "aliases": [
+    "ail"
+   ]
+  },
+  "en": {
+   "name": "Garlic clove",
+   "aliases": [
+    "garlic"
+   ]
+  }
+ },
+ {
+  "code": "carrot",
+  "category": "Vegetable",
+  "unit": "Piece",
+  "unitWeightGrams": 100,
+  "fr": {
+   "name": "Carotte"
+  },
+  "en": {
+   "name": "Carrot"
+  }
+ },
+ {
+  "code": "zucchini",
+  "category": "Vegetable",
+  "unit": "Piece",
+  "unitWeightGrams": 250,
+  "fr": {
+   "name": "Courgette"
+  },
+  "en": {
+   "name": "Zucchini",
+   "aliases": [
+    "courgette"
+   ]
+  }
+ },
+ {
+  "code": "eggplant",
+  "category": "Vegetable",
+  "unit": "Piece",
+  "unitWeightGrams": 300,
+  "fr": {
+   "name": "Aubergine"
+  },
+  "en": {
+   "name": "Eggplant",
+   "aliases": [
+    "aubergine"
+   ]
+  }
+ },
+ {
+  "code": "bell-pepper",
+  "category": "Vegetable",
+  "unit": "Piece",
+  "unitWeightGrams": 150,
+  "fr": {
+   "name": "Poivron"
+  },
+  "en": {
+   "name": "Bell pepper"
+  }
+ },
+ {
+  "code": "cucumber",
+  "category": "Vegetable",
+  "unit": "Piece",
+  "unitWeightGrams": 300,
+  "fr": {
+   "name": "Concombre"
+  },
+  "en": {
+   "name": "Cucumber"
+  }
+ },
+ {
+  "code": "leek",
+  "category": "Vegetable",
+  "unit": "Piece",
+  "unitWeightGrams": 200,
+  "fr": {
+   "name": "Poireau"
+  },
+  "en": {
+   "name": "Leek"
+  }
+ },
+ {
+  "code": "potato",
+  "category": "Vegetable",
+  "unit": "Gram",
+  "unitWeightGrams": 150,
+  "fr": {
+   "name": "Pomme de terre",
+   "aliases": [
+    "pdt",
+    "patate"
+   ]
+  },
+  "en": {
+   "name": "Potato",
+   "plural": "Potatoes"
+  }
+ },
+ {
+  "code": "sweet-potato",
+  "category": "Vegetable",
+  "unit": "Gram",
+  "unitWeightGrams": 300,
+  "fr": {
+   "name": "Patate douce"
+  },
+  "en": {
+   "name": "Sweet potato",
+   "plural": "Sweet potatoes"
+  }
+ },
+ {
+  "code": "broccoli",
+  "category": "Vegetable",
+  "unit": "Piece",
+  "unitWeightGrams": 400,
+  "fr": {
+   "name": "Brocoli"
+  },
+  "en": {
+   "name": "Broccoli",
+   "plural": "Broccoli"
+  }
+ },
+ {
+  "code": "cauliflower",
+  "category": "Vegetable",
+  "unit": "Piece",
+  "unitWeightGrams": 800,
+  "fr": {
+   "name": "Chou-fleur",
+   "plural": "Choux-fleurs"
+  },
+  "en": {
+   "name": "Cauliflower"
+  }
+ },
+ {
+  "code": "cabbage",
+  "category": "Vegetable",
+  "unit": "Piece",
+  "unitWeightGrams": 1000,
+  "fr": {
+   "name": "Chou",
+   "plural": "Choux"
+  },
+  "en": {
+   "name": "Cabbage"
+  }
+ },
+ {
+  "code": "spinach",
+  "category": "Vegetable",
+  "unit": "Gram",
+  "fr": {
+   "name": "Épinards",
+   "aliases": [
+    "épinard"
+   ]
+  },
+  "en": {
+   "name": "Spinach"
+  }
+ },
+ {
+  "code": "lettuce",
+  "category": "Vegetable",
+  "unit": "Piece",
+  "unitWeightGrams": 300,
+  "fr": {
+   "name": "Laitue",
+   "aliases": [
+    "salade verte",
+    "salade"
+   ]
+  },
+  "en": {
+   "name": "Lettuce"
+  }
+ },
+ {
+  "code": "lamb-lettuce",
+  "category": "Vegetable",
+  "unit": "Gram",
+  "fr": {
+   "name": "Mâche"
+  },
+  "en": {
+   "name": "Lamb's lettuce"
+  }
+ },
+ {
+  "code": "arugula",
+  "category": "Vegetable",
+  "unit": "Gram",
+  "fr": {
+   "name": "Roquette"
+  },
+  "en": {
+   "name": "Arugula",
+   "aliases": [
+    "rocket"
+   ]
+  }
+ },
+ {
+  "code": "mushroom",
+  "category": "Vegetable",
+  "unit": "Gram",
+  "unitWeightGrams": 20,
+  "fr": {
+   "name": "Champignon de Paris",
+   "aliases": [
+    "champignon"
+   ]
+  },
+  "en": {
+   "name": "Button mushroom",
+   "aliases": [
+    "mushroom"
+   ]
+  }
+ },
+ {
+  "code": "green-beans",
+  "category": "Vegetable",
+  "unit": "Gram",
+  "fr": {
+   "name": "Haricots verts",
+   "aliases": [
+    "haricot vert"
+   ]
+  },
+  "en": {
+   "name": "Green beans"
+  }
+ },
+ {
+  "code": "peas",
+  "category": "Vegetable",
+  "unit": "Gram",
+  "fr": {
+   "name": "Petits pois",
+   "aliases": [
+    "petit pois"
+   ]
+  },
+  "en": {
+   "name": "Peas"
+  }
+ },
+ {
+  "code": "corn",
+  "category": "Vegetable",
+  "unit": "Gram",
+  "fr": {
+   "name": "Maïs",
+   "aliases": [
+    "mais"
+   ]
+  },
+  "en": {
+   "name": "Corn",
+   "aliases": [
+    "sweetcorn"
+   ]
+  }
+ },
+ {
+  "code": "pumpkin",
+  "category": "Vegetable",
+  "unit": "Gram",
+  "fr": {
+   "name": "Potiron",
+   "aliases": [
+    "citrouille"
+   ]
+  },
+  "en": {
+   "name": "Pumpkin"
+  }
+ },
+ {
+  "code": "butternut",
+  "category": "Vegetable",
+  "unit": "Piece",
+  "unitWeightGrams": 1000,
+  "fr": {
+   "name": "Courge butternut",
+   "plural": "Courges butternut",
+   "aliases": [
+    "butternut"
+   ]
+  },
+  "en": {
+   "name": "Butternut squash",
+   "aliases": [
+    "butternut"
+   ]
+  }
+ },
+ {
+  "code": "celery",
+  "category": "Vegetable",
+  "unit": "Piece",
+  "unitWeightGrams": 40,
+  "fr": {
+   "name": "Branche de céleri",
+   "aliases": [
+    "céleri",
+    "celeri branche"
+   ]
+  },
+  "en": {
+   "name": "Celery stalk",
+   "aliases": [
+    "celery"
+   ]
+  }
+ },
+ {
+  "code": "celeriac",
+  "category": "Vegetable",
+  "unit": "Piece",
+  "unitWeightGrams": 800,
+  "fr": {
+   "name": "Céleri-rave",
+   "plural": "Céleris-raves"
+  },
+  "en": {
+   "name": "Celeriac"
+  }
+ },
+ {
+  "code": "radish",
+  "category": "Vegetable",
+  "unit": "Piece",
+  "unitWeightGrams": 10,
+  "fr": {
+   "name": "Radis"
+  },
+  "en": {
+   "name": "Radish",
+   "plural": "Radishes"
+  }
+ },
+ {
+  "code": "beetroot",
+  "category": "Vegetable",
+  "unit": "Piece",
+  "unitWeightGrams": 150,
+  "fr": {
+   "name": "Betterave"
+  },
+  "en": {
+   "name": "Beetroot",
+   "aliases": [
+    "beet"
+   ]
+  }
+ },
+ {
+  "code": "avocado",
+  "category": "Vegetable",
+  "unit": "Piece",
+  "unitWeightGrams": 200,
+  "fr": {
+   "name": "Avocat"
+  },
+  "en": {
+   "name": "Avocado"
+  }
+ },
+ {
+  "code": "fennel",
+  "category": "Vegetable",
+  "unit": "Piece",
+  "unitWeightGrams": 250,
+  "fr": {
+   "name": "Fenouil"
+  },
+  "en": {
+   "name": "Fennel bulb",
+   "aliases": [
+    "fennel"
+   ]
+  }
+ },
+ {
+  "code": "turnip",
+  "category": "Vegetable",
+  "unit": "Piece",
+  "unitWeightGrams": 150,
+  "fr": {
+   "name": "Navet"
+  },
+  "en": {
+   "name": "Turnip"
+  }
+ },
+ {
+  "code": "asparagus",
+  "category": "Vegetable",
+  "unit": "Piece",
+  "unitWeightGrams": 20,
+  "fr": {
+   "name": "Asperge"
+  },
+  "en": {
+   "name": "Asparagus spear",
+   "aliases": [
+    "asparagus"
+   ]
+  }
+ },
+ {
+  "code": "artichoke",
+  "category": "Vegetable",
+  "unit": "Piece",
+  "unitWeightGrams": 300,
+  "fr": {
+   "name": "Artichaut"
+  },
+  "en": {
+   "name": "Artichoke"
+  }
+ },
+ {
+  "code": "endive",
+  "category": "Vegetable",
+  "unit": "Piece",
+  "unitWeightGrams": 150,
+  "fr": {
+   "name": "Endive",
+   "aliases": [
+    "chicon"
+   ]
+  },
+  "en": {
+   "name": "Endive"
+  }
+ },
+ {
+  "code": "parsnip",
+  "category": "Vegetable",
+  "unit": "Piece",
+  "unitWeightGrams": 150,
+  "fr": {
+   "name": "Panais"
+  },
+  "en": {
+   "name": "Parsnip"
+  }
+ },
+ {
+  "code": "ginger",
+  "category": "Vegetable",
+  "unit": "Gram",
+  "fr": {
+   "name": "Gingembre frais",
+   "aliases": [
+    "gingembre"
+   ]
+  },
+  "en": {
+   "name": "Fresh ginger",
+   "aliases": [
+    "ginger"
+   ]
+  }
+ },
+ {
+  "code": "chili-pepper",
+  "category": "Vegetable",
+  "unit": "Piece",
+  "unitWeightGrams": 10,
+  "fr": {
+   "name": "Piment frais"
+  },
+  "en": {
+   "name": "Fresh chili",
+   "aliases": [
+    "chili pepper"
+   ]
+  }
+ },
+ {
+  "code": "lemon",
+  "category": "Fruit",
+  "unit": "Piece",
+  "unitWeightGrams": 100,
+  "fr": {
+   "name": "Citron"
+  },
+  "en": {
+   "name": "Lemon"
+  }
+ },
+ {
+  "code": "lime",
+  "category": "Fruit",
+  "unit": "Piece",
+  "unitWeightGrams": 70,
+  "fr": {
+   "name": "Citron vert",
+   "aliases": [
+    "lime"
+   ]
+  },
+  "en": {
+   "name": "Lime"
+  }
+ },
+ {
+  "code": "orange",
+  "category": "Fruit",
+  "unit": "Piece",
+  "unitWeightGrams": 200,
+  "fr": {
+   "name": "Orange"
+  },
+  "en": {
+   "name": "Orange"
+  }
+ },
+ {
+  "code": "apple",
+  "category": "Fruit",
+  "unit": "Piece",
+  "unitWeightGrams": 150,
+  "fr": {
+   "name": "Pomme"
+  },
+  "en": {
+   "name": "Apple"
+  }
+ },
+ {
+  "code": "pear",
+  "category": "Fruit",
+  "unit": "Piece",
+  "unitWeightGrams": 170,
+  "fr": {
+   "name": "Poire"
+  },
+  "en": {
+   "name": "Pear"
+  }
+ },
+ {
+  "code": "banana",
+  "category": "Fruit",
+  "unit": "Piece",
+  "unitWeightGrams": 120,
+  "fr": {
+   "name": "Banane"
+  },
+  "en": {
+   "name": "Banana"
+  }
+ },
+ {
+  "code": "strawberry",
+  "category": "Fruit",
+  "unit": "Gram",
+  "unitWeightGrams": 15,
+  "fr": {
+   "name": "Fraise"
+  },
+  "en": {
+   "name": "Strawberry",
+   "plural": "Strawberries"
+  }
+ },
+ {
+  "code": "raspberry",
+  "category": "Fruit",
+  "unit": "Gram",
+  "fr": {
+   "name": "Framboise"
+  },
+  "en": {
+   "name": "Raspberry",
+   "plural": "Raspberries"
+  }
+ },
+ {
+  "code": "blueberry",
+  "category": "Fruit",
+  "unit": "Gram",
+  "fr": {
+   "name": "Myrtille"
+  },
+  "en": {
+   "name": "Blueberry",
+   "plural": "Blueberries"
+  }
+ },
+ {
+  "code": "pineapple",
+  "category": "Fruit",
+  "unit": "Piece",
+  "unitWeightGrams": 1200,
+  "fr": {
+   "name": "Ananas"
+  },
+  "en": {
+   "name": "Pineapple"
+  }
+ },
+ {
+  "code": "mango",
+  "category": "Fruit",
+  "unit": "Piece",
+  "unitWeightGrams": 350,
+  "fr": {
+   "name": "Mangue"
+  },
+  "en": {
+   "name": "Mango",
+   "plural": "Mangoes"
+  }
+ },
+ {
+  "code": "peach",
+  "category": "Fruit",
+  "unit": "Piece",
+  "unitWeightGrams": 150,
+  "fr": {
+   "name": "Pêche"
+  },
+  "en": {
+   "name": "Peach",
+   "plural": "Peaches"
+  }
+ },
+ {
+  "code": "apricot",
+  "category": "Fruit",
+  "unit": "Piece",
+  "unitWeightGrams": 40,
+  "fr": {
+   "name": "Abricot"
+  },
+  "en": {
+   "name": "Apricot"
+  }
+ },
+ {
+  "code": "grape",
+  "category": "Fruit",
+  "unit": "Gram",
+  "fr": {
+   "name": "Raisin",
+   "aliases": [
+    "raisin frais"
+   ]
+  },
+  "en": {
+   "name": "Grape"
+  }
+ },
+ {
+  "code": "kiwi",
+  "category": "Fruit",
+  "unit": "Piece",
+  "unitWeightGrams": 80,
+  "fr": {
+   "name": "Kiwi"
+  },
+  "en": {
+   "name": "Kiwi"
+  }
+ },
+ {
+  "code": "coconut",
+  "category": "Fruit",
+  "unit": "Piece",
+  "unitWeightGrams": 500,
+  "fr": {
+   "name": "Noix de coco"
+  },
+  "en": {
+   "name": "Coconut"
+  }
+ },
+ {
+  "code": "raisins",
+  "category": "Fruit",
+  "unit": "Gram",
+  "fr": {
+   "name": "Raisins secs"
+  },
+  "en": {
+   "name": "Raisins"
+  }
+ },
+ {
+  "code": "dried-apricot",
+  "category": "Fruit",
+  "unit": "Gram",
+  "fr": {
+   "name": "Abricots secs"
+  },
+  "en": {
+   "name": "Dried apricots"
+  }
+ },
+ {
+  "code": "chicken",
+  "category": "Meat",
+  "unit": "Gram",
+  "fr": {
+   "name": "Poulet"
+  },
+  "en": {
+   "name": "Chicken"
+  }
+ },
+ {
+  "code": "chicken-breast",
+  "category": "Meat",
+  "unit": "Piece",
+  "unitWeightGrams": 150,
+  "parent": "chicken",
+  "fr": {
+   "name": "Blanc de poulet",
+   "aliases": [
+    "filet de poulet"
+   ]
+  },
+  "en": {
+   "name": "Chicken breast",
+   "aliases": [
+    "chicken fillet"
+   ]
+  }
+ },
+ {
+  "code": "chicken-thigh",
+  "category": "Meat",
+  "unit": "Piece",
+  "unitWeightGrams": 250,
+  "parent": "chicken",
+  "fr": {
+   "name": "Cuisse de poulet"
+  },
+  "en": {
+   "name": "Chicken thigh",
+   "aliases": [
+    "chicken leg"
+   ]
+  }
+ },
+ {
+  "code": "whole-chicken",
+  "category": "Meat",
+  "unit": "Piece",
+  "unitWeightGrams": 1500,
+  "parent": "chicken",
+  "fr": {
+   "name": "Poulet entier"
+  },
+  "en": {
+   "name": "Whole chicken"
+  }
+ },
+ {
+  "code": "ground-beef",
+  "category": "Meat",
+  "unit": "Gram",
+  "fr": {
+   "name": "Bœuf haché",
+   "aliases": [
+    "viande hachée",
+    "boeuf hache"
+   ]
+  },
+  "en": {
+   "name": "Ground beef",
+   "aliases": [
+    "minced beef",
+    "mince"
+   ]
+  }
+ },
+ {
+  "code": "burger-patty",
+  "category": "Meat",
+  "unit": "Piece",
+  "unitWeightGrams": 125,
+  "parent": "ground-beef",
+  "fr": {
+   "name": "Steak haché"
+  },
+  "en": {
+   "name": "Beef patty",
+   "aliases": [
+    "burger patty"
+   ]
+  }
+ },
+ {
+  "code": "stewing-beef",
+  "category": "Meat",
+  "unit": "Gram",
+  "fr": {
+   "name": "Bœuf à braiser",
+   "aliases": [
+    "boeuf bourguignon",
+    "paleron"
+   ]
+  },
+  "en": {
+   "name": "Stewing beef",
+   "aliases": [
+    "braising beef"
+   ]
+  }
+ },
+ {
+  "code": "beef-steak",
+  "category": "Meat",
+  "unit": "Piece",
+  "unitWeightGrams": 200,
+  "fr": {
+   "name": "Steak de bœuf",
+   "aliases": [
+    "entrecôte",
+    "bavette",
+    "faux-filet"
+   ]
+  },
+  "en": {
+   "name": "Beef steak"
+  }
+ },
+ {
+  "code": "veal-escalope",
+  "category": "Meat",
+  "unit": "Piece",
+  "unitWeightGrams": 150,
+  "fr": {
+   "name": "Escalope de veau"
+  },
+  "en": {
+   "name": "Veal escalope"
+  }
+ },
+ {
+  "code": "pork-chop",
+  "category": "Meat",
+  "unit": "Piece",
+  "unitWeightGrams": 200,
+  "fr": {
+   "name": "Côte de porc",
+   "aliases": [
+    "échine"
+   ]
+  },
+  "en": {
+   "name": "Pork chop"
+  }
+ },
+ {
+  "code": "pork-tenderloin",
+  "category": "Meat",
+  "unit": "Gram",
+  "fr": {
+   "name": "Filet mignon de porc",
+   "aliases": [
+    "filet mignon"
+   ]
+  },
+  "en": {
+   "name": "Pork tenderloin"
+  }
+ },
+ {
+  "code": "bacon-lardons",
+  "category": "Meat",
+  "unit": "Gram",
+  "fr": {
+   "name": "Lardons",
+   "aliases": [
+    "lardon"
+   ]
+  },
+  "en": {
+   "name": "Bacon lardons",
+   "aliases": [
+    "lardons",
+    "diced bacon"
+   ]
+  }
+ },
+ {
+  "code": "bacon",
+  "category": "Meat",
+  "unit": "Piece",
+  "unitWeightGrams": 15,
+  "fr": {
+   "name": "Tranche de bacon"
+  },
+  "en": {
+   "name": "Bacon slice",
+   "aliases": [
+    "bacon"
+   ]
+  }
+ },
+ {
+  "code": "ham",
+  "category": "Meat",
+  "unit": "Piece",
+  "unitWeightGrams": 40,
+  "fr": {
+   "name": "Tranche de jambon blanc",
+   "aliases": [
+    "jambon blanc",
+    "jambon"
+   ]
+  },
+  "en": {
+   "name": "Ham slice",
+   "aliases": [
+    "ham"
+   ]
+  }
+ },
+ {
+  "code": "cured-ham",
+  "category": "Meat",
+  "unit": "Piece",
+  "unitWeightGrams": 15,
+  "fr": {
+   "name": "Tranche de jambon cru",
+   "aliases": [
+    "jambon cru",
+    "jambon de pays"
+   ]
+  },
+  "en": {
+   "name": "Cured ham slice",
+   "aliases": [
+    "prosciutto"
+   ]
+  }
+ },
+ {
+  "code": "chorizo",
+  "category": "Meat",
+  "unit": "Gram",
+  "fr": {
+   "name": "Chorizo"
+  },
+  "en": {
+   "name": "Chorizo"
+  }
+ },
+ {
+  "code": "sausage",
+  "category": "Meat",
+  "unit": "Piece",
+  "unitWeightGrams": 100,
+  "fr": {
+   "name": "Saucisse"
+  },
+  "en": {
+   "name": "Sausage"
+  }
+ },
+ {
+  "code": "toulouse-sausage",
+  "category": "Meat",
+  "unit": "Piece",
+  "unitWeightGrams": 120,
+  "parent": "sausage",
+  "fr": {
+   "name": "Saucisse de Toulouse"
+  },
+  "en": {
+   "name": "Toulouse sausage"
+  }
+ },
+ {
+  "code": "merguez",
+  "category": "Meat",
+  "unit": "Piece",
+  "unitWeightGrams": 60,
+  "parent": "sausage",
+  "fr": {
+   "name": "Merguez"
+  },
+  "en": {
+   "name": "Merguez"
+  }
+ },
+ {
+  "code": "turkey-escalope",
+  "category": "Meat",
+  "unit": "Piece",
+  "unitWeightGrams": 130,
+  "fr": {
+   "name": "Escalope de dinde",
+   "aliases": [
+    "dinde"
+   ]
+  },
+  "en": {
+   "name": "Turkey escalope",
+   "aliases": [
+    "turkey"
+   ]
+  }
+ },
+ {
+  "code": "duck-breast",
+  "category": "Meat",
+  "unit": "Piece",
+  "unitWeightGrams": 350,
+  "fr": {
+   "name": "Magret de canard",
+   "aliases": [
+    "magret"
+   ]
+  },
+  "en": {
+   "name": "Duck breast"
+  }
+ },
+ {
+  "code": "lamb",
+  "category": "Meat",
+  "unit": "Gram",
+  "fr": {
+   "name": "Gigot d'agneau",
+   "aliases": [
+    "agneau"
+   ]
+  },
+  "en": {
+   "name": "Leg of lamb",
+   "aliases": [
+    "lamb"
+   ]
+  }
+ },
+ {
+  "code": "salmon-fillet",
+  "category": "Fish",
+  "unit": "Piece",
+  "unitWeightGrams": 125,
+  "fr": {
+   "name": "Pavé de saumon",
+   "aliases": [
+    "saumon"
+   ]
+  },
+  "en": {
+   "name": "Salmon fillet",
+   "aliases": [
+    "salmon"
+   ]
+  }
+ },
+ {
+  "code": "smoked-salmon",
+  "category": "Fish",
+  "unit": "Gram",
+  "fr": {
+   "name": "Saumon fumé"
+  },
+  "en": {
+   "name": "Smoked salmon"
+  }
+ },
+ {
+  "code": "cod",
+  "category": "Fish",
+  "unit": "Gram",
+  "fr": {
+   "name": "Cabillaud",
+   "aliases": [
+    "dos de cabillaud"
+   ]
+  },
+  "en": {
+   "name": "Cod"
+  }
+ },
+ {
+  "code": "pollock",
+  "category": "Fish",
+  "unit": "Gram",
+  "fr": {
+   "name": "Colin",
+   "aliases": [
+    "lieu"
+   ]
+  },
+  "en": {
+   "name": "Pollock"
+  }
+ },
+ {
+  "code": "canned-tuna",
+  "category": "Fish",
+  "unit": "Gram",
+  "fr": {
+   "name": "Thon en conserve",
+   "aliases": [
+    "thon"
+   ]
+  },
+  "en": {
+   "name": "Canned tuna",
+   "aliases": [
+    "tuna"
+   ]
+  }
+ },
+ {
+  "code": "canned-sardines",
+  "category": "Fish",
+  "unit": "Gram",
+  "fr": {
+   "name": "Sardines en conserve",
+   "aliases": [
+    "sardine"
+   ]
+  },
+  "en": {
+   "name": "Canned sardines"
+  }
+ },
+ {
+  "code": "surimi",
+  "category": "Fish",
+  "unit": "Gram",
+  "fr": {
+   "name": "Surimi"
+  },
+  "en": {
+   "name": "Surimi"
+  }
+ },
+ {
+  "code": "shrimp",
+  "category": "Seafood",
+  "unit": "Gram",
+  "fr": {
+   "name": "Crevettes",
+   "aliases": [
+    "crevette"
+   ]
+  },
+  "en": {
+   "name": "Shrimp",
+   "aliases": [
+    "prawns"
+   ]
+  }
+ },
+ {
+  "code": "mussels",
+  "category": "Seafood",
+  "unit": "Gram",
+  "fr": {
+   "name": "Moules",
+   "aliases": [
+    "moule"
+   ]
+  },
+  "en": {
+   "name": "Mussels"
+  }
+ },
+ {
+  "code": "scallop",
+  "category": "Seafood",
+  "unit": "Piece",
+  "unitWeightGrams": 30,
+  "fr": {
+   "name": "Noix de Saint-Jacques",
+   "aliases": [
+    "saint-jacques"
+   ]
+  },
+  "en": {
+   "name": "Scallop"
+  }
+ },
+ {
+  "code": "egg",
+  "category": "Egg",
+  "unit": "Piece",
+  "unitWeightGrams": 50,
+  "fr": {
+   "name": "Œuf",
+   "aliases": [
+    "oeuf"
+   ]
+  },
+  "en": {
+   "name": "Egg"
+  }
+ },
+ {
+  "code": "milk",
+  "category": "Dairy",
+  "unit": "Milliliter",
+  "fr": {
+   "name": "Lait"
+  },
+  "en": {
+   "name": "Milk"
+  }
+ },
+ {
+  "code": "butter",
+  "category": "Dairy",
+  "unit": "Gram",
+  "fr": {
+   "name": "Beurre"
+  },
+  "en": {
+   "name": "Butter"
+  }
+ },
+ {
+  "code": "creme-fraiche",
+  "category": "Dairy",
+  "unit": "Gram",
+  "fr": {
+   "name": "Crème fraîche épaisse",
+   "aliases": [
+    "crème fraîche"
+   ]
+  },
+  "en": {
+   "name": "Crème fraîche",
+   "aliases": [
+    "sour cream"
+   ]
+  }
+ },
+ {
+  "code": "cream",
+  "category": "Dairy",
+  "unit": "Milliliter",
+  "fr": {
+   "name": "Crème liquide",
+   "aliases": [
+    "crème entière",
+    "crème fleurette"
+   ]
+  },
+  "en": {
+   "name": "Liquid cream",
+   "aliases": [
+    "heavy cream",
+    "cream"
+   ]
+  }
+ },
+ {
+  "code": "yogurt",
+  "category": "Dairy",
+  "unit": "Piece",
+  "unitWeightGrams": 125,
+  "fr": {
+   "name": "Yaourt nature",
+   "plural": "Yaourts nature",
+   "aliases": [
+    "yaourt",
+    "yogourt"
+   ]
+  },
+  "en": {
+   "name": "Plain yogurt",
+   "aliases": [
+    "yogurt",
+    "yoghurt"
+   ]
+  }
+ },
+ {
+  "code": "greek-yogurt",
+  "category": "Dairy",
+  "unit": "Gram",
+  "fr": {
+   "name": "Yaourt grec",
+   "plural": "Yaourts grecs"
+  },
+  "en": {
+   "name": "Greek yogurt"
+  }
+ },
+ {
+  "code": "fromage-blanc",
+  "category": "Dairy",
+  "unit": "Gram",
+  "fr": {
+   "name": "Fromage blanc"
+  },
+  "en": {
+   "name": "Fromage blanc",
+   "aliases": [
+    "quark"
+   ]
+  }
+ },
+ {
+  "code": "coconut-milk",
+  "category": "Dairy",
+  "unit": "Milliliter",
+  "fr": {
+   "name": "Lait de coco"
+  },
+  "en": {
+   "name": "Coconut milk"
+  }
+ },
+ {
+  "code": "grated-cheese",
+  "category": "Cheese",
+  "unit": "Gram",
+  "fr": {
+   "name": "Fromage râpé"
+  },
+  "en": {
+   "name": "Grated cheese"
+  }
+ },
+ {
+  "code": "grated-emmental",
+  "category": "Cheese",
+  "unit": "Gram",
+  "parent": "grated-cheese",
+  "fr": {
+   "name": "Emmental râpé",
+   "aliases": [
+    "emmental"
+   ]
+  },
+  "en": {
+   "name": "Grated emmental"
+  }
+ },
+ {
+  "code": "grated-gruyere",
+  "category": "Cheese",
+  "unit": "Gram",
+  "parent": "grated-cheese",
+  "fr": {
+   "name": "Gruyère râpé",
+   "aliases": [
+    "gruyère"
+   ]
+  },
+  "en": {
+   "name": "Grated gruyère"
+  }
+ },
+ {
+  "code": "parmesan",
+  "category": "Cheese",
+  "unit": "Gram",
+  "fr": {
+   "name": "Parmesan",
+   "aliases": [
+    "parmigiano",
+    "parmesan râpé"
+   ]
+  },
+  "en": {
+   "name": "Parmesan",
+   "aliases": [
+    "parmigiano"
+   ]
+  }
+ },
+ {
+  "code": "mozzarella",
+  "category": "Cheese",
+  "unit": "Gram",
+  "unitWeightGrams": 125,
+  "fr": {
+   "name": "Mozzarella"
+  },
+  "en": {
+   "name": "Mozzarella"
+  }
+ },
+ {
+  "code": "burrata",
+  "category": "Cheese",
+  "unit": "Gram",
+  "unitWeightGrams": 125,
+  "fr": {
+   "name": "Burrata"
+  },
+  "en": {
+   "name": "Burrata"
+  }
+ },
+ {
+  "code": "feta",
+  "category": "Cheese",
+  "unit": "Gram",
+  "fr": {
+   "name": "Feta"
+  },
+  "en": {
+   "name": "Feta"
+  }
+ },
+ {
+  "code": "goat-cheese",
+  "category": "Cheese",
+  "unit": "Gram",
+  "fr": {
+   "name": "Fromage de chèvre",
+   "aliases": [
+    "chèvre",
+    "bûche de chèvre"
+   ]
+  },
+  "en": {
+   "name": "Goat cheese"
+  }
+ },
+ {
+  "code": "comte",
+  "category": "Cheese",
+  "unit": "Gram",
+  "fr": {
+   "name": "Comté"
+  },
+  "en": {
+   "name": "Comté"
+  }
+ },
+ {
+  "code": "raclette",
+  "category": "Cheese",
+  "unit": "Gram",
+  "fr": {
+   "name": "Fromage à raclette",
+   "aliases": [
+    "raclette"
+   ]
+  },
+  "en": {
+   "name": "Raclette cheese"
+  }
+ },
+ {
+  "code": "reblochon",
+  "category": "Cheese",
+  "unit": "Piece",
+  "unitWeightGrams": 450,
+  "fr": {
+   "name": "Reblochon"
+  },
+  "en": {
+   "name": "Reblochon"
+  }
+ },
+ {
+  "code": "mascarpone",
+  "category": "Cheese",
+  "unit": "Gram",
+  "fr": {
+   "name": "Mascarpone"
+  },
+  "en": {
+   "name": "Mascarpone"
+  }
+ },
+ {
+  "code": "ricotta",
+  "category": "Cheese",
+  "unit": "Gram",
+  "fr": {
+   "name": "Ricotta"
+  },
+  "en": {
+   "name": "Ricotta"
+  }
+ },
+ {
+  "code": "cheddar",
+  "category": "Cheese",
+  "unit": "Gram",
+  "fr": {
+   "name": "Cheddar"
+  },
+  "en": {
+   "name": "Cheddar"
+  }
+ },
+ {
+  "code": "camembert",
+  "category": "Cheese",
+  "unit": "Piece",
+  "unitWeightGrams": 250,
+  "fr": {
+   "name": "Camembert"
+  },
+  "en": {
+   "name": "Camembert"
+  }
+ },
+ {
+  "code": "pasta",
+  "category": "Starch",
+  "unit": "Gram",
+  "fr": {
+   "name": "Pâtes",
+   "aliases": [
+    "pate"
+   ]
+  },
+  "en": {
+   "name": "Pasta"
+  }
+ },
+ {
+  "code": "spaghetti",
+  "category": "Starch",
+  "unit": "Gram",
+  "parent": "pasta",
+  "fr": {
+   "name": "Spaghetti",
+   "aliases": [
+    "spaghettis"
+   ]
+  },
+  "en": {
+   "name": "Spaghetti"
+  }
+ },
+ {
+  "code": "penne",
+  "category": "Starch",
+  "unit": "Gram",
+  "parent": "pasta",
+  "fr": {
+   "name": "Penne"
+  },
+  "en": {
+   "name": "Penne"
+  }
+ },
+ {
+  "code": "tagliatelle",
+  "category": "Starch",
+  "unit": "Gram",
+  "parent": "pasta",
+  "fr": {
+   "name": "Tagliatelles",
+   "aliases": [
+    "tagliatelle"
+   ]
+  },
+  "en": {
+   "name": "Tagliatelle"
+  }
+ },
+ {
+  "code": "coquillettes",
+  "category": "Starch",
+  "unit": "Gram",
+  "parent": "pasta",
+  "fr": {
+   "name": "Coquillettes",
+   "aliases": [
+    "coquillette"
+   ]
+  },
+  "en": {
+   "name": "Elbow macaroni"
+  }
+ },
+ {
+  "code": "fusilli",
+  "category": "Starch",
+  "unit": "Gram",
+  "parent": "pasta",
+  "fr": {
+   "name": "Fusilli",
+   "aliases": [
+    "torsades"
+   ]
+  },
+  "en": {
+   "name": "Fusilli"
+  }
+ },
+ {
+  "code": "macaroni",
+  "category": "Starch",
+  "unit": "Gram",
+  "parent": "pasta",
+  "fr": {
+   "name": "Macaronis",
+   "aliases": [
+    "macaroni"
+   ]
+  },
+  "en": {
+   "name": "Macaroni"
+  }
+ },
+ {
+  "code": "farfalle",
+  "category": "Starch",
+  "unit": "Gram",
+  "parent": "pasta",
+  "fr": {
+   "name": "Farfalle",
+   "aliases": [
+    "papillons"
+   ]
+  },
+  "en": {
+   "name": "Farfalle"
+  }
+ },
+ {
+  "code": "linguine",
+  "category": "Starch",
+  "unit": "Gram",
+  "parent": "pasta",
+  "fr": {
+   "name": "Linguine"
+  },
+  "en": {
+   "name": "Linguine"
+  }
+ },
+ {
+  "code": "lasagna-sheets",
+  "category": "Starch",
+  "unit": "Gram",
+  "fr": {
+   "name": "Feuilles de lasagne",
+   "aliases": [
+    "lasagnes"
+   ]
+  },
+  "en": {
+   "name": "Lasagna sheets"
+  }
+ },
+ {
+  "code": "rice",
+  "category": "Starch",
+  "unit": "Gram",
+  "fr": {
+   "name": "Riz"
+  },
+  "en": {
+   "name": "Rice"
+  }
+ },
+ {
+  "code": "basmati-rice",
+  "category": "Starch",
+  "unit": "Gram",
+  "parent": "rice",
+  "fr": {
+   "name": "Riz basmati",
+   "aliases": [
+    "basmati"
+   ]
+  },
+  "en": {
+   "name": "Basmati rice"
+  }
+ },
+ {
+  "code": "jasmine-rice",
+  "category": "Starch",
+  "unit": "Gram",
+  "parent": "rice",
+  "fr": {
+   "name": "Riz thaï",
+   "aliases": [
+    "riz jasmin"
+   ]
+  },
+  "en": {
+   "name": "Jasmine rice"
+  }
+ },
+ {
+  "code": "arborio-rice",
+  "category": "Starch",
+  "unit": "Gram",
+  "parent": "rice",
+  "fr": {
+   "name": "Riz à risotto",
+   "aliases": [
+    "arborio",
+    "riz arborio"
+   ]
+  },
+  "en": {
+   "name": "Risotto rice",
+   "aliases": [
+    "arborio rice"
+   ]
+  }
+ },
+ {
+  "code": "round-rice",
+  "category": "Starch",
+  "unit": "Gram",
+  "parent": "rice",
+  "fr": {
+   "name": "Riz rond",
+   "aliases": [
+    "riz au lait"
+   ]
+  },
+  "en": {
+   "name": "Short-grain rice"
+  }
+ },
+ {
+  "code": "egg-noodles",
+  "category": "Starch",
+  "unit": "Gram",
+  "fr": {
+   "name": "Nouilles chinoises",
+   "aliases": [
+    "nouilles"
+   ]
+  },
+  "en": {
+   "name": "Egg noodles",
+   "aliases": [
+    "noodles"
+   ]
+  }
+ },
+ {
+  "code": "rice-noodles",
+  "category": "Starch",
+  "unit": "Gram",
+  "fr": {
+   "name": "Nouilles de riz",
+   "aliases": [
+    "vermicelles de riz"
+   ]
+  },
+  "en": {
+   "name": "Rice noodles"
+  }
+ },
+ {
+  "code": "couscous",
+  "category": "Starch",
+  "unit": "Gram",
+  "fr": {
+   "name": "Semoule",
+   "aliases": [
+    "couscous"
+   ]
+  },
+  "en": {
+   "name": "Couscous",
+   "aliases": [
+    "semolina"
+   ]
+  }
+ },
+ {
+  "code": "quinoa",
+  "category": "Starch",
+  "unit": "Gram",
+  "fr": {
+   "name": "Quinoa"
+  },
+  "en": {
+   "name": "Quinoa"
+  }
+ },
+ {
+  "code": "bulgur",
+  "category": "Starch",
+  "unit": "Gram",
+  "fr": {
+   "name": "Boulgour",
+   "aliases": [
+    "boulghour"
+   ]
+  },
+  "en": {
+   "name": "Bulgur"
+  }
+ },
+ {
+  "code": "polenta",
+  "category": "Starch",
+  "unit": "Gram",
+  "fr": {
+   "name": "Polenta"
+  },
+  "en": {
+   "name": "Polenta"
+  }
+ },
+ {
+  "code": "gnocchi",
+  "category": "Starch",
+  "unit": "Gram",
+  "fr": {
+   "name": "Gnocchis",
+   "aliases": [
+    "gnocchi"
+   ]
+  },
+  "en": {
+   "name": "Gnocchi"
+  }
+ },
+ {
+  "code": "puff-pastry",
+  "category": "Starch",
+  "unit": "Piece",
+  "unitWeightGrams": 230,
+  "fr": {
+   "name": "Pâte feuilletée"
+  },
+  "en": {
+   "name": "Puff pastry"
+  }
+ },
+ {
+  "code": "shortcrust-pastry",
+  "category": "Starch",
+  "unit": "Piece",
+  "unitWeightGrams": 230,
+  "fr": {
+   "name": "Pâte brisée"
+  },
+  "en": {
+   "name": "Shortcrust pastry"
+  }
+ },
+ {
+  "code": "pizza-dough",
+  "category": "Starch",
+  "unit": "Piece",
+  "unitWeightGrams": 260,
+  "fr": {
+   "name": "Pâte à pizza"
+  },
+  "en": {
+   "name": "Pizza dough"
+  }
+ },
+ {
+  "code": "baguette",
+  "category": "Bakery",
+  "unit": "Piece",
+  "unitWeightGrams": 250,
+  "fr": {
+   "name": "Baguette",
+   "aliases": [
+    "pain"
+   ]
+  },
+  "en": {
+   "name": "Baguette",
+   "aliases": [
+    "bread"
+   ]
+  }
+ },
+ {
+  "code": "sandwich-bread",
+  "category": "Bakery",
+  "unit": "Piece",
+  "unitWeightGrams": 25,
+  "fr": {
+   "name": "Tranche de pain de mie",
+   "aliases": [
+    "pain de mie"
+   ]
+  },
+  "en": {
+   "name": "Sandwich bread slice",
+   "aliases": [
+    "sliced bread"
+   ]
+  }
+ },
+ {
+  "code": "burger-bun",
+  "category": "Bakery",
+  "unit": "Piece",
+  "unitWeightGrams": 60,
+  "fr": {
+   "name": "Pain à burger",
+   "aliases": [
+    "pain burger"
+   ]
+  },
+  "en": {
+   "name": "Burger bun"
+  }
+ },
+ {
+  "code": "tortilla",
+  "category": "Bakery",
+  "unit": "Piece",
+  "unitWeightGrams": 40,
+  "fr": {
+   "name": "Tortilla",
+   "aliases": [
+    "wrap",
+    "galette de blé"
+   ]
+  },
+  "en": {
+   "name": "Tortilla",
+   "aliases": [
+    "wrap"
+   ]
+  }
+ },
+ {
+  "code": "breadcrumbs",
+  "category": "Bakery",
+  "unit": "Gram",
+  "fr": {
+   "name": "Chapelure"
+  },
+  "en": {
+   "name": "Breadcrumbs"
+  }
+ },
+ {
+  "code": "lentils",
+  "category": "Legume",
+  "unit": "Gram",
+  "fr": {
+   "name": "Lentilles",
+   "aliases": [
+    "lentille"
+   ]
+  },
+  "en": {
+   "name": "Lentils"
+  }
+ },
+ {
+  "code": "green-lentils",
+  "category": "Legume",
+  "unit": "Gram",
+  "parent": "lentils",
+  "fr": {
+   "name": "Lentilles vertes"
+  },
+  "en": {
+   "name": "Green lentils"
+  }
+ },
+ {
+  "code": "red-lentils",
+  "category": "Legume",
+  "unit": "Gram",
+  "parent": "lentils",
+  "fr": {
+   "name": "Lentilles corail"
+  },
+  "en": {
+   "name": "Red lentils"
+  }
+ },
+ {
+  "code": "chickpeas",
+  "category": "Legume",
+  "unit": "Gram",
+  "fr": {
+   "name": "Pois chiches",
+   "aliases": [
+    "pois chiche"
+   ]
+  },
+  "en": {
+   "name": "Chickpeas"
+  }
+ },
+ {
+  "code": "kidney-beans",
+  "category": "Legume",
+  "unit": "Gram",
+  "fr": {
+   "name": "Haricots rouges",
+   "aliases": [
+    "haricot rouge"
+   ]
+  },
+  "en": {
+   "name": "Kidney beans"
+  }
+ },
+ {
+  "code": "white-beans",
+  "category": "Legume",
+  "unit": "Gram",
+  "fr": {
+   "name": "Haricots blancs",
+   "aliases": [
+    "haricot blanc",
+    "lingots"
+   ]
+  },
+  "en": {
+   "name": "White beans"
+  }
+ },
+ {
+  "code": "tofu",
+  "category": "Legume",
+  "unit": "Gram",
+  "fr": {
+   "name": "Tofu"
+  },
+  "en": {
+   "name": "Tofu"
+  }
+ },
+ {
+  "code": "flour",
+  "category": "Baking",
+  "unit": "Gram",
+  "fr": {
+   "name": "Farine",
+   "aliases": [
+    "farine de blé"
+   ]
+  },
+  "en": {
+   "name": "Flour"
+  }
+ },
+ {
+  "code": "sugar",
+  "category": "Baking",
+  "unit": "Gram",
+  "fr": {
+   "name": "Sucre",
+   "aliases": [
+    "sucre en poudre"
+   ]
+  },
+  "en": {
+   "name": "Sugar"
+  }
+ },
+ {
+  "code": "brown-sugar",
+  "category": "Baking",
+  "unit": "Gram",
+  "fr": {
+   "name": "Sucre roux",
+   "aliases": [
+    "cassonade"
+   ]
+  },
+  "en": {
+   "name": "Brown sugar"
+  }
+ },
+ {
+  "code": "icing-sugar",
+  "category": "Baking",
+  "unit": "Gram",
+  "fr": {
+   "name": "Sucre glace"
+  },
+  "en": {
+   "name": "Icing sugar",
+   "aliases": [
+    "powdered sugar"
+   ]
+  }
+ },
+ {
+  "code": "vanilla-sugar",
+  "category": "Baking",
+  "unit": "Piece",
+  "unitWeightGrams": 7.5,
+  "fr": {
+   "name": "Sachet de sucre vanillé",
+   "aliases": [
+    "sucre vanillé"
+   ]
+  },
+  "en": {
+   "name": "Vanilla sugar sachet",
+   "aliases": [
+    "vanilla sugar"
+   ]
+  }
+ },
+ {
+  "code": "baking-powder",
+  "category": "Baking",
+  "unit": "Piece",
+  "unitWeightGrams": 11,
+  "fr": {
+   "name": "Sachet de levure chimique",
+   "aliases": [
+    "levure chimique",
+    "levure"
+   ]
+  },
+  "en": {
+   "name": "Baking powder sachet",
+   "aliases": [
+    "baking powder"
+   ]
+  }
+ },
+ {
+  "code": "dry-yeast",
+  "category": "Baking",
+  "unit": "Gram",
+  "fr": {
+   "name": "Levure de boulanger",
+   "aliases": [
+    "levure boulangère"
+   ]
+  },
+  "en": {
+   "name": "Dry yeast",
+   "aliases": [
+    "yeast"
+   ]
+  }
+ },
+ {
+  "code": "cornstarch",
+  "category": "Baking",
+  "unit": "Gram",
+  "fr": {
+   "name": "Maïzena",
+   "aliases": [
+    "fécule de maïs",
+    "maizena"
+   ]
+  },
+  "en": {
+   "name": "Cornstarch",
+   "aliases": [
+    "cornflour"
+   ]
+  }
+ },
+ {
+  "code": "vanilla-extract",
+  "category": "Baking",
+  "unit": "Milliliter",
+  "fr": {
+   "name": "Extrait de vanille",
+   "aliases": [
+    "arôme vanille"
+   ]
+  },
+  "en": {
+   "name": "Vanilla extract"
+  }
+ },
+ {
+  "code": "vanilla-pod",
+  "category": "Baking",
+  "unit": "Piece",
+  "unitWeightGrams": 3,
+  "fr": {
+   "name": "Gousse de vanille"
+  },
+  "en": {
+   "name": "Vanilla pod",
+   "aliases": [
+    "vanilla bean"
+   ]
+  }
+ },
+ {
+  "code": "gelatin",
+  "category": "Baking",
+  "unit": "Piece",
+  "unitWeightGrams": 2,
+  "fr": {
+   "name": "Feuille de gélatine",
+   "aliases": [
+    "gélatine"
+   ]
+  },
+  "en": {
+   "name": "Gelatin sheet",
+   "aliases": [
+    "gelatin"
+   ]
+  }
+ },
+ {
+  "code": "cocoa",
+  "category": "Baking",
+  "unit": "Gram",
+  "fr": {
+   "name": "Cacao en poudre",
+   "aliases": [
+    "cacao"
+   ]
+  },
+  "en": {
+   "name": "Cocoa powder"
+  }
+ },
+ {
+  "code": "almond-powder",
+  "category": "Baking",
+  "unit": "Gram",
+  "fr": {
+   "name": "Poudre d'amande",
+   "aliases": [
+    "amandes en poudre"
+   ]
+  },
+  "en": {
+   "name": "Ground almonds",
+   "aliases": [
+    "almond flour"
+   ]
+  }
+ },
+ {
+  "code": "dark-chocolate",
+  "category": "Sweet",
+  "unit": "Gram",
+  "fr": {
+   "name": "Chocolat noir",
+   "aliases": [
+    "chocolat pâtissier",
+    "chocolat"
+   ]
+  },
+  "en": {
+   "name": "Dark chocolate"
+  }
+ },
+ {
+  "code": "milk-chocolate",
+  "category": "Sweet",
+  "unit": "Gram",
+  "fr": {
+   "name": "Chocolat au lait"
+  },
+  "en": {
+   "name": "Milk chocolate"
+  }
+ },
+ {
+  "code": "chocolate-chips",
+  "category": "Sweet",
+  "unit": "Gram",
+  "fr": {
+   "name": "Pépites de chocolat"
+  },
+  "en": {
+   "name": "Chocolate chips"
+  }
+ },
+ {
+  "code": "honey",
+  "category": "Sweet",
+  "unit": "Gram",
+  "fr": {
+   "name": "Miel"
+  },
+  "en": {
+   "name": "Honey"
+  }
+ },
+ {
+  "code": "jam",
+  "category": "Sweet",
+  "unit": "Gram",
+  "fr": {
+   "name": "Confiture"
+  },
+  "en": {
+   "name": "Jam"
+  }
+ },
+ {
+  "code": "maple-syrup",
+  "category": "Sweet",
+  "unit": "Milliliter",
+  "fr": {
+   "name": "Sirop d'érable"
+  },
+  "en": {
+   "name": "Maple syrup"
+  }
+ },
+ {
+  "code": "chocolate-spread",
+  "category": "Sweet",
+  "unit": "Gram",
+  "fr": {
+   "name": "Pâte à tartiner",
+   "aliases": [
+    "nutella"
+   ]
+  },
+  "en": {
+   "name": "Chocolate spread"
+  }
+ },
+ {
+  "code": "olive-oil",
+  "category": "Fat",
+  "unit": "Milliliter",
+  "pantryStaple": true,
+  "fr": {
+   "name": "Huile d'olive"
+  },
+  "en": {
+   "name": "Olive oil"
+  }
+ },
+ {
+  "code": "vegetable-oil",
+  "category": "Fat",
+  "unit": "Milliliter",
+  "pantryStaple": true,
+  "fr": {
+   "name": "Huile neutre",
+   "aliases": [
+    "huile",
+    "huile de tournesol",
+    "huile de colza"
+   ]
+  },
+  "en": {
+   "name": "Vegetable oil",
+   "aliases": [
+    "oil",
+    "sunflower oil"
+   ]
+  }
+ },
+ {
+  "code": "sesame-oil",
+  "category": "Fat",
+  "unit": "Milliliter",
+  "fr": {
+   "name": "Huile de sésame"
+  },
+  "en": {
+   "name": "Sesame oil"
+  }
+ },
+ {
+  "code": "parsley",
+  "category": "Herb",
+  "unit": "Gram",
+  "unitWeightGrams": 30,
+  "fr": {
+   "name": "Persil",
+   "aliases": [
+    "persil plat"
+   ]
+  },
+  "en": {
+   "name": "Parsley"
+  }
+ },
+ {
+  "code": "coriander",
+  "category": "Herb",
+  "unit": "Gram",
+  "unitWeightGrams": 30,
+  "fr": {
+   "name": "Coriandre"
+  },
+  "en": {
+   "name": "Coriander",
+   "aliases": [
+    "cilantro"
+   ]
+  }
+ },
+ {
+  "code": "basil",
+  "category": "Herb",
+  "unit": "Gram",
+  "unitWeightGrams": 30,
+  "fr": {
+   "name": "Basilic"
+  },
+  "en": {
+   "name": "Basil"
+  }
+ },
+ {
+  "code": "chives",
+  "category": "Herb",
+  "unit": "Gram",
+  "unitWeightGrams": 30,
+  "fr": {
+   "name": "Ciboulette"
+  },
+  "en": {
+   "name": "Chives"
+  }
+ },
+ {
+  "code": "mint",
+  "category": "Herb",
+  "unit": "Gram",
+  "unitWeightGrams": 30,
+  "fr": {
+   "name": "Menthe"
+  },
+  "en": {
+   "name": "Mint"
+  }
+ },
+ {
+  "code": "thyme",
+  "category": "Herb",
+  "unit": "Gram",
+  "fr": {
+   "name": "Thym"
+  },
+  "en": {
+   "name": "Thyme"
+  }
+ },
+ {
+  "code": "rosemary",
+  "category": "Herb",
+  "unit": "Gram",
+  "fr": {
+   "name": "Romarin"
+  },
+  "en": {
+   "name": "Rosemary"
+  }
+ },
+ {
+  "code": "bay-leaf",
+  "category": "Herb",
+  "unit": "Piece",
+  "unitWeightGrams": 0.2,
+  "fr": {
+   "name": "Feuille de laurier",
+   "aliases": [
+    "laurier"
+   ]
+  },
+  "en": {
+   "name": "Bay leaf",
+   "plural": "Bay leaves"
+  }
+ },
+ {
+  "code": "dill",
+  "category": "Herb",
+  "unit": "Gram",
+  "fr": {
+   "name": "Aneth"
+  },
+  "en": {
+   "name": "Dill"
+  }
+ },
+ {
+  "code": "herbes-de-provence",
+  "category": "Herb",
+  "unit": "Gram",
+  "fr": {
+   "name": "Herbes de Provence"
+  },
+  "en": {
+   "name": "Herbes de Provence"
+  }
+ },
+ {
+  "code": "oregano",
+  "category": "Herb",
+  "unit": "Gram",
+  "fr": {
+   "name": "Origan"
+  },
+  "en": {
+   "name": "Oregano"
+  }
+ },
+ {
+  "code": "salt",
+  "category": "Spice",
+  "unit": "Gram",
+  "pantryStaple": true,
+  "fr": {
+   "name": "Sel",
+   "aliases": [
+    "sel fin",
+    "gros sel"
+   ]
+  },
+  "en": {
+   "name": "Salt"
+  }
+ },
+ {
+  "code": "pepper",
+  "category": "Spice",
+  "unit": "Gram",
+  "pantryStaple": true,
+  "fr": {
+   "name": "Poivre",
+   "aliases": [
+    "poivre noir"
+   ]
+  },
+  "en": {
+   "name": "Pepper",
+   "aliases": [
+    "black pepper"
+   ]
+  }
+ },
+ {
+  "code": "paprika",
+  "category": "Spice",
+  "unit": "Gram",
+  "fr": {
+   "name": "Paprika"
+  },
+  "en": {
+   "name": "Paprika"
+  }
+ },
+ {
+  "code": "cumin",
+  "category": "Spice",
+  "unit": "Gram",
+  "fr": {
+   "name": "Cumin"
+  },
+  "en": {
+   "name": "Cumin"
+  }
+ },
+ {
+  "code": "curry",
+  "category": "Spice",
+  "unit": "Gram",
+  "fr": {
+   "name": "Curry",
+   "aliases": [
+    "curry en poudre"
+   ]
+  },
+  "en": {
+   "name": "Curry powder",
+   "aliases": [
+    "curry"
+   ]
+  }
+ },
+ {
+  "code": "turmeric",
+  "category": "Spice",
+  "unit": "Gram",
+  "fr": {
+   "name": "Curcuma"
+  },
+  "en": {
+   "name": "Turmeric"
+  }
+ },
+ {
+  "code": "espelette",
+  "category": "Spice",
+  "unit": "Gram",
+  "fr": {
+   "name": "Piment d'Espelette"
+  },
+  "en": {
+   "name": "Espelette pepper"
+  }
+ },
+ {
+  "code": "chili-flakes",
+  "category": "Spice",
+  "unit": "Gram",
+  "fr": {
+   "name": "Piment en poudre",
+   "aliases": [
+    "piment",
+    "flocons de piment"
+   ]
+  },
+  "en": {
+   "name": "Chili powder",
+   "aliases": [
+    "chili flakes"
+   ]
+  }
+ },
+ {
+  "code": "cinnamon",
+  "category": "Spice",
+  "unit": "Gram",
+  "fr": {
+   "name": "Cannelle"
+  },
+  "en": {
+   "name": "Cinnamon"
+  }
+ },
+ {
+  "code": "nutmeg",
+  "category": "Spice",
+  "unit": "Gram",
+  "fr": {
+   "name": "Noix de muscade",
+   "aliases": [
+    "muscade"
+   ]
+  },
+  "en": {
+   "name": "Nutmeg"
+  }
+ },
+ {
+  "code": "ground-ginger",
+  "category": "Spice",
+  "unit": "Gram",
+  "fr": {
+   "name": "Gingembre en poudre"
+  },
+  "en": {
+   "name": "Ground ginger"
+  }
+ },
+ {
+  "code": "ras-el-hanout",
+  "category": "Spice",
+  "unit": "Gram",
+  "fr": {
+   "name": "Ras el hanout"
+  },
+  "en": {
+   "name": "Ras el hanout"
+  }
+ },
+ {
+  "code": "chicken-stock-cube",
+  "category": "Spice",
+  "unit": "Piece",
+  "unitWeightGrams": 10,
+  "fr": {
+   "name": "Cube de bouillon de volaille",
+   "aliases": [
+    "bouillon de volaille",
+    "bouillon de poulet"
+   ]
+  },
+  "en": {
+   "name": "Chicken stock cube",
+   "aliases": [
+    "chicken stock"
+   ]
+  }
+ },
+ {
+  "code": "vegetable-stock-cube",
+  "category": "Spice",
+  "unit": "Piece",
+  "unitWeightGrams": 10,
+  "fr": {
+   "name": "Cube de bouillon de légumes",
+   "aliases": [
+    "bouillon de légumes",
+    "bouillon"
+   ]
+  },
+  "en": {
+   "name": "Vegetable stock cube",
+   "aliases": [
+    "vegetable stock"
+   ]
+  }
+ },
+ {
+  "code": "beef-stock-cube",
+  "category": "Spice",
+  "unit": "Piece",
+  "unitWeightGrams": 10,
+  "fr": {
+   "name": "Cube de bouillon de bœuf",
+   "aliases": [
+    "bouillon de boeuf",
+    "fond de veau"
+   ]
+  },
+  "en": {
+   "name": "Beef stock cube",
+   "aliases": [
+    "beef stock"
+   ]
+  }
+ },
+ {
+  "code": "mustard",
+  "category": "Condiment",
+  "unit": "Gram",
+  "fr": {
+   "name": "Moutarde",
+   "aliases": [
+    "moutarde de dijon"
+   ]
+  },
+  "en": {
+   "name": "Mustard"
+  }
+ },
+ {
+  "code": "wholegrain-mustard",
+  "category": "Condiment",
+  "unit": "Gram",
+  "fr": {
+   "name": "Moutarde à l'ancienne"
+  },
+  "en": {
+   "name": "Wholegrain mustard"
+  }
+ },
+ {
+  "code": "balsamic-vinegar",
+  "category": "Condiment",
+  "unit": "Milliliter",
+  "fr": {
+   "name": "Vinaigre balsamique",
+   "aliases": [
+    "balsamique"
+   ]
+  },
+  "en": {
+   "name": "Balsamic vinegar"
+  }
+ },
+ {
+  "code": "wine-vinegar",
+  "category": "Condiment",
+  "unit": "Milliliter",
+  "fr": {
+   "name": "Vinaigre de vin",
+   "aliases": [
+    "vinaigre"
+   ]
+  },
+  "en": {
+   "name": "Wine vinegar",
+   "aliases": [
+    "vinegar"
+   ]
+  }
+ },
+ {
+  "code": "soy-sauce",
+  "category": "Condiment",
+  "unit": "Milliliter",
+  "fr": {
+   "name": "Sauce soja",
+   "aliases": [
+    "sauce soya"
+   ]
+  },
+  "en": {
+   "name": "Soy sauce"
+  }
+ },
+ {
+  "code": "ketchup",
+  "category": "Condiment",
+  "unit": "Gram",
+  "fr": {
+   "name": "Ketchup"
+  },
+  "en": {
+   "name": "Ketchup"
+  }
+ },
+ {
+  "code": "mayonnaise",
+  "category": "Condiment",
+  "unit": "Gram",
+  "fr": {
+   "name": "Mayonnaise",
+   "aliases": [
+    "mayo"
+   ]
+  },
+  "en": {
+   "name": "Mayonnaise",
+   "aliases": [
+    "mayo"
+   ]
+  }
+ },
+ {
+  "code": "capers",
+  "category": "Condiment",
+  "unit": "Gram",
+  "fr": {
+   "name": "Câpres",
+   "aliases": [
+    "câpre"
+   ]
+  },
+  "en": {
+   "name": "Capers"
+  }
+ },
+ {
+  "code": "gherkins",
+  "category": "Condiment",
+  "unit": "Gram",
+  "fr": {
+   "name": "Cornichons",
+   "aliases": [
+    "cornichon"
+   ]
+  },
+  "en": {
+   "name": "Gherkins",
+   "aliases": [
+    "pickles"
+   ]
+  }
+ },
+ {
+  "code": "black-olives",
+  "category": "Condiment",
+  "unit": "Gram",
+  "fr": {
+   "name": "Olives noires"
+  },
+  "en": {
+   "name": "Black olives"
+  }
+ },
+ {
+  "code": "green-olives",
+  "category": "Condiment",
+  "unit": "Gram",
+  "fr": {
+   "name": "Olives vertes"
+  },
+  "en": {
+   "name": "Green olives"
+  }
+ },
+ {
+  "code": "tabasco",
+  "category": "Condiment",
+  "unit": "Milliliter",
+  "fr": {
+   "name": "Sauce piquante",
+   "aliases": [
+    "tabasco"
+   ]
+  },
+  "en": {
+   "name": "Hot sauce",
+   "aliases": [
+    "tabasco"
+   ]
+  }
+ },
+ {
+  "code": "worcestershire",
+  "category": "Condiment",
+  "unit": "Milliliter",
+  "fr": {
+   "name": "Sauce Worcestershire"
+  },
+  "en": {
+   "name": "Worcestershire sauce"
+  }
+ },
+ {
+  "code": "fish-sauce",
+  "category": "Condiment",
+  "unit": "Milliliter",
+  "fr": {
+   "name": "Nuoc-mâm",
+   "aliases": [
+    "sauce poisson",
+    "nuoc mam"
+   ]
+  },
+  "en": {
+   "name": "Fish sauce"
+  }
+ },
+ {
+  "code": "tomato-paste",
+  "category": "Sauce",
+  "unit": "Gram",
+  "fr": {
+   "name": "Concentré de tomate",
+   "aliases": [
+    "double concentré"
+   ]
+  },
+  "en": {
+   "name": "Tomato paste"
+  }
+ },
+ {
+  "code": "tomato-sauce",
+  "category": "Sauce",
+  "unit": "Gram",
+  "fr": {
+   "name": "Coulis de tomate",
+   "aliases": [
+    "sauce tomate",
+    "passata"
+   ]
+  },
+  "en": {
+   "name": "Tomato passata",
+   "aliases": [
+    "tomato sauce",
+    "passata"
+   ]
+  }
+ },
+ {
+  "code": "canned-tomatoes",
+  "category": "Sauce",
+  "unit": "Gram",
+  "fr": {
+   "name": "Tomates concassées",
+   "aliases": [
+    "pulpe de tomate",
+    "tomates pelées"
+   ]
+  },
+  "en": {
+   "name": "Canned tomatoes",
+   "aliases": [
+    "chopped tomatoes"
+   ]
+  }
+ },
+ {
+  "code": "pesto",
+  "category": "Sauce",
+  "unit": "Gram",
+  "fr": {
+   "name": "Pesto",
+   "aliases": [
+    "pesto basilic"
+   ]
+  },
+  "en": {
+   "name": "Pesto"
+  }
+ },
+ {
+  "code": "almonds",
+  "category": "NutAndSeed",
+  "unit": "Gram",
+  "fr": {
+   "name": "Amandes",
+   "aliases": [
+    "amande"
+   ]
+  },
+  "en": {
+   "name": "Almonds"
+  }
+ },
+ {
+  "code": "walnuts",
+  "category": "NutAndSeed",
+  "unit": "Gram",
+  "fr": {
+   "name": "Cerneaux de noix",
+   "aliases": [
+    "noix"
+   ]
+  },
+  "en": {
+   "name": "Walnuts"
+  }
+ },
+ {
+  "code": "hazelnuts",
+  "category": "NutAndSeed",
+  "unit": "Gram",
+  "fr": {
+   "name": "Noisettes",
+   "aliases": [
+    "noisette"
+   ]
+  },
+  "en": {
+   "name": "Hazelnuts"
+  }
+ },
+ {
+  "code": "pine-nuts",
+  "category": "NutAndSeed",
+  "unit": "Gram",
+  "fr": {
+   "name": "Pignons de pin",
+   "aliases": [
+    "pignons"
+   ]
+  },
+  "en": {
+   "name": "Pine nuts"
+  }
+ },
+ {
+  "code": "sesame-seeds",
+  "category": "NutAndSeed",
+  "unit": "Gram",
+  "fr": {
+   "name": "Graines de sésame",
+   "aliases": [
+    "sésame"
+   ]
+  },
+  "en": {
+   "name": "Sesame seeds"
+  }
+ },
+ {
+  "code": "peanuts",
+  "category": "NutAndSeed",
+  "unit": "Gram",
+  "fr": {
+   "name": "Cacahuètes",
+   "aliases": [
+    "arachides",
+    "cacahouètes"
+   ]
+  },
+  "en": {
+   "name": "Peanuts"
+  }
+ },
+ {
+  "code": "cashews",
+  "category": "NutAndSeed",
+  "unit": "Gram",
+  "fr": {
+   "name": "Noix de cajou"
+  },
+  "en": {
+   "name": "Cashews",
+   "aliases": [
+    "cashew nuts"
+   ]
+  }
+ },
+ {
+  "code": "water",
+  "category": "Drink",
+  "unit": "Milliliter",
+  "pantryStaple": true,
+  "fr": {
+   "name": "Eau"
+  },
+  "en": {
+   "name": "Water"
+  }
+ },
+ {
+  "code": "white-wine",
+  "category": "Drink",
+  "unit": "Milliliter",
+  "fr": {
+   "name": "Vin blanc"
+  },
+  "en": {
+   "name": "White wine"
+  }
+ },
+ {
+  "code": "red-wine",
+  "category": "Drink",
+  "unit": "Milliliter",
+  "fr": {
+   "name": "Vin rouge"
+  },
+  "en": {
+   "name": "Red wine"
+  }
+ },
+ {
+  "code": "beer",
+  "category": "Drink",
+  "unit": "Milliliter",
+  "fr": {
+   "name": "Bière"
+  },
+  "en": {
+   "name": "Beer"
+  }
+ },
+ {
+  "code": "orange-juice",
+  "category": "Drink",
+  "unit": "Milliliter",
+  "fr": {
+   "name": "Jus d'orange"
+  },
+  "en": {
+   "name": "Orange juice"
+  }
+ }
+]
