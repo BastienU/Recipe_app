@@ -295,6 +295,20 @@ namespace RecipeApp.Api.Data.Migrations
                     b.ToTable("HouseholdMembers");
                 });
 
+            modelBuilder.Entity("RecipeApp.Domain.Entities.HouseholdUtensil", b =>
+                {
+                    b.Property<int>("HouseholdId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Utensil")
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.HasKey("HouseholdId", "Utensil");
+
+                    b.ToTable("HouseholdUtensils");
+                });
+
             modelBuilder.Entity("RecipeApp.Domain.Entities.Ingredient", b =>
                 {
                     b.Property<int>("Id")
@@ -409,6 +423,10 @@ namespace RecipeApp.Api.Data.Migrations
                     b.Property<int?>("AuthorId")
                         .HasColumnType("integer");
 
+                    b.Property<string>("Code")
+                        .HasMaxLength(60)
+                        .HasColumnType("character varying(60)");
+
                     b.Property<int>("CookTimeMinutes")
                         .HasColumnType("integer");
 
@@ -442,6 +460,9 @@ namespace RecipeApp.Api.Data.Migrations
 
                     b.HasIndex("AuthorId");
 
+                    b.HasIndex("Code")
+                        .IsUnique();
+
                     b.ToTable("Recipes", t =>
                         {
                             t.HasCheckConstraint("CK_Recipes_Servings", "\"Servings\" > 0");
@@ -457,6 +478,10 @@ namespace RecipeApp.Api.Data.Migrations
 
                     b.Property<int>("IngredientId")
                         .HasColumnType("integer");
+
+                    b.Property<string>("DisplayUnit")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
 
                     b.Property<bool>("IsOptional")
                         .HasColumnType("boolean");
@@ -497,6 +522,20 @@ namespace RecipeApp.Api.Data.Migrations
                         .IsUnique();
 
                     b.ToTable("RecipeSteps");
+                });
+
+            modelBuilder.Entity("RecipeApp.Domain.Entities.RecipeUtensil", b =>
+                {
+                    b.Property<int>("RecipeId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Utensil")
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.HasKey("RecipeId", "Utensil");
+
+                    b.ToTable("RecipeUtensils");
                 });
 
             modelBuilder.Entity("RecipeApp.Domain.Entities.StockItem", b =>
@@ -612,6 +651,17 @@ namespace RecipeApp.Api.Data.Migrations
                     b.Navigation("Household");
                 });
 
+            modelBuilder.Entity("RecipeApp.Domain.Entities.HouseholdUtensil", b =>
+                {
+                    b.HasOne("RecipeApp.Domain.Entities.Household", "Household")
+                        .WithMany("Utensils")
+                        .HasForeignKey("HouseholdId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Household");
+                });
+
             modelBuilder.Entity("RecipeApp.Domain.Entities.Ingredient", b =>
                 {
                     b.HasOne("RecipeApp.Domain.Entities.Ingredient", "Parent")
@@ -682,6 +732,17 @@ namespace RecipeApp.Api.Data.Migrations
                     b.Navigation("Recipe");
                 });
 
+            modelBuilder.Entity("RecipeApp.Domain.Entities.RecipeUtensil", b =>
+                {
+                    b.HasOne("RecipeApp.Domain.Entities.Recipe", "Recipe")
+                        .WithMany("Utensils")
+                        .HasForeignKey("RecipeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Recipe");
+                });
+
             modelBuilder.Entity("RecipeApp.Domain.Entities.StockItem", b =>
                 {
                     b.HasOne("RecipeApp.Domain.Entities.Household", "Household")
@@ -706,6 +767,8 @@ namespace RecipeApp.Api.Data.Migrations
                     b.Navigation("Members");
 
                     b.Navigation("StockItems");
+
+                    b.Navigation("Utensils");
                 });
 
             modelBuilder.Entity("RecipeApp.Domain.Entities.Ingredient", b =>
@@ -722,6 +785,8 @@ namespace RecipeApp.Api.Data.Migrations
                     b.Navigation("Ingredients");
 
                     b.Navigation("Steps");
+
+                    b.Navigation("Utensils");
                 });
 #pragma warning restore 612, 618
         }
