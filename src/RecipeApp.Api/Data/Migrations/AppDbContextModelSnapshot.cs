@@ -313,6 +313,10 @@ namespace RecipeApp.Api.Data.Migrations
                         .HasMaxLength(30)
                         .HasColumnType("character varying(30)");
 
+                    b.Property<string>("Code")
+                        .HasMaxLength(60)
+                        .HasColumnType("character varying(60)");
+
                     b.Property<bool>("IsPantryStaple")
                         .HasColumnType("boolean");
 
@@ -328,6 +332,9 @@ namespace RecipeApp.Api.Data.Migrations
                         .HasColumnType("numeric(8,2)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Code")
+                        .IsUnique();
 
                     b.HasIndex("ParentId");
 
