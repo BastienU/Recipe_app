@@ -1,0 +1,42 @@
+using RecipeApp.Shared.Units;
+
+namespace RecipeApp.Web.Services;
+
+/// <summary>
+/// French labels of storage places and units, and the default place of each category.
+/// </summary>
+public static class StockLabels
+{
+	public static readonly IReadOnlyList<(string Key, string Label)> Locations =
+	[
+		("Fridge", "Frigo"),
+		("Pantry", "Placard"),
+		("Freezer", "Congélateur")
+	];
+
+	private static readonly HashSet<string> FridgeCategories = ["Meat", "Fish", "Seafood", "Dairy", "Cheese", "Egg", "Herb"];
+
+	/// <summary>
+	/// Short label of a unit for a quantity field.
+	/// </summary>
+	public static string Unit(InputUnit unit)
+	{
+		return unit switch
+		{
+			InputUnit.Gram => "g",
+			InputUnit.Kilogram => "kg",
+			InputUnit.Milliliter => "ml",
+			InputUnit.Centiliter => "cl",
+			InputUnit.Liter => "L",
+			_ => "pièce(s)"
+		};
+	}
+
+	/// <summary>
+	/// Where an ingredient of this category is usually kept: fresh products in the fridge, the rest in the pantry.
+	/// </summary>
+	public static string DefaultLocation(string category)
+	{
+		return FridgeCategories.Contains(category) ? "Fridge" : "Pantry";
+	}
+}

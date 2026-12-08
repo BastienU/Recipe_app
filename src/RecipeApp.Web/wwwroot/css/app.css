@@ -125,3 +125,7 @@ code {
 .ingredient-search {
     max-width: 600px;
 }
+
+.quantity-input {
+    width: 7rem;
+}

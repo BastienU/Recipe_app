@@ -1,0 +1,74 @@
+@implements IDisposable
+@inject IngredientApi IngredientApi
+
+<div class="ingredient-search">
+	<input class="form-control" placeholder="@Placeholder" @bind="query" @bind:event="oninput" @bind:after="OnQueryChanged" />
+
+	@if (suggestions is not null)
+	{
+		@if (suggestions.Count == 0)
+		{
+			<div class="form-text">Introuvable ? Ajoutez-le depuis la page <a href="ingredients">Ingrédients</a>.</div>
+		}
+		else
+		{
+			<div class="list-group mt-1">
+				@foreach (var suggestion in suggestions)
+				{
+					<button type="button" class="list-group-item list-group-item-action" @onclick="() => SelectAsync(suggestion.Ingredient)">
+						@suggestion.Ingredient.Name
+						@if (suggestion.MatchedAlias is not null)
+						{
+							<small class="text-muted"> (« @suggestion.MatchedAlias »)</small>
+						}
+					</button>
+				}
+			</div>
+		}
+	}
+</div>
+
+@code {
+	[Parameter]
+	public EventCallback<IngredientDto> OnSelected { get; set; }
+
+	[Parameter]
+	public string Placeholder { get; set; } = "Quel ingrédient ? (ex. : tomate)";
+
+	private string query = "";
+	private List<IngredientSuggestionDto>? suggestions;
+	private CancellationTokenSource? searchCancellation;
+
+	/// <summary>
+	/// Searches 250 ms after the last keystroke, cancelling the previous search.
+	/// </summary>
+	private async Task OnQueryChanged()
+	{
+		searchCancellation?.Cancel();
+		searchCancellation = new CancellationTokenSource();
+		var token = searchCancellation.Token;
+		try
+		{
+			await Task.Delay(250, token);
+			suggestions = string.IsNullOrWhiteSpace(query) ? null : await IngredientApi.SearchAsync(query, token);
+		}
+		catch (OperationCanceledException)
+		{
+		}
+	}
+
+	/// <summary>
+	/// Hands the chosen ingredient to the parent and clears the field.
+	/// </summary>
+	private async Task SelectAsync(IngredientDto ingredient)
+	{
+		query = "";
+		suggestions = null;
+		await OnSelected.InvokeAsync(ingredient);
+	}
+
+	public void Dispose()
+	{
+		searchCancellation?.Cancel();
+	}
+}

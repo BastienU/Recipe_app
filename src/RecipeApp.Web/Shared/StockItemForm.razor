@@ -1,0 +1,91 @@
+@using RecipeApp.Shared.Units
+@using RecipeApp.Shared.Stock
+
+<div class="d-flex gap-2 flex-wrap align-items-end">
+	<div>
+		<label class="form-label small mb-0">Quantité</label>
+		<input type="number" class="form-control quantity-input" min="0" step="any" @bind="quantity" />
+	</div>
+	<div>
+		<label class="form-label small mb-0">Unité</label>
+		<select class="form-select" @bind="unit">
+			@foreach (var allowed in allowedUnits)
+			{
+				<option value="@allowed">@StockLabels.Unit(allowed)</option>
+			}
+		</select>
+	</div>
+	<div>
+		<label class="form-label small mb-0">À consommer avant</label>
+		<input type="date" class="form-control" @bind="expiryDate" />
+	</div>
+	<div>
+		<label class="form-label small mb-0">Rangé dans</label>
+		<select class="form-select" @bind="location">
+			@foreach (var (key, label) in StockLabels.Locations)
+			{
+				<option value="@key">@label</option>
+			}
+		</select>
+	</div>
+	<div>
+		<button class="btn btn-primary" disabled="@(quantity is null or <= 0)" @onclick="SubmitAsync">@SubmitLabel</button>
+		<button class="btn btn-link" @onclick="OnCancel">Annuler</button>
+	</div>
+</div>
+@if (Error is not null)
+{
+	<div class="text-danger mt-1">@Error</div>
+}
+
+@code {
+	[Parameter, EditorRequired]
+	public IngredientDto Ingredient { get; set; } = null!;
+
+	// Batch being edited; null when adding a new one
+	[Parameter]
+	public StockItemDto? Item { get; set; }
+
+	[Parameter]
+	public string SubmitLabel { get; set; } = "Ajouter";
+
+	[Parameter]
+	public string? Error { get; set; }
+
+	[Parameter]
+	public EventCallback<SaveStockItemRequest> OnSubmit { get; set; }
+
+	[Parameter]
+	public EventCallback OnCancel { get; set; }
+
+	private List<InputUnit> allowedUnits = [];
+	private decimal? quantity;
+	private InputUnit unit;
+	private DateOnly? expiryDate;
+	private string location = "Fridge";
+	private int? initializedFor;
+
+	/// <summary>
+	/// Fills the fields once per ingredient: values of the edited batch, or sensible defaults.
+	/// </summary>
+	protected override void OnParametersSet()
+	{
+		if (initializedFor == Ingredient.Id)
+			return;
+		initializedFor = Ingredient.Id;
+
+		allowedUnits = UnitConverter.AllowedUnits(Ingredient.BaseUnit, Ingredient.UnitWeightGrams);
+		unit = UnitConverter.DefaultUnit(Ingredient.BaseUnit);
+		quantity = Item?.Quantity ?? (Ingredient.BaseUnit == "Piece" ? 1 : null);
+		expiryDate = Item?.ExpiryDate;
+		location = Item?.Location ?? StockLabels.DefaultLocation(Ingredient.Category);
+	}
+
+	/// <summary>
+	/// Hands the typed values to the parent page, which calls the API.
+	/// </summary>
+	private async Task SubmitAsync()
+	{
+		await OnSubmit.InvokeAsync(new SaveStockItemRequest(Ingredient.Id, quantity!.Value, unit, expiryDate, location));
+	}
+}

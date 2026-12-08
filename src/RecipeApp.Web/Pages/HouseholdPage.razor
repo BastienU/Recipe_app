@@ -1,9 +1,11 @@
 @page "/households/{HouseholdId:int}"
 @attribute [Authorize]
+@using RecipeApp.Shared.Stock
+@using RecipeApp.Shared.Text
+@using RecipeApp.Shared.Units
 @inject HouseholdApi HouseholdApi
+@inject StockApi StockApi
 @inject CurrentHousehold CurrentHousehold
-@inject NavigationManager Navigation
-@inject IJSRuntime JS
 
 <PageTitle>@(household?.Name ?? "Foyer")</PageTitle>
 
@@ -13,78 +15,114 @@
 	<p>Ce foyer n'existe pas ou vous n'en faites pas partie.</p>
 	<a href="households">Retour à mes foyers</a>
 }
-else if (household is null)
+else if (household is null || stock is null)
 {
 	<p>Chargement…</p>
 }
 else
 {
-	<h1>🏠 @household.Name</h1>
-
-	<div class="alert alert-light border">
-		Le stock et les suggestions de repas de ce foyer arrivent dans les prochaines étapes.
+	<div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+		<h1 class="mb-0">🏠 @household.Name</h1>
+		<a class="btn btn-sm btn-outline-secondary" href="households/@HouseholdId/settings">⚙️ Paramètres du foyer</a>
 	</div>
 
-	<h2 class="h5 mt-4">Inviter quelqu'un</h2>
-	<p>Partagez ce code : la personne le saisit dans « Mes foyers », rubrique « Rejoindre un foyer ».</p>
-	<div class="d-flex align-items-center gap-2 mb-2">
-		<code class="invite-code">@household.InviteCode</code>
-		<button class="btn btn-sm btn-outline-secondary" @onclick="CopyCodeAsync">@(copied ? "Copié !" : "Copier")</button>
-		@if (household.IsOwner)
-		{
-			<button class="btn btn-sm btn-outline-danger" @onclick="RegenerateCodeAsync">Changer le code</button>
-		}
-	</div>
-
-	<h2 class="h5 mt-4">Membres</h2>
-	<ul class="list-group mb-4">
-		@foreach (var member in household.Members)
-		{
-			<li class="list-group-item d-flex justify-content-between">
-				<span>@member.Email</span>
-				@if (member.IsOwner)
-				{
-					<span class="badge bg-primary">propriétaire</span>
-				}
-			</li>
-		}
-	</ul>
-
-	@if (confirmLeave)
+	@if (ExpiringSoon.Count > 0)
 	{
-		<p class="text-danger">
-			@(household.Members.Count == 1
-				? "Vous êtes le dernier membre : le foyer et tout son stock seront supprimés."
-				: "Vous ne verrez plus ce foyer, sauf si on vous invite à nouveau.")
-		</p>
-		<button class="btn btn-danger" @onclick="LeaveAsync">Confirmer</button>
-		<button class="btn btn-link" @onclick="() => confirmLeave = false">Annuler</button>
+		<div class="alert alert-warning mt-3">
+			<strong>À utiliser vite :</strong>
+			@string.Join(", ", ExpiringSoon.Select(item => $"{DisplayName(item)} ({ExpiryLabel(item.ExpiryDate!.Value).ToLowerInvariant()})"))
+		</div>
 	}
-	else
+
+	<div class="card my-3">
+		<div class="card-body">
+			<h2 class="h5">Ajouter au stock</h2>
+			@if (adding is null)
+			{
+				<IngredientPicker OnSelected="ingredient => { adding = ingredient; addError = null; }" />
+			}
+			else
+			{
+				<p class="mb-2"><strong>@adding.Name</strong></p>
+				<StockItemForm Ingredient="adding" Error="addError" OnSubmit="AddAsync" OnCancel="() => adding = null" />
+			}
+		</div>
+	</div>
+
+	@foreach (var (key, label) in StockLabels.Locations)
 	{
-		<button class="btn btn-outline-danger" @onclick="() => confirmLeave = true">Quitter ce foyer</button>
+		var items = stock.Where(item => item.Location == key).ToList();
+		<h2 class="h5 mt-4">@label <small class="text-muted">(@items.Count)</small></h2>
+		@if (items.Count == 0)
+		{
+			<p class="text-muted">Rien pour l'instant.</p>
+			continue;
+		}
+
+		<ul class="list-group">
+			@foreach (var item in items)
+			{
+				<li class="list-group-item">
+					@if (editingId == item.Id)
+					{
+						<p class="mb-2"><strong>@item.Ingredient.Name</strong></p>
+						<StockItemForm Ingredient="item.Ingredient" Item="item" SubmitLabel="Enregistrer" Error="editError"
+									   OnSubmit="request => UpdateAsync(item.Id, request)" OnCancel="() => editingId = null" />
+					}
+					else
+					{
+						<div class="d-flex justify-content-between align-items-center gap-2">
+							<span>
+								@DisplayName(item) <span class="text-muted">— @UnitConverter.Format(item.Quantity, item.Ingredient.BaseUnit, AppCulture.Current)</span>
+								@if (item.ExpiryDate is not null)
+								{
+									<span class="badge ms-1 @ExpiryClass(item.ExpiryDate.Value)">@ExpiryLabel(item.ExpiryDate.Value)</span>
+								}
+							</span>
+							<span class="text-nowrap">
+								<button class="btn btn-sm btn-outline-secondary" title="Modifier" @onclick="() => StartEdit(item.Id)">✏️</button>
+								<button class="btn btn-sm btn-outline-danger" title="Retirer du stock" @onclick="() => DeleteAsync(item.Id)">🗑</button>
+							</span>
+						</div>
+					}
+				</li>
+			}
+		</ul>
 	}
 }
 
 @code {
+	private const int SoonDays = 3;
+
 	[Parameter]
 	public int HouseholdId { get; set; }
 
 	private HouseholdDetailsDto? household;
+	private List<StockItemDto>? stock;
 	private bool notFound;
-	private bool copied;
-	private bool confirmLeave;
+	private IngredientDto? adding;
+	private string? addError;
+	private int? editingId;
+	private string? editError;
+
+	private static DateOnly Today => DateOnly.FromDateTime(DateTime.Today);
+
+	// Expired or expiring within a few days
+	private List<StockItemDto> ExpiringSoon => stock!
+		.Where(item => item.ExpiryDate is not null && item.ExpiryDate.Value.DayNumber - Today.DayNumber <= SoonDays)
+		.ToList();
 
 	/// <summary>
-	/// Loads the household, shows it in the header and makes it the default one.
+	/// Loads the household and its stock, shows it in the header and makes it the default one.
 	/// Runs again when navigating from one household to another.
 	/// </summary>
 	protected override async Task OnParametersSetAsync()
 	{
 		household = null;
+		stock = null;
 		notFound = false;
-		confirmLeave = false;
-		copied = false;
+		adding = null;
+		editingId = null;
 
 		household = await HouseholdApi.GetAsync(HouseholdId);
 		if (household is null)
@@ -95,35 +133,92 @@ else
 		}
 
 		CurrentHousehold.Set(household.Id, household.Name);
+		stock = await StockApi.GetAsync(HouseholdId);
 		await HouseholdApi.SetLastHouseholdAsync(household.Id);
 	}
 
 	/// <summary>
-	/// Copies the invite code to the clipboard.
+	/// Adds the batch, then reloads the stock to keep the expiry order.
 	/// </summary>
-	private async Task CopyCodeAsync()
+	private async Task AddAsync(SaveStockItemRequest request)
 	{
-		await JS.InvokeVoidAsync("navigator.clipboard.writeText", household!.InviteCode);
-		copied = true;
+		var outcome = await StockApi.AddAsync(HouseholdId, request);
+		addError = outcome.Error;
+		if (outcome.Item is null)
+			return;
+
+		adding = null;
+		stock = await StockApi.GetAsync(HouseholdId);
 	}
 
 	/// <summary>
-	/// Asks the API for a new invite code; the old one stops working.
+	/// Opens the edit form of a batch.
 	/// </summary>
-	private async Task RegenerateCodeAsync()
+	private void StartEdit(int itemId)
 	{
-		var code = await HouseholdApi.RegenerateInviteCodeAsync(HouseholdId);
-		household = household! with { InviteCode = code };
-		copied = false;
+		editingId = itemId;
+		editError = null;
 	}
 
 	/// <summary>
-	/// Leaves the household and goes back to the household list.
+	/// Saves the edited batch, then reloads the stock.
 	/// </summary>
-	private async Task LeaveAsync()
+	private async Task UpdateAsync(int itemId, SaveStockItemRequest request)
 	{
-		await HouseholdApi.LeaveAsync(HouseholdId);
-		CurrentHousehold.Set(null, null);
-		Navigation.NavigateTo("households");
+		var outcome = await StockApi.UpdateAsync(HouseholdId, itemId, request);
+		editError = outcome.Error;
+		if (outcome.Item is null)
+			return;
+
+		editingId = null;
+		stock = await StockApi.GetAsync(HouseholdId);
+	}
+
+	/// <summary>
+	/// Removes the batch from the stock.
+	/// </summary>
+	private async Task DeleteAsync(int itemId)
+	{
+		await StockApi.DeleteAsync(HouseholdId, itemId);
+		stock!.RemoveAll(item => item.Id == itemId);
+	}
+
+	/// <summary>
+	/// Ingredient name, in the plural for 2 pieces or more ("6 œufs").
+	/// </summary>
+	private static string DisplayName(StockItemDto item)
+	{
+		var ingredient = item.Ingredient;
+		if (ingredient.BaseUnit == "Piece" && IngredientNameFormatter.UsesPlural(item.Quantity))
+			return IngredientNameFormatter.Pluralize(ingredient.Name, ingredient.PluralName, AppCulture.Current);
+		return ingredient.Name;
+	}
+
+	/// <summary>
+	/// "Périmé", "Aujourd'hui", "Dans 2 j" or the date.
+	/// </summary>
+	private static string ExpiryLabel(DateOnly expiry)
+	{
+		var days = expiry.DayNumber - Today.DayNumber;
+		if (days < 0)
+			return "Périmé";
+		if (days == 0)
+			return "Aujourd'hui";
+		if (days <= SoonDays)
+			return $"Dans {days} j";
+		return expiry.ToString("dd/MM/yyyy");
+	}
+
+	/// <summary>
+	/// Red when expired, orange when soon, grey otherwise.
+	/// </summary>
+	private static string ExpiryClass(DateOnly expiry)
+	{
+		var days = expiry.DayNumber - Today.DayNumber;
+		if (days < 0)
+			return "bg-danger";
+		if (days <= SoonDays)
+			return "bg-warning text-dark";
+		return "bg-light text-dark border";
 	}
 }
