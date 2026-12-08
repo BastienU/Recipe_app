@@ -2,7 +2,8 @@ using System.Globalization;
 
 namespace RecipeApp.Shared.Units;
 
-// Units a quantity can be typed in, converted to the ingredient's base unit before storage
+// Units a quantity can be typed in, converted to the ingredient's base unit before storage.
+// New values go at the end: they are sent as numbers in JSON.
 public enum InputUnit
 {
 	Gram,
@@ -10,7 +11,10 @@ public enum InputUnit
 	Milliliter,
 	Centiliter,
 	Liter,
-	Piece
+	Piece,
+	Tablespoon,
+	Teaspoon,
+	Pinch
 }
 
 public static class UnitConverter
@@ -44,28 +48,66 @@ public static class UnitConverter
 	}
 
 	/// <summary>
+	/// Units offered in a recipe: those of the stock, plus spoons (and pinches for solids).
+	/// </summary>
+	public static List<InputUnit> AllowedRecipeUnits(string baseUnit, decimal? unitWeightGrams)
+	{
+		var units = AllowedUnits(baseUnit, unitWeightGrams);
+		if (baseUnit == "Gram")
+			units.AddRange([InputUnit.Tablespoon, InputUnit.Teaspoon, InputUnit.Pinch]);
+		else if (baseUnit == "Milliliter")
+			units.AddRange([InputUnit.Tablespoon, InputUnit.Teaspoon]);
+		return units;
+	}
+
+	/// <summary>
 	/// Converts a typed quantity to the ingredient's base unit, rounded to 2 decimals.
+	/// Spoons are approximations (1 tablespoon = 15 g or 15 ml, whatever the ingredient).
 	/// Returns null when the unit doesn't fit the ingredient (litres of flour).
 	/// </summary>
 	public static decimal? ToBase(decimal quantity, InputUnit unit, string baseUnit, decimal? unitWeightGrams)
 	{
-		if (!AllowedUnits(baseUnit, unitWeightGrams).Contains(unit))
+		if (!AllowedRecipeUnits(baseUnit, unitWeightGrams).Contains(unit))
 			return null;
 
-		var value = unit switch
-		{
-			InputUnit.Kilogram => quantity * 1000,
-			InputUnit.Centiliter => quantity * 10,
-			InputUnit.Liter => quantity * 1000,
-			_ => quantity
-		};
-
+		decimal value;
 		if (baseUnit == "Gram" && unit == InputUnit.Piece)
 			value = quantity * unitWeightGrams!.Value;
 		else if (baseUnit == "Piece" && unit != InputUnit.Piece)
-			value /= unitWeightGrams!.Value;
+			value = quantity * Factor(unit) / unitWeightGrams!.Value;
+		else
+			value = quantity * Factor(unit);
 
 		return Math.Round(value, 2);
+	}
+
+	/// <summary>
+	/// Converts a quantity stored in base unit back to the unit chosen by the recipe author.
+	/// </summary>
+	public static decimal FromBase(decimal quantity, InputUnit unit, string baseUnit, decimal? unitWeightGrams)
+	{
+		if (baseUnit == "Gram" && unit == InputUnit.Piece && unitWeightGrams > 0)
+			return quantity / unitWeightGrams.Value;
+		if (baseUnit == "Piece" && unit != InputUnit.Piece && unitWeightGrams > 0)
+			return quantity * unitWeightGrams.Value / Factor(unit);
+		return quantity / Factor(unit);
+	}
+
+	/// <summary>
+	/// Grams or millilitres in one unit (pieces count as 1).
+	/// </summary>
+	private static decimal Factor(InputUnit unit)
+	{
+		return unit switch
+		{
+			InputUnit.Kilogram => 1000,
+			InputUnit.Centiliter => 10,
+			InputUnit.Liter => 1000,
+			InputUnit.Tablespoon => 15,
+			InputUnit.Teaspoon => 5,
+			InputUnit.Pinch => 0.5m,
+			_ => 1
+		};
 	}
 
 	/// <summary>

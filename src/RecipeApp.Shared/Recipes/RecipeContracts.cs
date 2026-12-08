@@ -1,0 +1,37 @@
+using RecipeApp.Shared.Ingredients;
+using RecipeApp.Shared.Units;
+
+namespace RecipeApp.Shared.Recipes;
+
+// Difficulty: 1 easy, 2 medium, 3 hard
+public record RecipeSummaryDto(int Id, string Title, int Servings, int PrepTimeMinutes, int CookTimeMinutes, int Difficulty, int IngredientCount, bool IsMine);
+
+// Quantity is in the ingredient's base unit, 0 meaning "to taste"; DisplayUnit is the unit chosen by the author
+public record RecipeIngredientDto(IngredientDto Ingredient, decimal Quantity, InputUnit? DisplayUnit, bool IsOptional);
+
+public record RecipeDetailsDto(
+	int Id,
+	string Title,
+	string? Description,
+	string Language,
+	int Servings,
+	int PrepTimeMinutes,
+	int CookTimeMinutes,
+	int Difficulty,
+	bool IsMine,
+	List<RecipeIngredientDto> Ingredients,
+	List<string> Steps);
+
+// Quantity null or 0 means "to taste" (salt, pepper...)
+public record SaveRecipeIngredient(int IngredientId, decimal? Quantity, InputUnit? Unit, bool IsOptional);
+
+public record SaveRecipeRequest(
+	string Title,
+	string? Description,
+	string Language,
+	int Servings,
+	int PrepTimeMinutes,
+	int CookTimeMinutes,
+	int Difficulty,
+	List<SaveRecipeIngredient> Ingredients,
+	List<string> Steps);

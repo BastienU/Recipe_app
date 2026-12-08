@@ -36,6 +36,33 @@ public class UnitConverterTests
 	}
 
 	[Theory]
+	[InlineData(2, InputUnit.Tablespoon, "Milliliter", 0, 30)]
+	[InlineData(1, InputUnit.Pinch, "Gram", 0, 0.5)]
+	public void ToBase_ConvertsSpoonsAndPinches(decimal quantity, InputUnit unit, string baseUnit, int unitWeight, decimal expected)
+	{
+		Assert.Equal(expected, UnitConverter.ToBase(quantity, unit, baseUnit, ToWeight(unitWeight)));
+	}
+
+	[Theory]
+	[InlineData(1500, InputUnit.Kilogram, "Gram", 0, 1.5)]
+	[InlineData(30, InputUnit.Tablespoon, "Milliliter", 0, 2)]
+	[InlineData(450, InputUnit.Piece, "Gram", 150, 3)]
+	[InlineData(2, InputUnit.Gram, "Piece", 50, 100)]
+	public void FromBase_IsTheInverseOfToBase(decimal baseQuantity, InputUnit unit, string baseUnit, int unitWeight, decimal expected)
+	{
+		Assert.Equal(expected, UnitConverter.FromBase(baseQuantity, unit, baseUnit, ToWeight(unitWeight)));
+	}
+
+	[Fact]
+	public void AllowedRecipeUnits_AddsSpoonsOnlyWhereTheyMakeSense()
+	{
+		Assert.Contains(InputUnit.Pinch, UnitConverter.AllowedRecipeUnits("Gram", null));
+		Assert.DoesNotContain(InputUnit.Pinch, UnitConverter.AllowedRecipeUnits("Milliliter", null));
+		Assert.DoesNotContain(InputUnit.Tablespoon, UnitConverter.AllowedRecipeUnits("Piece", 50));
+		Assert.DoesNotContain(InputUnit.Tablespoon, UnitConverter.AllowedUnits("Gram", null));
+	}
+
+	[Theory]
 	[InlineData(300, 100, "3 × 100 g")]
 	[InlineData(700, 500, "1 × 500 g + 200 g")]
 	[InlineData(200, 500, "200 g (sur 500 g)")]

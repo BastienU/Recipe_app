@@ -66,6 +66,7 @@ app.MapMeEndpoints();
 app.MapHouseholdEndpoints();
 app.MapIngredientEndpoints();
 app.MapStockEndpoints();
+app.MapRecipeEndpoints();
 
 // Lets Render (and us) check that the API is up
 app.MapGet("/health", () => Results.Ok("OK"));
