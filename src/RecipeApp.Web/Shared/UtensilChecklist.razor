@@ -1,0 +1,32 @@
+<div class="utensil-grid">
+	@foreach (var (key, label) in UtensilLabels.All)
+	{
+		<div class="form-check">
+			<input class="form-check-input" type="checkbox" id="@($"{IdPrefix}-{key}")" checked="@Selected.Contains(key)" @onchange="() => Toggle(key)" />
+			<label class="form-check-label" for="@($"{IdPrefix}-{key}")">@label</label>
+		</div>
+	}
+</div>
+
+@code {
+	// Keys of the checked utensils; the parent reads it when saving
+	[Parameter, EditorRequired]
+	public HashSet<string> Selected { get; set; } = null!;
+
+	// Keeps the checkbox ids unique when the list appears twice on a page
+	[Parameter]
+	public string IdPrefix { get; set; } = "utensil";
+
+	[Parameter]
+	public EventCallback OnChanged { get; set; }
+
+	/// <summary>
+	/// Checks or unchecks a utensil.
+	/// </summary>
+	private async Task Toggle(string key)
+	{
+		if (!Selected.Remove(key))
+			Selected.Add(key);
+		await OnChanged.InvokeAsync();
+	}
+}

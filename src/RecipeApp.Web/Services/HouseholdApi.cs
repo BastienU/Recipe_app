@@ -87,4 +87,13 @@ public class HouseholdApi(HttpClient http)
 		var response = await http.PutAsJsonAsync("api/me/last-household", new SetLastHouseholdRequest(householdId));
 		response.EnsureSuccessStatusCode();
 	}
+
+	/// <summary>
+	/// Replaces the household's utensils.
+	/// </summary>
+	public async Task SetUtensilsAsync(int householdId, IEnumerable<string> utensils)
+	{
+		var response = await http.PutAsJsonAsync($"api/households/{householdId}/utensils", new SetUtensilsRequest(utensils.ToList()));
+		response.EnsureSuccessStatusCode();
+	}
 }

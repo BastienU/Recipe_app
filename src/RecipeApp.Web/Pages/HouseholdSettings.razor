@@ -22,6 +22,15 @@ else
 	<a href="households/@HouseholdId">← Retour au stock</a>
 	<h1>Paramètres de « @household.Name »</h1>
 
+	<h2 class="h5 mt-4">Ustensiles</h2>
+	<p>Cochez ce que vous avez : les suggestions ne proposeront que des recettes réalisables avec. Casseroles, poêles et saladiers sont toujours considérés comme présents.</p>
+	<UtensilChecklist Selected="utensils" OnChanged="() => utensilsSaved = false" />
+	<button class="btn btn-primary btn-sm mt-2" @onclick="SaveUtensilsAsync">Enregistrer les ustensiles</button>
+	@if (utensilsSaved)
+	{
+		<span class="text-success ms-2">Enregistré ✓</span>
+	}
+
 	<h2 class="h5 mt-4">Inviter quelqu'un</h2>
 	<p>Partagez ce code : la personne le saisit dans « Mes foyers », rubrique « Rejoindre un foyer ».</p>
 	<div class="d-flex align-items-center gap-2 mb-2">
@@ -71,6 +80,8 @@ else
 	private bool notFound;
 	private bool copied;
 	private bool confirmLeave;
+	private HashSet<string> utensils = [];
+	private bool utensilsSaved;
 
 	/// <summary>
 	/// Loads the household and shows it in the header.
@@ -91,6 +102,17 @@ else
 		}
 
 		CurrentHousehold.Set(household.Id, household.Name);
+		utensils = household.Utensils.ToHashSet();
+		utensilsSaved = false;
+	}
+
+	/// <summary>
+	/// Saves the checked utensils.
+	/// </summary>
+	private async Task SaveUtensilsAsync()
+	{
+		await HouseholdApi.SetUtensilsAsync(HouseholdId, utensils);
+		utensilsSaved = true;
 	}
 
 	/// <summary>

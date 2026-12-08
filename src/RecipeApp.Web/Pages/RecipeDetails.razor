@@ -20,7 +20,13 @@ else if (recipe is null)
 else
 {
 	<div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mt-2">
-		<h1>@recipe.Title</h1>
+		<h1>
+			@recipe.Title
+			@if (recipe.IsShipped)
+			{
+				<span class="badge bg-secondary fs-6 align-middle">recette du site</span>
+			}
+		</h1>
 		@if (recipe.IsMine)
 		{
 			<span class="text-nowrap">
@@ -46,6 +52,14 @@ else
 		}
 		· @RecipeFormat.Difficulty(recipe.Difficulty)
 	</p>
+
+	@if (recipe.Utensils.Count > 0)
+	{
+		<p>
+			<strong>Ustensiles :</strong>
+			@string.Join(", ", recipe.Utensils.Select(UtensilLabels.Label))
+		</p>
+	}
 
 	@if (recipe.Description is not null)
 	{

@@ -83,6 +83,12 @@ else
 			<div class="text-danger mb-3">@ingredientMessage</div>
 		}
 
+		<h2 class="h5">Ustensiles nécessaires</h2>
+		<p class="form-text mt-0">Inutile de cocher casseroles, poêles ou saladiers.</p>
+		<div class="mb-4">
+			<UtensilChecklist Selected="utensils" />
+		</div>
+
 		<h2 class="h5">Étapes</h2>
 		@for (var i = 0; i < steps.Count; i++)
 		{
@@ -123,6 +129,7 @@ else
 	private int difficulty = 1;
 	private List<IngredientLine> ingredients = [];
 	private List<StepLine> steps = [new()];
+	private HashSet<string> utensils = ["Hob"];
 	private string? ingredientMessage;
 	private string? saveError;
 	private bool busy;
@@ -153,6 +160,7 @@ else
 		difficulty = recipe.Difficulty;
 		ingredients = recipe.Ingredients.Select(IngredientLine.From).ToList();
 		steps = recipe.Steps.Select(text => new StepLine { Text = text }).ToList();
+		utensils = recipe.Utensils.ToHashSet();
 		loaded = true;
 	}
 
@@ -199,7 +207,8 @@ else
 			cookTime,
 			difficulty,
 			ingredients.Select(line => new SaveRecipeIngredient(line.Ingredient.Id, line.Quantity, line.Quantity is null or 0 ? null : line.Unit, line.IsOptional)).ToList(),
-			stepTexts);
+			stepTexts,
+			utensils.ToList());
 
 		busy = true;
 		var outcome = await RecipeApi.SaveAsync(RecipeId, request);

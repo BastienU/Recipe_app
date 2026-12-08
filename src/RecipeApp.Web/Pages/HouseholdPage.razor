@@ -26,6 +26,13 @@ else
 		<a class="btn btn-sm btn-outline-secondary" href="households/@HouseholdId/settings">⚙️ Paramètres du foyer</a>
 	</div>
 
+	@if (household.Utensils.Count == 0)
+	{
+		<div class="alert alert-info mt-3">
+			Indiquez vos ustensiles (four, robot cuiseur…) dans les <a href="households/@HouseholdId/settings">paramètres du foyer</a> pour des suggestions adaptées.
+		</div>
+	}
+
 	@if (ExpiringSoon.Count > 0)
 	{
 		<div class="alert alert-warning mt-3">
