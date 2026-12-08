@@ -1,0 +1,236 @@
+@page "/recipes/new"
+@page "/recipes/{RecipeId:int}/edit"
+@attribute [Authorize]
+@using RecipeApp.Shared.Recipes
+@using RecipeApp.Shared.Units
+@inject RecipeApi RecipeApi
+@inject NavigationManager Navigation
+
+<PageTitle>@(RecipeId is null ? "Nouvelle recette" : "Modifier la recette")</PageTitle>
+
+<a href="@(RecipeId is null ? "recipes" : $"recipes/{RecipeId}")">← Retour</a>
+<h1>@(RecipeId is null ? "Nouvelle recette" : "Modifier la recette")</h1>
+
+@if (loadError is not null)
+{
+	<p class="text-danger">@loadError</p>
+}
+else if (!loaded)
+{
+	<p>Chargement…</p>
+}
+else
+{
+	<div class="recipe-editor">
+		<div class="mb-3">
+			<label class="form-label">Titre</label>
+			<input class="form-control" maxlength="150" @bind="title" placeholder="Ex. : Gratin de courgettes" />
+		</div>
+		<div class="mb-3">
+			<label class="form-label">Description <small class="text-muted">(facultatif)</small></label>
+			<textarea class="form-control" rows="2" maxlength="2000" @bind="description"></textarea>
+		</div>
+
+		<div class="d-flex gap-3 flex-wrap mb-4">
+			<div>
+				<label class="form-label">Personnes</label>
+				<input type="number" class="form-control quantity-input" min="1" max="50" @bind="servings" />
+			</div>
+			<div>
+				<label class="form-label">Préparation (min)</label>
+				<input type="number" class="form-control quantity-input" min="0" @bind="prepTime" />
+			</div>
+			<div>
+				<label class="form-label">Cuisson (min)</label>
+				<input type="number" class="form-control quantity-input" min="0" @bind="cookTime" />
+			</div>
+			<div>
+				<label class="form-label">Difficulté</label>
+				<select class="form-select" @bind="difficulty">
+					@foreach (var (value, label) in RecipeFormat.Difficulties)
+					{
+						<option value="@value">@label</option>
+					}
+				</select>
+			</div>
+		</div>
+
+		<h2 class="h5">Ingrédients <small class="text-muted">(quantités pour @servings personne@(servings > 1 ? "s" : ""))</small></h2>
+		@foreach (var line in ingredients)
+		{
+			<div class="d-flex gap-2 flex-wrap align-items-center mb-2">
+				<span class="ingredient-name">@line.Ingredient.Name</span>
+				<input type="number" class="form-control quantity-input" min="0" step="any" placeholder="au goût" @bind="line.Quantity" />
+				<select class="form-select w-auto" @bind="line.Unit">
+					@foreach (var unit in UnitConverter.AllowedRecipeUnits(line.Ingredient.BaseUnit, line.Ingredient.UnitWeightGrams))
+					{
+						<option value="@unit">@StockLabels.Unit(unit)</option>
+					}
+				</select>
+				<div class="form-check">
+					<input class="form-check-input" type="checkbox" id="optional-@line.Ingredient.Id" @bind="line.IsOptional" />
+					<label class="form-check-label" for="optional-@line.Ingredient.Id">facultatif</label>
+				</div>
+				<button class="btn btn-sm btn-outline-danger" title="Retirer" @onclick="() => ingredients.Remove(line)">✕</button>
+			</div>
+		}
+		<div class="mb-1">
+			<IngredientPicker Placeholder="Ajouter un ingrédient…" OnSelected="AddIngredient" />
+		</div>
+		<div class="form-text mb-4">Laissez la quantité vide pour « selon le goût » (sel, poivre…).</div>
+		@if (ingredientMessage is not null)
+		{
+			<div class="text-danger mb-3">@ingredientMessage</div>
+		}
+
+		<h2 class="h5">Étapes</h2>
+		@for (var i = 0; i < steps.Count; i++)
+		{
+			var index = i;
+			<div class="d-flex gap-2 align-items-start mb-2">
+				<span class="step-number">@(index + 1).</span>
+				<textarea class="form-control" rows="2" maxlength="1000" @bind="steps[index].Text"></textarea>
+				<div class="d-flex flex-column gap-1">
+					<button class="btn btn-sm btn-outline-secondary" title="Monter" disabled="@(index == 0)" @onclick="() => MoveStep(index, -1)">↑</button>
+					<button class="btn btn-sm btn-outline-secondary" title="Descendre" disabled="@(index == steps.Count - 1)" @onclick="() => MoveStep(index, 1)">↓</button>
+				</div>
+				<button class="btn btn-sm btn-outline-danger" title="Supprimer l'étape" @onclick="() => steps.RemoveAt(index)">✕</button>
+			</div>
+		}
+		<button class="btn btn-sm btn-outline-primary mb-4" @onclick="() => steps.Add(new StepLine())">+ Ajouter une étape</button>
+
+		@if (saveError is not null)
+		{
+			<div class="alert alert-danger">@saveError</div>
+		}
+		<div>
+			<button class="btn btn-primary" disabled="@busy" @onclick="SaveAsync">Enregistrer la recette</button>
+		</div>
+	</div>
+}
+
+@code {
+	[Parameter]
+	public int? RecipeId { get; set; }
+
+	private bool loaded;
+	private string? loadError;
+	private string title = "";
+	private string? description;
+	private int servings = 4;
+	private int prepTime = 15;
+	private int cookTime;
+	private int difficulty = 1;
+	private List<IngredientLine> ingredients = [];
+	private List<StepLine> steps = [new()];
+	private string? ingredientMessage;
+	private string? saveError;
+	private bool busy;
+
+	/// <summary>
+	/// Empty form for a new recipe, or the recipe's current content when editing (author only).
+	/// </summary>
+	protected override async Task OnParametersSetAsync()
+	{
+		if (RecipeId is null)
+		{
+			loaded = true;
+			return;
+		}
+
+		var recipe = await RecipeApi.GetAsync(RecipeId.Value);
+		if (recipe is null || !recipe.IsMine)
+		{
+			loadError = recipe is null ? "Cette recette n'existe pas." : "Seul l'auteur de la recette peut la modifier.";
+			return;
+		}
+
+		title = recipe.Title;
+		description = recipe.Description;
+		servings = recipe.Servings;
+		prepTime = recipe.PrepTimeMinutes;
+		cookTime = recipe.CookTimeMinutes;
+		difficulty = recipe.Difficulty;
+		ingredients = recipe.Ingredients.Select(IngredientLine.From).ToList();
+		steps = recipe.Steps.Select(text => new StepLine { Text = text }).ToList();
+		loaded = true;
+	}
+
+	/// <summary>
+	/// Adds the picked ingredient, once.
+	/// </summary>
+	private void AddIngredient(IngredientDto ingredient)
+	{
+		if (ingredients.Any(line => line.Ingredient.Id == ingredient.Id))
+		{
+			ingredientMessage = $"« {ingredient.Name} » est déjà dans la liste.";
+			return;
+		}
+		ingredientMessage = null;
+		ingredients.Add(new IngredientLine { Ingredient = ingredient, Unit = UnitConverter.DefaultUnit(ingredient.BaseUnit) });
+	}
+
+	/// <summary>
+	/// Swaps a step with the one above (-1) or below (+1).
+	/// </summary>
+	private void MoveStep(int index, int direction)
+	{
+		(steps[index], steps[index + direction]) = (steps[index + direction], steps[index]);
+	}
+
+	/// <summary>
+	/// Checks the essentials, sends the recipe and opens it once saved.
+	/// </summary>
+	private async Task SaveAsync()
+	{
+		var stepTexts = steps.Select(s => s.Text.Trim()).Where(t => t.Length > 0).ToList();
+		if (string.IsNullOrWhiteSpace(title) || ingredients.Count == 0 || stepTexts.Count == 0)
+		{
+			saveError = "Il faut au moins un titre, un ingrédient et une étape.";
+			return;
+		}
+
+		var request = new SaveRecipeRequest(
+			title,
+			description,
+			AppCulture.Current,
+			servings,
+			prepTime,
+			cookTime,
+			difficulty,
+			ingredients.Select(line => new SaveRecipeIngredient(line.Ingredient.Id, line.Quantity, line.Quantity is null or 0 ? null : line.Unit, line.IsOptional)).ToList(),
+			stepTexts);
+
+		busy = true;
+		var outcome = await RecipeApi.SaveAsync(RecipeId, request);
+		busy = false;
+		saveError = outcome.Error;
+		if (outcome.Recipe is not null)
+			Navigation.NavigateTo($"recipes/{outcome.Recipe.Id}");
+	}
+
+	private class IngredientLine
+	{
+		public IngredientDto Ingredient { get; set; } = null!;
+		public decimal? Quantity { get; set; }
+		public InputUnit Unit { get; set; }
+		public bool IsOptional { get; set; }
+
+		/// <summary>
+		/// Line of the form for an ingredient of an existing recipe, in the author's unit.
+		/// </summary>
+		public static IngredientLine From(RecipeIngredientDto ingredient)
+		{
+			var unit = ingredient.DisplayUnit ?? UnitConverter.DefaultUnit(ingredient.Ingredient.BaseUnit);
+			decimal? quantity = ingredient.DisplayUnit is null
+				? null
+				: Math.Round(UnitConverter.FromBase(ingredient.Quantity, unit, ingredient.Ingredient.BaseUnit, ingredient.Ingredient.UnitWeightGrams), 2);
+			return new IngredientLine { Ingredient = ingredient.Ingredient, Quantity = quantity, Unit = unit, IsOptional = ingredient.IsOptional };
+		}
+	}
+
+	private class StepLine
+	{
+		public string Text { get; set; } = "";
+	}
+}

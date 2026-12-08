@@ -31,6 +31,7 @@ builder.Services.AddScoped(sp => new HttpClient(new AuthHeaderHandler(sp.GetRequ
 builder.Services.AddScoped<HouseholdApi>();
 builder.Services.AddScoped<IngredientApi>();
 builder.Services.AddScoped<StockApi>();
+builder.Services.AddScoped<RecipeApi>();
 builder.Services.AddScoped<CurrentHousehold>();
 
 await builder.Build().RunAsync();

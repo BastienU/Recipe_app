@@ -129,3 +129,27 @@ code {
 .quantity-input {
     width: 7rem;
 }
+
+.recipe-editor {
+    max-width: 800px;
+}
+
+.ingredient-name {
+    min-width: 10rem;
+    font-weight: 500;
+}
+
+.step-number {
+    min-width: 1.5rem;
+    padding-top: 0.4rem;
+    font-weight: bold;
+}
+
+.recipe-description {
+    white-space: pre-line;
+}
+
+.recipe-steps li {
+    margin-bottom: 0.75rem;
+    white-space: pre-line;
+}

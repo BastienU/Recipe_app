@@ -28,6 +28,9 @@ public static class StockLabels
 			InputUnit.Milliliter => "ml",
 			InputUnit.Centiliter => "cl",
 			InputUnit.Liter => "L",
+			InputUnit.Tablespoon => "c. à soupe",
+			InputUnit.Teaspoon => "c. à café",
+			InputUnit.Pinch => "pincée(s)",
 			_ => "pièce(s)"
 		};
 	}

@@ -1,0 +1,119 @@
+@page "/recipes/{RecipeId:int}"
+@attribute [Authorize]
+@using RecipeApp.Shared.Recipes
+@inject RecipeApi RecipeApi
+@inject NavigationManager Navigation
+
+<PageTitle>@(recipe?.Title ?? "Recette")</PageTitle>
+
+<a href="recipes">← Toutes les recettes</a>
+
+@if (notFound)
+{
+	<h1>Recette introuvable</h1>
+	<p>Cette recette n'existe pas ou a été supprimée.</p>
+}
+else if (recipe is null)
+{
+	<p>Chargement…</p>
+}
+else
+{
+	<div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mt-2">
+		<h1>@recipe.Title</h1>
+		@if (recipe.IsMine)
+		{
+			<span class="text-nowrap">
+				<a class="btn btn-sm btn-outline-secondary" href="recipes/@recipe.Id/edit">✏️ Modifier</a>
+				@if (confirmDelete)
+				{
+					<button class="btn btn-sm btn-danger" @onclick="DeleteAsync">Confirmer la suppression</button>
+					<button class="btn btn-sm btn-link" @onclick="() => confirmDelete = false">Annuler</button>
+				}
+				else
+				{
+					<button class="btn btn-sm btn-outline-danger" @onclick="() => confirmDelete = true">🗑 Supprimer</button>
+				}
+			</span>
+		}
+	</div>
+
+	<p class="text-muted">
+		Préparation @RecipeFormat.Duration(recipe.PrepTimeMinutes)
+		@if (recipe.CookTimeMinutes > 0)
+		{
+			<text> · Cuisson @RecipeFormat.Duration(recipe.CookTimeMinutes)</text>
+		}
+		· @RecipeFormat.Difficulty(recipe.Difficulty)
+	</p>
+
+	@if (recipe.Description is not null)
+	{
+		<p class="recipe-description">@recipe.Description</p>
+	}
+
+	<div class="row g-4">
+		<div class="col-md-5">
+			<h2 class="h5">Ingrédients</h2>
+			<div class="d-flex align-items-center gap-2 mb-2">
+				<button class="btn btn-sm btn-outline-secondary" disabled="@(servings <= 1)" @onclick="() => servings--">−</button>
+				<span>@servings personne@(servings > 1 ? "s" : "")</span>
+				<button class="btn btn-sm btn-outline-secondary" @onclick="() => servings++">+</button>
+			</div>
+			<ul class="list-group">
+				@foreach (var ingredient in recipe.Ingredients)
+				{
+					<li class="list-group-item">
+						@RecipeFormat.Name(ingredient, Factor) <span class="text-muted">— @RecipeFormat.Quantity(ingredient, Factor)</span>
+						@if (ingredient.IsOptional)
+						{
+							<small class="text-muted fst-italic"> (facultatif)</small>
+						}
+					</li>
+				}
+			</ul>
+		</div>
+		<div class="col-md-7">
+			<h2 class="h5">Étapes</h2>
+			<ol class="recipe-steps">
+				@foreach (var step in recipe.Steps)
+				{
+					<li>@step</li>
+				}
+			</ol>
+		</div>
+	</div>
+}
+
+@code {
+	[Parameter]
+	public int RecipeId { get; set; }
+
+	private RecipeDetailsDto? recipe;
+	private bool notFound;
+	private int servings;
+	private bool confirmDelete;
+
+	// Every quantity is multiplied by this when the number of people changes
+	private decimal Factor => (decimal)servings / recipe!.Servings;
+
+	/// <summary>
+	/// Loads the recipe, for its original number of people.
+	/// </summary>
+	protected override async Task OnParametersSetAsync()
+	{
+		recipe = await RecipeApi.GetAsync(RecipeId);
+		notFound = recipe is null;
+		servings = recipe?.Servings ?? 1;
+		confirmDelete = false;
+	}
+
+	/// <summary>
+	/// Deletes the recipe and goes back to the list.
+	/// </summary>
+	private async Task DeleteAsync()
+	{
+		await RecipeApi.DeleteAsync(RecipeId);
+		Navigation.NavigateTo("recipes");
+	}
+}

@@ -1,0 +1,84 @@
+@page "/recipes"
+@attribute [Authorize]
+@implements IDisposable
+@using RecipeApp.Shared.Recipes
+@inject RecipeApi RecipeApi
+
+<PageTitle>Recettes</PageTitle>
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+	<h1 class="mb-0">Recettes</h1>
+	<a class="btn btn-primary" href="recipes/new">+ Nouvelle recette</a>
+</div>
+
+<input class="form-control mb-3 ingredient-search" placeholder="Rechercher une recette…"
+	   @bind="search" @bind:event="oninput" @bind:after="OnSearchChanged" />
+
+@if (recipes is null)
+{
+	<p>Chargement…</p>
+}
+else if (recipes.Count == 0)
+{
+	<p class="text-muted">@(string.IsNullOrWhiteSpace(search) ? "Aucune recette pour l'instant. Ajoutez la première !" : "Aucune recette ne correspond.")</p>
+}
+else
+{
+	<div class="list-group">
+		@foreach (var recipe in recipes)
+		{
+			<a class="list-group-item list-group-item-action" href="recipes/@recipe.Id">
+				<div class="d-flex justify-content-between flex-wrap gap-2">
+					<strong>@recipe.Title</strong>
+					@if (recipe.IsMine)
+					{
+						<span class="badge bg-primary align-self-center">ma recette</span>
+					}
+				</div>
+				<small class="text-muted">
+					⏱ @RecipeFormat.Duration(recipe.PrepTimeMinutes + recipe.CookTimeMinutes)
+					· @RecipeFormat.Difficulty(recipe.Difficulty)
+					· @recipe.Servings pers.
+					· @recipe.IngredientCount ingrédient@(recipe.IngredientCount > 1 ? "s" : "")
+				</small>
+			</a>
+		}
+	</div>
+}
+
+@code {
+	private List<RecipeSummaryDto>? recipes;
+	private string search = "";
+	private CancellationTokenSource? searchCancellation;
+
+	/// <summary>
+	/// Loads every recipe.
+	/// </summary>
+	protected override async Task OnInitializedAsync()
+	{
+		recipes = await RecipeApi.GetAllAsync();
+	}
+
+	/// <summary>
+	/// Filters 300 ms after the last keystroke, cancelling the previous search.
+	/// </summary>
+	private async Task OnSearchChanged()
+	{
+		searchCancellation?.Cancel();
+		searchCancellation = new CancellationTokenSource();
+		var token = searchCancellation.Token;
+		try
+		{
+			await Task.Delay(300, token);
+			recipes = await RecipeApi.GetAllAsync(search, token);
+		}
+		catch (OperationCanceledException)
+		{
+		}
+	}
+
+	public void Dispose()
+	{
+		searchCancellation?.Cancel();
+	}
+}
