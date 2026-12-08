@@ -103,6 +103,10 @@ else
 	[Parameter]
 	public int RecipeId { get; set; }
 
+	// Number of people chosen on the suggestions page, if any
+	[SupplyParameterFromQuery]
+	public int? Servings { get; set; }
+
 	private RecipeDetailsDto? recipe;
 	private bool notFound;
 	private int servings;
@@ -112,13 +116,13 @@ else
 	private decimal Factor => (decimal)servings / recipe!.Servings;
 
 	/// <summary>
-	/// Loads the recipe, for its original number of people.
+	/// Loads the recipe, for the number of people asked in the link or its original one.
 	/// </summary>
 	protected override async Task OnParametersSetAsync()
 	{
 		recipe = await RecipeApi.GetAsync(RecipeId);
 		notFound = recipe is null;
-		servings = recipe?.Servings ?? 1;
+		servings = Servings is >= 1 and <= 50 ? Servings.Value : recipe?.Servings ?? 1;
 		confirmDelete = false;
 	}
 
