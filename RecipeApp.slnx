@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/RecipeApp.Api/RecipeApp.Api.csproj" />
+    <Project Path="src/RecipeApp.Domain/RecipeApp.Domain.csproj" />
+    <Project Path="src/RecipeApp.Shared/RecipeApp.Shared.csproj" />
+    <Project Path="src/RecipeApp.Web/RecipeApp.Web.csproj" />
+  </Folder>
+</Solution>
