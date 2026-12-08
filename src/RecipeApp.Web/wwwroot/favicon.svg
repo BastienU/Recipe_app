@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <pattern id="vichy" width="32" height="32" patternUnits="userSpaceOnUse">
+      <rect width="32" height="32" fill="#fff"/>
+      <rect width="16" height="32" fill="#c33a2c" opacity="0.55"/>
+      <rect width="32" height="16" fill="#c33a2c" opacity="0.55"/>
+    </pattern>
+    <clipPath id="tile"><rect width="512" height="512" rx="112"/></clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="512" height="512" fill="#c33a2c"/>
+    <rect y="416" width="512" height="96" fill="url(#vichy)"/>
+  </g>
+  <!-- steam -->
+  <g fill="none" stroke="#fffcf6" stroke-width="22" stroke-linecap="round">
+    <path d="M196 92c-22 24 22 44 0 70"/>
+    <path d="M256 74c-22 26 22 48 0 78"/>
+    <path d="M316 92c-22 24 22 44 0 70"/>
+  </g>
+  <!-- bowl -->
+  <path d="M92 214h328c0 96-72 164-164 164S92 310 92 214z" fill="#fffcf6"/>
+  <rect x="196" y="370" width="120" height="26" rx="13" fill="#fffcf6"/>
+  <rect x="120" y="232" width="272" height="16" rx="8" fill="#3d6b3f"/>
+</svg>
