@@ -65,6 +65,7 @@ app.MapGroup("/api/auth").MapIdentityApi<AppUser>();
 app.MapMeEndpoints();
 app.MapHouseholdEndpoints();
 app.MapIngredientEndpoints();
+app.MapStockEndpoints();
 
 // Lets Render (and us) check that the API is up
 app.MapGet("/health", () => Results.Ok("OK"));
