@@ -1,0 +1,2004 @@
+[
+ {
+  "code": "pasta-carbonara",
+  "title": "Spaghetti à la carbonara",
+  "description": "La version sans crème, onctueuse grâce aux jaunes d'œufs et au parmesan.",
+  "servings": 4,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 15,
+  "difficulty": 1,
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "spaghetti",
+    "quantity": 400,
+    "unit": "Gram"
+   },
+   {
+    "code": "bacon-lardons",
+    "quantity": 200,
+    "unit": "Gram"
+   },
+   {
+    "code": "egg",
+    "quantity": 3,
+    "unit": "Piece"
+   },
+   {
+    "code": "parmesan",
+    "quantity": 60,
+    "unit": "Gram"
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Faites cuire les spaghetti dans une grande casserole d'eau bouillante salée, en suivant le temps indiqué sur le paquet.",
+   "Pendant ce temps, faites dorer les lardons à sec dans une poêle, puis coupez le feu.",
+   "Dans un bol, battez les œufs avec le parmesan râpé et beaucoup de poivre.",
+   "Égouttez les pâtes en gardant une louche d'eau de cuisson, versez-les dans la poêle avec les lardons, hors du feu.",
+   "Ajoutez le mélange œufs-parmesan et un peu d'eau de cuisson en remuant vivement : la sauce doit napper les pâtes sans cuire les œufs. Servez aussitôt."
+  ]
+ },
+ {
+  "code": "zucchini-gratin",
+  "title": "Gratin de courgettes",
+  "description": "Un gratin simple et léger, parfait en plat ou en accompagnement.",
+  "servings": 4,
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 35,
+  "difficulty": 1,
+  "utensils": [
+   "Hob",
+   "Oven"
+  ],
+  "ingredients": [
+   {
+    "code": "zucchini",
+    "quantity": 4,
+    "unit": "Piece"
+   },
+   {
+    "code": "egg",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "creme-fraiche",
+    "quantity": 200,
+    "unit": "Gram"
+   },
+   {
+    "code": "grated-emmental",
+    "quantity": 100,
+    "unit": "Gram"
+   },
+   {
+    "code": "garlic-clove",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "nutmeg",
+    "quantity": 1,
+    "unit": "Pinch",
+    "optional": true
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Préchauffez le four à 200 °C.",
+   "Lavez les courgettes et coupez-les en rondelles fines. Faites-les revenir 10 minutes à la poêle avec l'ail écrasé, puis égouttez-les bien.",
+   "Battez les œufs avec la crème fraîche, la moitié du fromage, la muscade, du sel et du poivre.",
+   "Disposez les courgettes dans un plat à gratin, versez le mélange et parsemez du reste de fromage.",
+   "Enfournez 25 à 30 minutes, jusqu'à ce que le dessus soit bien doré."
+  ]
+ },
+ {
+  "code": "quiche-lorraine",
+  "title": "Quiche lorraine",
+  "description": "Le grand classique de l'Est : lardons, œufs et crème.",
+  "servings": 6,
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 40,
+  "difficulty": 1,
+  "utensils": [
+   "Hob",
+   "Oven"
+  ],
+  "ingredients": [
+   {
+    "code": "shortcrust-pastry",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "bacon-lardons",
+    "quantity": 200,
+    "unit": "Gram"
+   },
+   {
+    "code": "egg",
+    "quantity": 3,
+    "unit": "Piece"
+   },
+   {
+    "code": "cream",
+    "quantity": 20,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "milk",
+    "quantity": 10,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "nutmeg",
+    "quantity": 1,
+    "unit": "Pinch",
+    "optional": true
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Préchauffez le four à 180 °C. Étalez la pâte dans un moule à tarte et piquez le fond avec une fourchette.",
+   "Faites revenir les lardons à sec quelques minutes à la poêle, puis répartissez-les sur la pâte.",
+   "Battez les œufs avec la crème, le lait, la muscade, un peu de sel et du poivre.",
+   "Versez l'appareil sur les lardons et enfournez 35 à 40 minutes, jusqu'à ce que la quiche soit dorée et prise."
+  ]
+ },
+ {
+  "code": "mushroom-omelette",
+  "title": "Omelette aux champignons",
+  "description": "Prête en 20 minutes, idéale pour un dîner rapide.",
+  "servings": 2,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 10,
+  "difficulty": 1,
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "egg",
+    "quantity": 4,
+    "unit": "Piece"
+   },
+   {
+    "code": "mushroom",
+    "quantity": 200,
+    "unit": "Gram"
+   },
+   {
+    "code": "butter",
+    "quantity": 20,
+    "unit": "Gram"
+   },
+   {
+    "code": "parsley",
+    "quantity": 1,
+    "unit": "Tablespoon",
+    "optional": true
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Nettoyez les champignons et émincez-les.",
+   "Faites-les revenir dans la moitié du beurre jusqu'à ce qu'ils aient rendu leur eau et commencent à dorer. Salez, poivrez et réservez.",
+   "Battez les œufs en omelette avec une pincée de sel et du poivre.",
+   "Faites fondre le reste du beurre dans la poêle, versez les œufs et laissez prendre à feu moyen en ramenant les bords vers le centre.",
+   "Ajoutez les champignons et le persil sur une moitié, repliez l'omelette et servez."
+  ]
+ },
+ {
+  "code": "chicken-coconut-curry",
+  "title": "Poulet au curry et lait de coco",
+  "description": "Un curry doux et parfumé, servi avec du riz basmati.",
+  "servings": 4,
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 25,
+  "difficulty": 1,
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "chicken-breast",
+    "quantity": 4,
+    "unit": "Piece"
+   },
+   {
+    "code": "coconut-milk",
+    "quantity": 400,
+    "unit": "Milliliter"
+   },
+   {
+    "code": "onion",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "curry",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "vegetable-oil",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "basmati-rice",
+    "quantity": 300,
+    "unit": "Gram"
+   },
+   {
+    "code": "coriander",
+    "quantity": 1,
+    "unit": "Tablespoon",
+    "optional": true
+   },
+   {
+    "code": "salt"
+   }
+  ],
+  "steps": [
+   "Coupez le poulet en morceaux et émincez l'oignon.",
+   "Faites revenir l'oignon dans l'huile, ajoutez le poulet et faites-le dorer sur toutes les faces.",
+   "Saupoudrez de curry, mélangez une minute, puis versez le lait de coco. Salez et laissez mijoter 15 minutes à feu doux.",
+   "Pendant ce temps, faites cuire le riz.",
+   "Servez le curry sur le riz, parsemé de coriandre fraîche."
+  ]
+ },
+ {
+  "code": "chicken-coconut-curry-multicooker",
+  "title": "Poulet au curry et lait de coco au multicuiseur",
+  "description": "La même recette en version multicuiseur (type Cookeo) : tout cuit dans la cuve.",
+  "servings": 4,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 10,
+  "difficulty": 1,
+  "utensils": [
+   "Multicooker"
+  ],
+  "ingredients": [
+   {
+    "code": "chicken-breast",
+    "quantity": 4,
+    "unit": "Piece"
+   },
+   {
+    "code": "coconut-milk",
+    "quantity": 400,
+    "unit": "Milliliter"
+   },
+   {
+    "code": "onion",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "curry",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "vegetable-oil",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "coriander",
+    "quantity": 1,
+    "unit": "Tablespoon",
+    "optional": true
+   },
+   {
+    "code": "salt"
+   }
+  ],
+  "steps": [
+   "Coupez le poulet en morceaux et émincez l'oignon.",
+   "En mode dorer, faites revenir l'oignon dans l'huile puis le poulet pendant 5 minutes.",
+   "Ajoutez le curry, le lait de coco et un peu de sel. Mélangez.",
+   "Fermez et lancez la cuisson sous pression pendant 8 minutes.",
+   "Ouvrez, vérifiez l'assaisonnement et servez avec du riz, parsemé de coriandre."
+  ]
+ },
+ {
+  "code": "mushroom-risotto",
+  "title": "Risotto aux champignons",
+  "description": "Crémeux à souhait, il demande juste un peu de patience au moment de remuer.",
+  "servings": 4,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 25,
+  "difficulty": 2,
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "arborio-rice",
+    "quantity": 300,
+    "unit": "Gram"
+   },
+   {
+    "code": "mushroom",
+    "quantity": 250,
+    "unit": "Gram"
+   },
+   {
+    "code": "shallot",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "white-wine",
+    "quantity": 10,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "vegetable-stock-cube",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "water",
+    "quantity": 1,
+    "unit": "Liter"
+   },
+   {
+    "code": "parmesan",
+    "quantity": 50,
+    "unit": "Gram"
+   },
+   {
+    "code": "butter",
+    "quantity": 30,
+    "unit": "Gram"
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Faites chauffer l'eau avec le cube de bouillon et gardez ce bouillon frémissant.",
+   "Émincez l'échalote et les champignons. Faites revenir les champignons dans la moitié du beurre, puis réservez-les.",
+   "Dans une sauteuse, faites suer l'échalote dans l'huile d'olive, ajoutez le riz et remuez jusqu'à ce qu'il devienne translucide.",
+   "Versez le vin blanc et laissez-le s'évaporer en remuant.",
+   "Ajoutez le bouillon louche par louche, en attendant qu'il soit absorbé avant d'en remettre, pendant environ 18 minutes.",
+   "Hors du feu, incorporez les champignons, le reste du beurre et le parmesan. Poivrez et servez aussitôt."
+  ]
+ },
+ {
+  "code": "mushroom-risotto-cooker",
+  "title": "Risotto aux champignons au robot cuiseur",
+  "description": "Version robot cuiseur (type Thermomix) : le robot remue à votre place.",
+  "servings": 4,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 20,
+  "difficulty": 1,
+  "utensils": [
+   "FoodProcessorCooker"
+  ],
+  "ingredients": [
+   {
+    "code": "arborio-rice",
+    "quantity": 300,
+    "unit": "Gram"
+   },
+   {
+    "code": "mushroom",
+    "quantity": 250,
+    "unit": "Gram"
+   },
+   {
+    "code": "shallot",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "white-wine",
+    "quantity": 10,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "vegetable-stock-cube",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "water",
+    "quantity": 80,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "parmesan",
+    "quantity": 50,
+    "unit": "Gram"
+   },
+   {
+    "code": "butter",
+    "quantity": 20,
+    "unit": "Gram"
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Mixez l'échalote quelques secondes, ajoutez l'huile d'olive et faites revenir 3 minutes.",
+   "Ajoutez le riz et les champignons émincés, puis faites nacrer 2 minutes en sens inverse, vitesse lente.",
+   "Versez le vin blanc, l'eau et le cube de bouillon émietté.",
+   "Lancez la cuisson 15 à 17 minutes à 100 °C, en sens inverse et vitesse lente.",
+   "Ajoutez le beurre et le parmesan, mélangez quelques secondes, laissez reposer 2 minutes et servez."
+  ]
+ },
+ {
+  "code": "beef-bourguignon",
+  "title": "Bœuf bourguignon",
+  "description": "Le plat mijoté par excellence, encore meilleur réchauffé le lendemain.",
+  "servings": 6,
+  "prepTimeMinutes": 30,
+  "cookTimeMinutes": 180,
+  "difficulty": 2,
+  "utensils": [
+   "Hob",
+   "DutchOven"
+  ],
+  "ingredients": [
+   {
+    "code": "stewing-beef",
+    "quantity": 1,
+    "unit": "Kilogram"
+   },
+   {
+    "code": "red-wine",
+    "quantity": 75,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "bacon-lardons",
+    "quantity": 150,
+    "unit": "Gram"
+   },
+   {
+    "code": "carrot",
+    "quantity": 3,
+    "unit": "Piece"
+   },
+   {
+    "code": "onion",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "mushroom",
+    "quantity": 250,
+    "unit": "Gram"
+   },
+   {
+    "code": "flour",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "beef-stock-cube",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "thyme",
+    "quantity": 1,
+    "unit": "Pinch"
+   },
+   {
+    "code": "bay-leaf",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Coupez la viande en gros cubes, les carottes en rondelles et les oignons en quartiers.",
+   "Dans la cocotte, faites dorer la viande dans l'huile en plusieurs fois, puis réservez-la.",
+   "Faites revenir les lardons, les oignons et les carottes. Remettez la viande, saupoudrez de farine et mélangez 2 minutes.",
+   "Versez le vin, ajoutez le cube émietté, le thym, le laurier, du sel et du poivre. Complétez d'eau pour couvrir la viande.",
+   "Couvrez et laissez mijoter à feu très doux pendant 2 h 30.",
+   "Ajoutez les champignons émincés et poursuivez la cuisson 30 minutes."
+  ]
+ },
+ {
+  "code": "beef-bourguignon-pressure",
+  "title": "Bœuf bourguignon à l'autocuiseur",
+  "description": "Le même plat, prêt en une heure grâce à la cocotte-minute.",
+  "servings": 6,
+  "prepTimeMinutes": 30,
+  "cookTimeMinutes": 60,
+  "difficulty": 2,
+  "utensils": [
+   "Hob",
+   "PressureCooker"
+  ],
+  "ingredients": [
+   {
+    "code": "stewing-beef",
+    "quantity": 1,
+    "unit": "Kilogram"
+   },
+   {
+    "code": "red-wine",
+    "quantity": 75,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "bacon-lardons",
+    "quantity": 150,
+    "unit": "Gram"
+   },
+   {
+    "code": "carrot",
+    "quantity": 3,
+    "unit": "Piece"
+   },
+   {
+    "code": "onion",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "mushroom",
+    "quantity": 250,
+    "unit": "Gram"
+   },
+   {
+    "code": "flour",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "beef-stock-cube",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "thyme",
+    "quantity": 1,
+    "unit": "Pinch"
+   },
+   {
+    "code": "bay-leaf",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Coupez la viande en gros cubes, les carottes en rondelles et les oignons en quartiers.",
+   "Dans l'autocuiseur ouvert, faites dorer la viande dans l'huile, puis les lardons, les oignons et les carottes.",
+   "Saupoudrez de farine, mélangez, puis versez le vin. Ajoutez le cube émietté, le thym, le laurier, du sel et du poivre.",
+   "Fermez et comptez 45 minutes de cuisson à partir de la mise en pression (sifflement).",
+   "Laissez la pression retomber, ouvrez, ajoutez les champignons émincés et faites cuire 10 minutes à découvert."
+  ]
+ },
+ {
+  "code": "vegetable-soup",
+  "title": "Soupe de légumes",
+  "description": "Une soupe mixée réconfortante, avec les légumes du moment.",
+  "servings": 4,
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 30,
+  "difficulty": 1,
+  "utensils": [
+   "Hob",
+   "HandBlender"
+  ],
+  "ingredients": [
+   {
+    "code": "potato",
+    "quantity": 300,
+    "unit": "Gram"
+   },
+   {
+    "code": "carrot",
+    "quantity": 3,
+    "unit": "Piece"
+   },
+   {
+    "code": "leek",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "onion",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "vegetable-stock-cube",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "water",
+    "quantity": 1.5,
+    "unit": "Liter"
+   },
+   {
+    "code": "cream",
+    "quantity": 10,
+    "unit": "Centiliter",
+    "optional": true
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Épluchez et coupez tous les légumes en morceaux.",
+   "Mettez-les dans une grande casserole avec le cube de bouillon et l'eau.",
+   "Portez à ébullition puis laissez cuire 30 minutes à feu moyen.",
+   "Mixez avec le mixeur plongeant, ajoutez la crème si vous le souhaitez, salez et poivrez."
+  ]
+ },
+ {
+  "code": "spaghetti-bolognese",
+  "title": "Spaghetti bolognaise",
+  "description": "La sauce mijotée à la viande que tout le monde aime.",
+  "servings": 4,
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 40,
+  "difficulty": 1,
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "spaghetti",
+    "quantity": 400,
+    "unit": "Gram"
+   },
+   {
+    "code": "ground-beef",
+    "quantity": 400,
+    "unit": "Gram"
+   },
+   {
+    "code": "onion",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "carrot",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "canned-tomatoes",
+    "quantity": 400,
+    "unit": "Gram"
+   },
+   {
+    "code": "tomato-paste",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "garlic-clove",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "herbes-de-provence",
+    "quantity": 1,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "parmesan",
+    "quantity": 40,
+    "unit": "Gram",
+    "optional": true
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Hachez finement l'oignon, la carotte et l'ail.",
+   "Faites-les revenir 5 minutes dans l'huile d'olive, puis ajoutez la viande et faites-la dorer en l'égrenant.",
+   "Ajoutez les tomates, le concentré, les herbes, du sel et du poivre. Laissez mijoter 30 minutes à feu doux.",
+   "Faites cuire les spaghetti, égouttez-les et servez-les nappés de sauce, avec du parmesan si vous aimez."
+  ]
+ },
+ {
+  "code": "hachis-parmentier",
+  "title": "Hachis parmentier",
+  "description": "Purée maison et viande hachée, gratinés au four.",
+  "servings": 4,
+  "prepTimeMinutes": 25,
+  "cookTimeMinutes": 30,
+  "difficulty": 2,
+  "utensils": [
+   "Hob",
+   "Oven"
+  ],
+  "ingredients": [
+   {
+    "code": "potato",
+    "quantity": 1,
+    "unit": "Kilogram"
+   },
+   {
+    "code": "ground-beef",
+    "quantity": 500,
+    "unit": "Gram"
+   },
+   {
+    "code": "onion",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "milk",
+    "quantity": 15,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "butter",
+    "quantity": 50,
+    "unit": "Gram"
+   },
+   {
+    "code": "grated-emmental",
+    "quantity": 80,
+    "unit": "Gram"
+   },
+   {
+    "code": "nutmeg",
+    "quantity": 1,
+    "unit": "Pinch"
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Épluchez les pommes de terre et faites-les cuire 20 minutes dans l'eau bouillante salée.",
+   "Pendant ce temps, faites revenir l'oignon émincé puis la viande hachée. Salez et poivrez.",
+   "Écrasez les pommes de terre avec le lait chaud, le beurre et la muscade pour obtenir une purée.",
+   "Préchauffez le four à 200 °C. Étalez la viande dans un plat, recouvrez de purée et parsemez de fromage.",
+   "Enfournez 20 minutes, jusqu'à ce que le dessus soit gratiné."
+  ]
+ },
+ {
+  "code": "crepes",
+  "title": "Crêpes",
+  "description": "La pâte à crêpes de base, sucrée ou nature.",
+  "servings": 4,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 30,
+  "difficulty": 1,
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "flour",
+    "quantity": 250,
+    "unit": "Gram"
+   },
+   {
+    "code": "egg",
+    "quantity": 4,
+    "unit": "Piece"
+   },
+   {
+    "code": "milk",
+    "quantity": 500,
+    "unit": "Milliliter"
+   },
+   {
+    "code": "butter",
+    "quantity": 50,
+    "unit": "Gram"
+   },
+   {
+    "code": "sugar",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "salt",
+    "quantity": 1,
+    "unit": "Pinch"
+   },
+   {
+    "code": "vanilla-sugar",
+    "quantity": 1,
+    "unit": "Piece",
+    "optional": true
+   }
+  ],
+  "steps": [
+   "Mettez la farine dans un saladier, creusez un puits et ajoutez les œufs, le sucre et le sel.",
+   "Mélangez en versant le lait petit à petit pour éviter les grumeaux, puis ajoutez le beurre fondu.",
+   "Laissez reposer la pâte au moins 30 minutes si vous en avez le temps.",
+   "Faites cuire les crêpes une à une dans une poêle chaude légèrement beurrée, environ 1 minute de chaque côté."
+  ]
+ },
+ {
+  "code": "yogurt-cake",
+  "title": "Gâteau au yaourt",
+  "description": "Le gâteau qu'on mesure avec le pot de yaourt, idéal pour cuisiner avec les enfants.",
+  "servings": 6,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 35,
+  "difficulty": 1,
+  "utensils": [
+   "Oven"
+  ],
+  "ingredients": [
+   {
+    "code": "yogurt",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "flour",
+    "quantity": 250,
+    "unit": "Gram"
+   },
+   {
+    "code": "sugar",
+    "quantity": 150,
+    "unit": "Gram"
+   },
+   {
+    "code": "egg",
+    "quantity": 3,
+    "unit": "Piece"
+   },
+   {
+    "code": "vegetable-oil",
+    "quantity": 10,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "baking-powder",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "vanilla-sugar",
+    "quantity": 1,
+    "unit": "Piece",
+    "optional": true
+   }
+  ],
+  "steps": [
+   "Préchauffez le four à 180 °C et beurrez un moule.",
+   "Versez le yaourt dans un saladier. Gardez le pot vide : il sert de mesure (3 pots de farine, 2 de sucre, 1 d'huile environ).",
+   "Ajoutez le sucre, les œufs, puis la farine et la levure, et enfin l'huile, en mélangeant à chaque fois.",
+   "Versez dans le moule et enfournez 30 à 35 minutes : une lame plantée au centre doit ressortir sèche."
+  ]
+ },
+ {
+  "code": "chocolate-mousse",
+  "title": "Mousse au chocolat",
+  "description": "Seulement trois ingrédients pour un dessert inratable.",
+  "servings": 6,
+  "prepTimeMinutes": 20,
+  "cookTimeMinutes": 5,
+  "difficulty": 2,
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "dark-chocolate",
+    "quantity": 200,
+    "unit": "Gram"
+   },
+   {
+    "code": "egg",
+    "quantity": 6,
+    "unit": "Piece"
+   },
+   {
+    "code": "sugar",
+    "quantity": 1,
+    "unit": "Tablespoon",
+    "optional": true
+   },
+   {
+    "code": "salt",
+    "quantity": 1,
+    "unit": "Pinch"
+   }
+  ],
+  "steps": [
+   "Faites fondre le chocolat au bain-marie, puis laissez-le tiédir.",
+   "Séparez les blancs des jaunes. Incorporez les jaunes un à un au chocolat.",
+   "Montez les blancs en neige ferme avec la pincée de sel, en ajoutant le sucre à la fin si vous l'utilisez.",
+   "Incorporez délicatement les blancs au chocolat avec une spatule, en soulevant la masse.",
+   "Répartissez dans des ramequins et laissez prendre au moins 4 heures au frais."
+  ]
+ },
+ {
+  "code": "ratatouille",
+  "title": "Ratatouille",
+  "description": "Les légumes du soleil mijotés ensemble. Se mange chaude ou froide.",
+  "servings": 6,
+  "prepTimeMinutes": 25,
+  "cookTimeMinutes": 45,
+  "difficulty": 1,
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "eggplant",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "zucchini",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "bell-pepper",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "tomato",
+    "quantity": 4,
+    "unit": "Piece"
+   },
+   {
+    "code": "onion",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "garlic-clove",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 4,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "herbes-de-provence",
+    "quantity": 1,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Coupez tous les légumes en dés d'environ 2 cm et émincez l'oignon et l'ail.",
+   "Dans une grande cocotte, faites revenir l'oignon dans l'huile, puis ajoutez les poivrons et l'aubergine pendant 10 minutes.",
+   "Ajoutez les courgettes, les tomates, l'ail et les herbes. Salez et poivrez.",
+   "Couvrez et laissez mijoter 35 minutes à feu doux en remuant de temps en temps."
+  ]
+ },
+ {
+  "code": "lentil-salad",
+  "title": "Salade de lentilles",
+  "description": "Une salade complète et économique, servie tiède ou froide.",
+  "servings": 4,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 25,
+  "difficulty": 1,
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "green-lentils",
+    "quantity": 250,
+    "unit": "Gram"
+   },
+   {
+    "code": "shallot",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "mustard",
+    "quantity": 1,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "wine-vinegar",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 3,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "bacon-lardons",
+    "quantity": 150,
+    "unit": "Gram",
+    "optional": true
+   },
+   {
+    "code": "parsley",
+    "quantity": 1,
+    "unit": "Tablespoon",
+    "optional": true
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Rincez les lentilles et faites-les cuire 20 à 25 minutes dans l'eau froide portée à ébullition, sans saler.",
+   "Pendant ce temps, préparez la vinaigrette : moutarde, vinaigre, sel, poivre, puis l'huile en fouettant. Ajoutez l'échalote hachée.",
+   "Si vous en mettez, faites dorer les lardons à la poêle.",
+   "Égouttez les lentilles, mélangez-les encore tièdes avec la vinaigrette, les lardons et le persil."
+  ]
+ },
+ {
+  "code": "croque-monsieur",
+  "title": "Croque-monsieur",
+  "description": "Le sandwich chaud au jambon et fromage, gratiné au four.",
+  "servings": 4,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 10,
+  "difficulty": 1,
+  "utensils": [
+   "Oven"
+  ],
+  "ingredients": [
+   {
+    "code": "sandwich-bread",
+    "quantity": 8,
+    "unit": "Piece"
+   },
+   {
+    "code": "ham",
+    "quantity": 4,
+    "unit": "Piece"
+   },
+   {
+    "code": "grated-emmental",
+    "quantity": 100,
+    "unit": "Gram"
+   },
+   {
+    "code": "butter",
+    "quantity": 30,
+    "unit": "Gram"
+   },
+   {
+    "code": "creme-fraiche",
+    "quantity": 2,
+    "unit": "Tablespoon",
+    "optional": true
+   }
+  ],
+  "steps": [
+   "Préchauffez le four à 200 °C.",
+   "Beurrez les tranches de pain sur une face.",
+   "Sur 4 tranches côté non beurré, posez une tranche de jambon et un peu de fromage, puis refermez avec les autres tranches, beurre à l'extérieur.",
+   "Étalez un peu de crème sur le dessus si vous le souhaitez et parsemez du reste de fromage.",
+   "Enfournez 10 minutes, jusqu'à ce que le fromage soit doré."
+  ]
+ },
+ {
+  "code": "air-fryer-fries",
+  "title": "Frites maison à la friteuse sans huile",
+  "description": "Des frites croustillantes avec une seule cuillère d'huile.",
+  "servings": 4,
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 25,
+  "difficulty": 1,
+  "utensils": [
+   "AirFryer"
+  ],
+  "ingredients": [
+   {
+    "code": "potato",
+    "quantity": 1,
+    "unit": "Kilogram"
+   },
+   {
+    "code": "vegetable-oil",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "paprika",
+    "quantity": 1,
+    "unit": "Pinch",
+    "optional": true
+   },
+   {
+    "code": "salt"
+   }
+  ],
+  "steps": [
+   "Épluchez les pommes de terre et taillez-les en bâtonnets d'environ 1 cm.",
+   "Rincez-les à l'eau froide pour retirer l'amidon, puis séchez-les soigneusement dans un torchon.",
+   "Mélangez-les avec l'huile et le paprika.",
+   "Faites cuire 20 à 25 minutes à 200 °C en secouant le panier à mi-cuisson. Salez à la sortie."
+  ]
+ },
+ {
+  "code": "salmon-parcels",
+  "title": "Saumon en papillote",
+  "description": "Une cuisson douce qui garde tout le moelleux du poisson.",
+  "servings": 4,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 20,
+  "difficulty": 1,
+  "utensils": [
+   "Oven"
+  ],
+  "ingredients": [
+   {
+    "code": "salmon-fillet",
+    "quantity": 4,
+    "unit": "Piece"
+   },
+   {
+    "code": "lemon",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "zucchini",
+    "quantity": 1,
+    "unit": "Piece",
+    "optional": true
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "dill",
+    "quantity": 1,
+    "unit": "Tablespoon",
+    "optional": true
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Préchauffez le four à 200 °C.",
+   "Découpez 4 grandes feuilles de papier cuisson. Si vous en mettez, répartissez dessus la courgette en fines rondelles.",
+   "Posez un pavé de saumon sur chaque feuille, ajoutez des rondelles de citron, un filet d'huile, l'aneth, du sel et du poivre.",
+   "Refermez les papillotes hermétiquement et enfournez 15 à 20 minutes."
+  ]
+ },
+ {
+  "code": "chili-con-carne",
+  "title": "Chili con carne",
+  "description": "Le plat mijoté épicé aux haricots rouges.",
+  "servings": 4,
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 40,
+  "difficulty": 1,
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "ground-beef",
+    "quantity": 500,
+    "unit": "Gram"
+   },
+   {
+    "code": "kidney-beans",
+    "quantity": 400,
+    "unit": "Gram"
+   },
+   {
+    "code": "canned-tomatoes",
+    "quantity": 400,
+    "unit": "Gram"
+   },
+   {
+    "code": "onion",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "bell-pepper",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "garlic-clove",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "cumin",
+    "quantity": 1,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "chili-flakes",
+    "quantity": 1,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "rice",
+    "quantity": 300,
+    "unit": "Gram"
+   },
+   {
+    "code": "salt"
+   }
+  ],
+  "steps": [
+   "Émincez l'oignon, le poivron et l'ail, puis faites-les revenir dans l'huile.",
+   "Ajoutez la viande et faites-la dorer en l'égrenant, puis les épices.",
+   "Versez les tomates et les haricots rouges égouttés. Salez et laissez mijoter 30 minutes.",
+   "Servez avec le riz cuit à part."
+  ]
+ },
+ {
+  "code": "tomato-mustard-tart",
+  "title": "Tarte à la tomate et à la moutarde",
+  "description": "Une tarte d'été toute simple et très parfumée.",
+  "servings": 6,
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 35,
+  "difficulty": 1,
+  "utensils": [
+   "Oven"
+  ],
+  "ingredients": [
+   {
+    "code": "shortcrust-pastry",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "tomato",
+    "quantity": 4,
+    "unit": "Piece"
+   },
+   {
+    "code": "mustard",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "grated-emmental",
+    "quantity": 80,
+    "unit": "Gram"
+   },
+   {
+    "code": "herbes-de-provence",
+    "quantity": 1,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Préchauffez le four à 200 °C et étalez la pâte dans un moule.",
+   "Tartinez le fond de moutarde et parsemez de fromage.",
+   "Coupez les tomates en rondelles et disposez-les en rosace.",
+   "Arrosez d'un filet d'huile, ajoutez les herbes, du sel et du poivre, puis enfournez 30 à 35 minutes."
+  ]
+ },
+ {
+  "code": "ham-olive-loaf",
+  "title": "Cake salé jambon et olives",
+  "description": "À couper en tranches pour l'apéritif ou un pique-nique.",
+  "servings": 8,
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 45,
+  "difficulty": 1,
+  "utensils": [
+   "Oven"
+  ],
+  "ingredients": [
+   {
+    "code": "flour",
+    "quantity": 200,
+    "unit": "Gram"
+   },
+   {
+    "code": "egg",
+    "quantity": 3,
+    "unit": "Piece"
+   },
+   {
+    "code": "milk",
+    "quantity": 10,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "vegetable-oil",
+    "quantity": 10,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "baking-powder",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "ham",
+    "quantity": 4,
+    "unit": "Piece"
+   },
+   {
+    "code": "green-olives",
+    "quantity": 100,
+    "unit": "Gram"
+   },
+   {
+    "code": "grated-emmental",
+    "quantity": 100,
+    "unit": "Gram"
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Préchauffez le four à 180 °C et beurrez un moule à cake.",
+   "Mélangez la farine et la levure, puis ajoutez les œufs, le lait et l'huile pour obtenir une pâte lisse.",
+   "Incorporez le jambon coupé en dés, les olives et le fromage. Salez peu (les olives le sont déjà) et poivrez.",
+   "Versez dans le moule et enfournez 45 minutes."
+  ]
+ },
+ {
+  "code": "fried-rice",
+  "title": "Riz cantonais",
+  "description": "Parfait pour utiliser un reste de riz cuit la veille.",
+  "servings": 4,
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 15,
+  "difficulty": 1,
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "rice",
+    "quantity": 300,
+    "unit": "Gram"
+   },
+   {
+    "code": "egg",
+    "quantity": 3,
+    "unit": "Piece"
+   },
+   {
+    "code": "ham",
+    "quantity": 4,
+    "unit": "Piece"
+   },
+   {
+    "code": "peas",
+    "quantity": 150,
+    "unit": "Gram"
+   },
+   {
+    "code": "spring-onion",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "soy-sauce",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "vegetable-oil",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   }
+  ],
+  "steps": [
+   "Faites cuire le riz si vous n'en avez pas de la veille, et laissez-le refroidir.",
+   "Battez les œufs et faites-les cuire en omelette fine dans un peu d'huile, puis coupez-la en lanières.",
+   "Dans le reste d'huile, faites sauter le jambon en dés, les petits pois et l'oignon nouveau émincé.",
+   "Ajoutez le riz et faites-le sauter à feu vif quelques minutes, puis la sauce soja et l'omelette."
+  ]
+ },
+ {
+  "code": "pumpkin-soup-cooker",
+  "title": "Velouté de potiron au robot cuiseur",
+  "description": "Velouté tout doux, cuit et mixé dans le même bol.",
+  "servings": 4,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 25,
+  "difficulty": 1,
+  "utensils": [
+   "FoodProcessorCooker"
+  ],
+  "ingredients": [
+   {
+    "code": "pumpkin",
+    "quantity": 800,
+    "unit": "Gram"
+   },
+   {
+    "code": "onion",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "vegetable-stock-cube",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "water",
+    "quantity": 50,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "cream",
+    "quantity": 10,
+    "unit": "Centiliter",
+    "optional": true
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Coupez le potiron en cubes et l'oignon en quartiers.",
+   "Mixez l'oignon quelques secondes, puis faites-le revenir 3 minutes.",
+   "Ajoutez le potiron, l'eau et le cube émietté. Faites cuire 22 minutes à 100 °C, vitesse lente.",
+   "Mixez 1 minute en augmentant progressivement la vitesse. Ajoutez la crème, salez et poivrez."
+  ]
+ },
+ {
+  "code": "basque-chicken-multicooker",
+  "title": "Poulet basquaise au multicuiseur",
+  "description": "Poivrons, tomates et piment d'Espelette, version rapide au multicuiseur.",
+  "servings": 4,
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 20,
+  "difficulty": 1,
+  "utensils": [
+   "Multicooker"
+  ],
+  "ingredients": [
+   {
+    "code": "chicken-thigh",
+    "quantity": 4,
+    "unit": "Piece"
+   },
+   {
+    "code": "bell-pepper",
+    "quantity": 3,
+    "unit": "Piece"
+   },
+   {
+    "code": "onion",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "canned-tomatoes",
+    "quantity": 400,
+    "unit": "Gram"
+   },
+   {
+    "code": "garlic-clove",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "espelette",
+    "quantity": 1,
+    "unit": "Pinch"
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "white-wine",
+    "quantity": 10,
+    "unit": "Centiliter",
+    "optional": true
+   },
+   {
+    "code": "salt"
+   }
+  ],
+  "steps": [
+   "Émincez les poivrons, l'oignon et l'ail.",
+   "En mode dorer, faites colorer les cuisses de poulet dans l'huile, puis réservez-les.",
+   "Faites revenir les légumes 5 minutes, ajoutez les tomates, le vin, le piment et du sel.",
+   "Remettez le poulet, fermez et lancez la cuisson sous pression pendant 15 minutes."
+  ]
+ },
+ {
+  "code": "red-lentil-dahl",
+  "title": "Dahl de lentilles corail",
+  "description": "Un plat végétarien indien, doux et réconfortant.",
+  "servings": 4,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 25,
+  "difficulty": 1,
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "red-lentils",
+    "quantity": 250,
+    "unit": "Gram"
+   },
+   {
+    "code": "coconut-milk",
+    "quantity": 400,
+    "unit": "Milliliter"
+   },
+   {
+    "code": "onion",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "garlic-clove",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "ground-ginger",
+    "quantity": 1,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "curry",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "canned-tomatoes",
+    "quantity": 400,
+    "unit": "Gram"
+   },
+   {
+    "code": "water",
+    "quantity": 50,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "coriander",
+    "quantity": 1,
+    "unit": "Tablespoon",
+    "optional": true
+   },
+   {
+    "code": "salt"
+   }
+  ],
+  "steps": [
+   "Émincez l'oignon et l'ail, puis faites-les revenir dans une casserole avec un peu d'eau ou d'huile.",
+   "Ajoutez les épices et mélangez une minute.",
+   "Ajoutez les lentilles rincées, les tomates, le lait de coco et l'eau. Salez.",
+   "Laissez mijoter 20 minutes en remuant souvent, jusqu'à ce que les lentilles soient fondantes. Servez avec la coriandre."
+  ]
+ },
+ {
+  "code": "waffles",
+  "title": "Gaufres",
+  "description": "Croustillantes dehors, moelleuses dedans.",
+  "servings": 6,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 20,
+  "difficulty": 1,
+  "utensils": [
+   "WaffleIron"
+  ],
+  "ingredients": [
+   {
+    "code": "flour",
+    "quantity": 250,
+    "unit": "Gram"
+   },
+   {
+    "code": "egg",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "milk",
+    "quantity": 40,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "butter",
+    "quantity": 75,
+    "unit": "Gram"
+   },
+   {
+    "code": "sugar",
+    "quantity": 30,
+    "unit": "Gram"
+   },
+   {
+    "code": "baking-powder",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "salt",
+    "quantity": 1,
+    "unit": "Pinch"
+   }
+  ],
+  "steps": [
+   "Mélangez la farine, la levure, le sucre et le sel.",
+   "Ajoutez les œufs puis le lait petit à petit en fouettant, et enfin le beurre fondu.",
+   "Laissez reposer 15 minutes et faites chauffer le gaufrier.",
+   "Versez une louche de pâte par gaufre et faites cuire 3 à 4 minutes, jusqu'à ce qu'elles soient dorées."
+  ]
+ },
+ {
+  "code": "raclette",
+  "title": "Raclette",
+  "description": "Le repas convivial d'hiver : chacun fait fondre son fromage.",
+  "servings": 4,
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 25,
+  "difficulty": 1,
+  "utensils": [
+   "Hob",
+   "RacletteMachine"
+  ],
+  "ingredients": [
+   {
+    "code": "raclette",
+    "quantity": 800,
+    "unit": "Gram"
+   },
+   {
+    "code": "potato",
+    "quantity": 1.2,
+    "unit": "Kilogram"
+   },
+   {
+    "code": "cured-ham",
+    "quantity": 8,
+    "unit": "Piece"
+   },
+   {
+    "code": "ham",
+    "quantity": 4,
+    "unit": "Piece",
+    "optional": true
+   },
+   {
+    "code": "gherkins",
+    "quantity": 100,
+    "unit": "Gram",
+    "optional": true
+   }
+  ],
+  "steps": [
+   "Faites cuire les pommes de terre avec leur peau 20 à 25 minutes dans l'eau bouillante salée.",
+   "Disposez la charcuterie et les cornichons sur un plat.",
+   "Allumez l'appareil à raclette et laissez chacun faire fondre son fromage dans les coupelles, à napper sur les pommes de terre."
+  ]
+ },
+ {
+  "code": "homemade-pizza",
+  "title": "Pizza maison",
+  "description": "Avec une pâte toute prête, la pizza est prête en 25 minutes.",
+  "servings": 2,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 15,
+  "difficulty": 1,
+  "utensils": [
+   "Oven"
+  ],
+  "ingredients": [
+   {
+    "code": "pizza-dough",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "tomato-sauce",
+    "quantity": 150,
+    "unit": "Gram"
+   },
+   {
+    "code": "mozzarella",
+    "quantity": 125,
+    "unit": "Gram"
+   },
+   {
+    "code": "ham",
+    "quantity": 2,
+    "unit": "Piece",
+    "optional": true
+   },
+   {
+    "code": "mushroom",
+    "quantity": 100,
+    "unit": "Gram",
+    "optional": true
+   },
+   {
+    "code": "oregano",
+    "quantity": 1,
+    "unit": "Pinch"
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   }
+  ],
+  "steps": [
+   "Préchauffez le four à 250 °C (ou au maximum).",
+   "Étalez la pâte sur une plaque et nappez-la de coulis de tomate.",
+   "Ajoutez la mozzarella en morceaux, puis le jambon et les champignons émincés si vous en mettez.",
+   "Parsemez d'origan, arrosez d'un filet d'huile et enfournez 12 à 15 minutes."
+  ]
+ },
+ {
+  "code": "apple-crumble",
+  "title": "Crumble aux pommes",
+  "description": "Des pommes fondantes sous une pâte sablée croustillante.",
+  "servings": 6,
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 35,
+  "difficulty": 1,
+  "utensils": [
+   "Oven"
+  ],
+  "ingredients": [
+   {
+    "code": "apple",
+    "quantity": 6,
+    "unit": "Piece"
+   },
+   {
+    "code": "flour",
+    "quantity": 150,
+    "unit": "Gram"
+   },
+   {
+    "code": "butter",
+    "quantity": 100,
+    "unit": "Gram"
+   },
+   {
+    "code": "brown-sugar",
+    "quantity": 100,
+    "unit": "Gram"
+   },
+   {
+    "code": "cinnamon",
+    "quantity": 1,
+    "unit": "Pinch",
+    "optional": true
+   }
+  ],
+  "steps": [
+   "Préchauffez le four à 180 °C.",
+   "Épluchez les pommes, coupez-les en dés et mettez-les dans un plat, avec la cannelle si vous aimez.",
+   "Du bout des doigts, mélangez la farine, le sucre et le beurre froid en dés jusqu'à obtenir un sable grossier.",
+   "Répartissez ce mélange sur les pommes et enfournez 35 minutes, jusqu'à ce que le dessus soit doré."
+  ]
+ },
+ {
+  "code": "french-toast",
+  "title": "Pain perdu",
+  "description": "La recette anti-gaspi pour le pain rassis.",
+  "servings": 4,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 10,
+  "difficulty": 1,
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "baguette",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "egg",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "milk",
+    "quantity": 25,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "sugar",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "butter",
+    "quantity": 30,
+    "unit": "Gram"
+   },
+   {
+    "code": "cinnamon",
+    "quantity": 1,
+    "unit": "Pinch",
+    "optional": true
+   }
+  ],
+  "steps": [
+   "Coupez le pain en tranches épaisses.",
+   "Battez les œufs avec le lait, le sucre et la cannelle dans une assiette creuse.",
+   "Trempez les tranches de pain des deux côtés dans le mélange.",
+   "Faites-les dorer dans le beurre chaud, 2 minutes de chaque côté."
+  ]
+ },
+ {
+  "code": "pesto-gnocchi",
+  "title": "Gnocchis poêlés au pesto",
+  "description": "Un plat express pour les soirs pressés.",
+  "servings": 2,
+  "prepTimeMinutes": 5,
+  "cookTimeMinutes": 10,
+  "difficulty": 1,
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "gnocchi",
+    "quantity": 500,
+    "unit": "Gram"
+   },
+   {
+    "code": "pesto",
+    "quantity": 4,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "cherry-tomato",
+    "quantity": 10,
+    "unit": "Piece",
+    "optional": true
+   },
+   {
+    "code": "parmesan",
+    "quantity": 30,
+    "unit": "Gram",
+    "optional": true
+   }
+  ],
+  "steps": [
+   "Faites chauffer l'huile dans une poêle et ajoutez les gnocchis directement, sans les cuire à l'eau.",
+   "Faites-les dorer 8 à 10 minutes en remuant, jusqu'à ce qu'ils soient croustillants.",
+   "Ajoutez les tomates cerises coupées en deux une minute, puis le pesto hors du feu.",
+   "Servez avec du parmesan."
+  ]
+ }
+]

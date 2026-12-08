@@ -19,7 +19,12 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Include="..\..\src\RecipeApp.Api\Data\Seed\*.json" Link="Seed\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\..\src\RecipeApp.Shared\RecipeApp.Shared.csproj" />
+    <ProjectReference Include="..\..\src\RecipeApp.Domain\RecipeApp.Domain.csproj" />
   </ItemGroup>
 
 </Project>

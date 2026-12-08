@@ -45,13 +45,17 @@ builder.Services.AddCors(options => options.AddDefaultPolicy(policy =>
 
 builder.Services.AddScoped<InviteCodeGenerator>();
 builder.Services.AddScoped<IngredientSeeder>();
+builder.Services.AddScoped<RecipeSeeder>();
 builder.Services.AddSingleton<IngredientCatalog>();
 
 var app = builder.Build();
 
-// Keeps the ingredients shipped with the app in sync with the database at each start
+// Keeps the ingredients and recipes shipped with the app in sync with the database at each start
 using (var scope = app.Services.CreateScope())
+{
 	await scope.ServiceProvider.GetRequiredService<IngredientSeeder>().SeedAsync();
+	await scope.ServiceProvider.GetRequiredService<RecipeSeeder>().SeedAsync();
+}
 
 if (app.Environment.IsDevelopment())
 	app.MapOpenApi();

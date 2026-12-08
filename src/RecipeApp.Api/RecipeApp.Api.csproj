@@ -21,6 +21,8 @@
   <ItemGroup>
     <Content Remove="Data\Seed\ingredients.json" />
     <EmbeddedResource Include="Data\Seed\ingredients.json" LogicalName="RecipeApp.Api.Seed.ingredients.json" />
+    <Content Remove="Data\Seed\recipes.json" />
+    <EmbeddedResource Include="Data\Seed\recipes.json" LogicalName="RecipeApp.Api.Seed.recipes.json" />
   </ItemGroup>
 
   <ItemGroup>
