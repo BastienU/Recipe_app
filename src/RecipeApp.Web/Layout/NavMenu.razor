@@ -1,29 +1,61 @@
+@inject AuthService Auth
+@inject CurrentHousehold CurrentHousehold
+@inject NavigationManager Navigation
+
 <div class="top-row ps-3 navbar navbar-dark">
-    <div class="container-fluid">
-        <a class="navbar-brand" href="">Qu'est-ce qu'on mange ?</a>
-        <button title="Menu" class="navbar-toggler" @onclick="ToggleNavMenu">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-    </div>
+	<div class="container-fluid">
+		<a class="navbar-brand" href="">Qu'est-ce qu'on mange ?</a>
+		<button title="Menu" class="navbar-toggler" @onclick="ToggleNavMenu">
+			<span class="navbar-toggler-icon"></span>
+		</button>
+	</div>
 </div>
 
 <div class="@NavMenuCssClass nav-scrollable" @onclick="ToggleNavMenu">
-    <nav class="nav flex-column">
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
-                <span class="bi bi-house-door-fill-nav-menu" aria-hidden="true"></span> Accueil
-            </NavLink>
-        </div>
-    </nav>
+	<nav class="nav flex-column">
+		<AuthorizeView>
+			<Authorized>
+				<div class="nav-item px-3">
+					<NavLink class="nav-link" href="households">
+						<span class="bi bi-house-door-fill-nav-menu" aria-hidden="true"></span> Mes foyers
+					</NavLink>
+				</div>
+				<div class="nav-item px-3">
+					<button class="nav-link btn btn-link" @onclick="LogoutAsync">Déconnexion</button>
+				</div>
+			</Authorized>
+			<NotAuthorized>
+				<div class="nav-item px-3">
+					<NavLink class="nav-link" href="login">Connexion</NavLink>
+				</div>
+				<div class="nav-item px-3">
+					<NavLink class="nav-link" href="register">Inscription</NavLink>
+				</div>
+			</NotAuthorized>
+		</AuthorizeView>
+	</nav>
 </div>
 
 @code {
-    private bool collapseNavMenu = true;
+	private bool collapseNavMenu = true;
 
-    private string? NavMenuCssClass => collapseNavMenu ? "collapse" : null;
+	private string? NavMenuCssClass => collapseNavMenu ? "collapse" : null;
 
-    private void ToggleNavMenu()
-    {
-        collapseNavMenu = !collapseNavMenu;
-    }
+	/// <summary>
+	/// Opens or closes the menu on small screens.
+	/// </summary>
+	private void ToggleNavMenu()
+	{
+		collapseNavMenu = !collapseNavMenu;
+	}
+
+	/// <summary>
+	/// Logs out and goes back to the home page.
+	/// </summary>
+	private async Task LogoutAsync()
+	{
+		await Auth.LogoutAsync();
+		CurrentHousehold.Set(null, null);
+		Navigation.NavigateTo("");
+	}
 }

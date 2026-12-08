@@ -1,0 +1,67 @@
+@page "/register"
+@inject AuthService Auth
+@inject NavigationManager Navigation
+
+<PageTitle>Inscription</PageTitle>
+
+<h1>Inscription</h1>
+
+<EditForm Model="form" OnValidSubmit="SubmitAsync" FormName="register" class="auth-form">
+	<div class="mb-3">
+		<label class="form-label" for="email">Adresse e-mail</label>
+		<InputText id="email" type="email" class="form-control" @bind-Value="form.Email" autocomplete="username" />
+	</div>
+	<div class="mb-3">
+		<label class="form-label" for="password">Mot de passe</label>
+		<InputText id="password" type="password" class="form-control" @bind-Value="form.Password" autocomplete="new-password" />
+		<div class="form-text">Au moins 8 caractères, dont une lettre minuscule et un chiffre.</div>
+	</div>
+	<div class="mb-3">
+		<label class="form-label" for="confirm">Confirmation du mot de passe</label>
+		<InputText id="confirm" type="password" class="form-control" @bind-Value="form.Confirmation" autocomplete="new-password" />
+	</div>
+
+	@if (errors.Count > 0)
+	{
+		<div class="alert alert-danger">
+			@foreach (var error in errors)
+			{
+				<div>@error</div>
+			}
+		</div>
+	}
+
+	<button type="submit" class="btn btn-primary" disabled="@busy">Créer mon compte</button>
+	<p class="mt-3">Déjà inscrit ? <a href="login">Connectez-vous</a></p>
+</EditForm>
+
+@code {
+	private readonly RegisterForm form = new();
+	private List<string> errors = [];
+	private bool busy;
+
+	/// <summary>
+	/// Checks the confirmation, creates the account and sends the new user to create a household.
+	/// </summary>
+	private async Task SubmitAsync()
+	{
+		if (form.Password != form.Confirmation)
+		{
+			errors = ["Les deux mots de passe ne correspondent pas."];
+			return;
+		}
+
+		busy = true;
+		errors = await Auth.RegisterAsync(form.Email.Trim(), form.Password);
+		busy = false;
+		if (errors.Count == 0)
+			Navigation.NavigateTo("households");
+	}
+
+	private class RegisterForm
+	{
+		public string Email { get; set; } = "";
+		public string Password { get; set; } = "";
+		public string Confirmation { get; set; } = "";
+	}
+}

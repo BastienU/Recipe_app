@@ -113,3 +113,11 @@ code {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
     text-align: start;
 }
+.auth-form {
+    max-width: 400px;
+}
+
+.invite-code {
+    font-size: 1.4rem;
+    letter-spacing: 0.15em;
+}

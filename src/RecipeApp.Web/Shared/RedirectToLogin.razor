@@ -1,0 +1,11 @@
+@inject NavigationManager Navigation
+
+@code {
+	/// <summary>
+	/// Sends a visitor who isn't logged in to the login page.
+	/// </summary>
+	protected override void OnInitialized()
+	{
+		Navigation.NavigateTo("login");
+	}
+}

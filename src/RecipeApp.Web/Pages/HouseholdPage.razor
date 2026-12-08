@@ -1,0 +1,129 @@
+@page "/households/{HouseholdId:int}"
+@attribute [Authorize]
+@inject HouseholdApi Households
+@inject CurrentHousehold CurrentHousehold
+@inject NavigationManager Navigation
+@inject IJSRuntime JS
+
+<PageTitle>@(household?.Name ?? "Foyer")</PageTitle>
+
+@if (notFound)
+{
+	<h1>Foyer introuvable</h1>
+	<p>Ce foyer n'existe pas ou vous n'en faites pas partie.</p>
+	<a href="households">Retour à mes foyers</a>
+}
+else if (household is null)
+{
+	<p>Chargement…</p>
+}
+else
+{
+	<h1>🏠 @household.Name</h1>
+
+	<div class="alert alert-light border">
+		Le stock et les suggestions de repas de ce foyer arrivent dans les prochaines étapes.
+	</div>
+
+	<h2 class="h5 mt-4">Inviter quelqu'un</h2>
+	<p>Partagez ce code : la personne le saisit dans « Mes foyers », rubrique « Rejoindre un foyer ».</p>
+	<div class="d-flex align-items-center gap-2 mb-2">
+		<code class="invite-code">@household.InviteCode</code>
+		<button class="btn btn-sm btn-outline-secondary" @onclick="CopyCodeAsync">@(copied ? "Copié !" : "Copier")</button>
+		@if (household.IsOwner)
+		{
+			<button class="btn btn-sm btn-outline-danger" @onclick="RegenerateCodeAsync">Changer le code</button>
+		}
+	</div>
+
+	<h2 class="h5 mt-4">Membres</h2>
+	<ul class="list-group mb-4">
+		@foreach (var member in household.Members)
+		{
+			<li class="list-group-item d-flex justify-content-between">
+				<span>@member.Email</span>
+				@if (member.IsOwner)
+				{
+					<span class="badge bg-primary">propriétaire</span>
+				}
+			</li>
+		}
+	</ul>
+
+	@if (confirmLeave)
+	{
+		<p class="text-danger">
+			@(household.Members.Count == 1
+				? "Vous êtes le dernier membre : le foyer et tout son stock seront supprimés."
+				: "Vous ne verrez plus ce foyer, sauf si on vous invite à nouveau.")
+		</p>
+		<button class="btn btn-danger" @onclick="LeaveAsync">Confirmer</button>
+		<button class="btn btn-link" @onclick="() => confirmLeave = false">Annuler</button>
+	}
+	else
+	{
+		<button class="btn btn-outline-danger" @onclick="() => confirmLeave = true">Quitter ce foyer</button>
+	}
+}
+
+@code {
+	[Parameter]
+	public int HouseholdId { get; set; }
+
+	private HouseholdDetailsDto? household;
+	private bool notFound;
+	private bool copied;
+	private bool confirmLeave;
+
+	/// <summary>
+	/// Loads the household, shows it in the header and makes it the default one.
+	/// Runs again when navigating from one household to another.
+	/// </summary>
+	protected override async Task OnParametersSetAsync()
+	{
+		household = null;
+		notFound = false;
+		confirmLeave = false;
+		copied = false;
+
+		household = await Households.GetAsync(HouseholdId);
+		if (household is null)
+		{
+			notFound = true;
+			CurrentHousehold.Set(null, null);
+			return;
+		}
+
+		CurrentHousehold.Set(household.Id, household.Name);
+		await Households.SetLastHouseholdAsync(household.Id);
+	}
+
+	/// <summary>
+	/// Copies the invite code to the clipboard.
+	/// </summary>
+	private async Task CopyCodeAsync()
+	{
+		await JS.InvokeVoidAsync("navigator.clipboard.writeText", household!.InviteCode);
+		copied = true;
+	}
+
+	/// <summary>
+	/// Asks the API for a new invite code; the old one stops working.
+	/// </summary>
+	private async Task RegenerateCodeAsync()
+	{
+		var code = await Households.RegenerateInviteCodeAsync(HouseholdId);
+		household = household! with { InviteCode = code };
+		copied = false;
+	}
+
+	/// <summary>
+	/// Leaves the household and goes back to the household list.
+	/// </summary>
+	private async Task LeaveAsync()
+	{
+		await Households.LeaveAsync(HouseholdId);
+		CurrentHousehold.Set(null, null);
+		Navigation.NavigateTo("households");
+	}
+}

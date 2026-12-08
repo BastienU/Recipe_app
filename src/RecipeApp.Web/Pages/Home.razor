@@ -1,7 +1,36 @@
 @page "/"
+@inject HouseholdApi Households
+@inject NavigationManager Navigation
 
 <PageTitle>Qu'est-ce qu'on mange ?</PageTitle>
 
 <h1>Qu'est-ce qu'on mange ?</h1>
 
-<p>Renseignez le contenu de votre frigo et de vos placards, on s'occupe de trouver le repas.</p>
+<AuthorizeView>
+	<Authorized>
+		<p>Chargement…</p>
+	</Authorized>
+	<NotAuthorized>
+		<p>Renseignez le contenu de votre frigo et de vos placards, on s'occupe de trouver le repas.</p>
+		<a class="btn btn-primary" href="login">Se connecter</a>
+		<a class="btn btn-outline-primary ms-2" href="register">Créer un compte</a>
+	</NotAuthorized>
+</AuthorizeView>
+
+@code {
+	[CascadingParameter]
+	private Task<AuthenticationState> AuthState { get; set; } = null!;
+
+	/// <summary>
+	/// A logged-in user goes straight to their default household, or to the household list.
+	/// </summary>
+	protected override async Task OnInitializedAsync()
+	{
+		var state = await AuthState;
+		if (state.User.Identity?.IsAuthenticated != true)
+			return;
+
+		var me = await Households.GetMeAsync();
+		Navigation.NavigateTo(me.LastHouseholdId is null ? "households" : $"households/{me.LastHouseholdId}");
+	}
+}

@@ -1,12 +1,37 @@
 @inherits LayoutComponentBase
-<div class="page">
-    <div class="sidebar">
-        <NavMenu />
-    </div>
+@implements IDisposable
+@inject CurrentHousehold CurrentHousehold
 
-    <main>
-        <article class="content px-4">
-            @Body
-        </article>
-    </main>
+<div class="page">
+	<div class="sidebar">
+		<NavMenu />
+	</div>
+
+	<main>
+		@if (CurrentHousehold.Id is not null)
+		{
+			<div class="top-row px-4">
+				<a class="current-household" href="households" title="Changer de foyer">🏠 @CurrentHousehold.Name</a>
+			</div>
+		}
+
+		<article class="content px-4">
+			@Body
+		</article>
+	</main>
 </div>
+
+@code {
+	/// <summary>
+	/// Redraws the header whenever the user switches household.
+	/// </summary>
+	protected override void OnInitialized()
+	{
+		CurrentHousehold.Changed += StateHasChanged;
+	}
+
+	public void Dispose()
+	{
+		CurrentHousehold.Changed -= StateHasChanged;
+	}
+}
