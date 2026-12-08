@@ -1754,6 +1754,47 @@
   }
  },
  {
+  "code": "stuffed-pasta",
+  "category": "Starch",
+  "unit": "Gram",
+  "fr": {
+   "name": "Pâtes farcies"
+  },
+  "en": {
+   "name": "Stuffed pasta"
+  }
+ },
+ {
+  "code": "tortellini",
+  "category": "Starch",
+  "unit": "Gram",
+  "parent": "stuffed-pasta",
+  "fr": {
+   "name": "Tortellini",
+   "aliases": [
+    "tortellinis"
+   ]
+  },
+  "en": {
+   "name": "Tortellini"
+  }
+ },
+ {
+  "code": "ravioli",
+  "category": "Starch",
+  "unit": "Gram",
+  "parent": "stuffed-pasta",
+  "fr": {
+   "name": "Ravioli",
+   "aliases": [
+    "raviolis"
+   ]
+  },
+  "en": {
+   "name": "Ravioli"
+  }
+ },
+ {
   "code": "rice",
   "category": "Starch",
   "unit": "Gram",

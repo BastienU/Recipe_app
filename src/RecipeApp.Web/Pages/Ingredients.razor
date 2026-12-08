@@ -43,13 +43,23 @@
 			<div class="card-body">
 				<p class="card-text">« @IngredientPreview » n'est pas dans la liste. L'ajouter ?</p>
 				<div class="d-flex gap-2 flex-wrap">
-					<select class="form-select w-auto" @bind="newCategory">
+					<select class="form-select w-auto" @bind="newCategory" @bind:after="ResetParent">
 						<option value="">Catégorie…</option>
 						@foreach (var (key, label) in IngredientLabels.Categories)
 						{
 							<option value="@key">@label</option>
 						}
 					</select>
+					@if (PossibleParents.Count > 0)
+					{
+						<select class="form-select w-auto" @bind="newParentId" title="Ingrédient plus général que celui-ci peut remplacer dans une recette">
+							<option value="">Sorte de… (facultatif)</option>
+							@foreach (var parent in PossibleParents)
+							{
+								<option value="@parent.Id">Sorte de @parent.Name</option>
+							}
+						</select>
+					}
 					<select class="form-select w-auto" @bind="newUnit">
 						@foreach (var (key, label) in IngredientLabels.Units)
 						{
@@ -84,17 +94,23 @@ else
 		<details class="mb-2">
 			<summary>@label (@inCategory.Count)</summary>
 			<ul class="mt-2">
-				@foreach (var ingredient in inCategory)
+				@foreach (var ingredient in inCategory.Where(i => i.ParentId is null || inCategory.All(p => p.Id != i.ParentId)))
 				{
+					var children = inCategory.Where(i => i.ParentId == ingredient.Id).ToList();
 					<li>
 						@ingredient.Name
-						@if (ingredient.ParentId is not null)
-						{
-							<small class="text-muted"> — sorte de @ParentName(ingredient)</small>
-						}
 						@if (ingredient.IsPantryStaple)
 						{
 							<span class="badge bg-light text-dark border ms-1">toujours disponible</span>
+						}
+						@if (children.Count > 0)
+						{
+							<ul>
+								@foreach (var child in children)
+								{
+									<li>@child.Name</li>
+								}
+							</ul>
 						}
 					</li>
 				}
@@ -109,11 +125,17 @@ else
 	private string query = "";
 	private string newCategory = "";
 	private string newUnit = "Gram";
+	private string newParentId = "";
 	private string? message;
 	private bool busy;
 	private CancellationTokenSource? searchCancellation;
 
 	private bool HasExactMatch => suggestions?.Any(s => s.Score >= 1) == true;
+	// General ingredients of the chosen category, that the new one could be a kind of
+	private List<IngredientDto> PossibleParents => ingredients?
+		.Where(i => i.Category == newCategory && i.ParentId is null)
+		.ToList() ?? [];
+
 	private string IngredientPreview => RecipeApp.Shared.Text.IngredientNameFormatter.Capitalize(query);
 
 	/// <summary>
@@ -149,7 +171,8 @@ else
 	private async Task CreateAsync()
 	{
 		busy = true;
-		var outcome = await IngredientApi.CreateAsync(query, newCategory, newUnit);
+		var parentId = int.TryParse(newParentId, out var id) ? id : (int?)null;
+		var outcome = await IngredientApi.CreateAsync(query, newCategory, newUnit, parentId);
 		busy = false;
 
 		message = outcome.Created is not null
@@ -158,15 +181,16 @@ else
 		query = "";
 		suggestions = null;
 		newCategory = "";
+		newParentId = "";
 		ingredients = await IngredientApi.GetAllAsync();
 	}
 
 	/// <summary>
-	/// Name of the more general ingredient ("Pâtes" for "Spaghetti").
+	/// The possible parents depend on the category: changing it clears the choice.
 	/// </summary>
-	private string ParentName(IngredientDto ingredient)
+	private void ResetParent()
 	{
-		return ingredients!.FirstOrDefault(i => i.Id == ingredient.ParentId)?.Name ?? "";
+		newParentId = "";
 	}
 
 	public void Dispose()

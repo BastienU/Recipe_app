@@ -6,4 +6,5 @@ public record IngredientDto(int Id, string Name, string? PluralName, string Cate
 // MatchedAlias is the alias that matched, when it isn't the name itself ("pdt" -> Pomme de terre)
 public record IngredientSuggestionDto(IngredientDto Ingredient, double Score, string? MatchedAlias);
 
-public record CreateIngredientRequest(string Name, string Category, string BaseUnit, string Culture);
+// ParentId: the more general ingredient this one can replace in a recipe ("Pâtes" for "Spaghetti")
+public record CreateIngredientRequest(string Name, string Category, string BaseUnit, string Culture, int? ParentId);
