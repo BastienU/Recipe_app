@@ -45,6 +45,7 @@ builder.Services.AddCors(options => options.AddDefaultPolicy(policy =>
 
 builder.Services.AddScoped<InviteCodeGenerator>();
 builder.Services.AddScoped<IngredientSeeder>();
+builder.Services.AddSingleton<IngredientCatalog>();
 
 var app = builder.Build();
 
@@ -63,6 +64,7 @@ app.UseAuthorization();
 app.MapGroup("/api/auth").MapIdentityApi<AppUser>();
 app.MapMeEndpoints();
 app.MapHouseholdEndpoints();
+app.MapIngredientEndpoints();
 
 // Lets Render (and us) check that the API is up
 app.MapGet("/health", () => Results.Ok("OK"));

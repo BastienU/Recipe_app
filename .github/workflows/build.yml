@@ -13,3 +13,4 @@ jobs:
         with:
           dotnet-version: 10.0.x
       - run: dotnet build RecipeApp.slnx --configuration Release
+      - run: dotnet test RecipeApp.slnx --configuration Release --no-build

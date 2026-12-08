@@ -121,3 +121,7 @@ code {
     font-size: 1.4rem;
     letter-spacing: 0.15em;
 }
+
+.ingredient-search {
+    max-width: 600px;
+}

@@ -1,0 +1,176 @@
+@page "/ingredients"
+@attribute [Authorize]
+@implements IDisposable
+@inject IngredientApi IngredientApi
+
+<PageTitle>Ingrédients</PageTitle>
+
+<h1>Ingrédients</h1>
+
+<div class="mb-3 ingredient-search">
+	<input class="form-control" placeholder="Rechercher un ingrédient… (ex. : noix de coco)"
+		   @bind="query" @bind:event="oninput" @bind:after="OnQueryChanged" />
+</div>
+
+@if (!string.IsNullOrWhiteSpace(query) && suggestions is not null)
+{
+	@if (suggestions.Count > 0)
+	{
+		@if (!HasExactMatch)
+		{
+			<p class="mb-1">Vouliez-vous dire :</p>
+		}
+		<ul class="list-group mb-3 ingredient-search">
+			@foreach (var suggestion in suggestions)
+			{
+				<li class="list-group-item d-flex justify-content-between">
+					<span>
+						@suggestion.Ingredient.Name
+						@if (suggestion.MatchedAlias is not null)
+						{
+							<small class="text-muted"> (« @suggestion.MatchedAlias »)</small>
+						}
+					</span>
+					<small class="text-muted">@IngredientLabels.Category(suggestion.Ingredient.Category)</small>
+				</li>
+			}
+		</ul>
+	}
+
+	@if (!HasExactMatch)
+	{
+		<div class="card mb-4 ingredient-search">
+			<div class="card-body">
+				<p class="card-text">« @IngredientPreview » n'est pas dans la liste. L'ajouter ?</p>
+				<div class="d-flex gap-2 flex-wrap">
+					<select class="form-select w-auto" @bind="newCategory">
+						<option value="">Catégorie…</option>
+						@foreach (var (key, label) in IngredientLabels.Categories)
+						{
+							<option value="@key">@label</option>
+						}
+					</select>
+					<select class="form-select w-auto" @bind="newUnit">
+						@foreach (var (key, label) in IngredientLabels.Units)
+						{
+							<option value="@key">Compté en @label.ToLowerInvariant()</option>
+						}
+					</select>
+					<button class="btn btn-primary" disabled="@(newCategory == "" || busy)" @onclick="CreateAsync">Ajouter</button>
+				</div>
+			</div>
+		</div>
+	}
+}
+
+@if (message is not null)
+{
+	<div class="alert alert-info ingredient-search">@message</div>
+}
+
+@if (ingredients is null)
+{
+	<p>Chargement…</p>
+}
+else
+{
+	<p class="text-muted">@ingredients.Count ingrédients</p>
+	@foreach (var (key, label) in IngredientLabels.Categories)
+	{
+		var inCategory = ingredients.Where(i => i.Category == key).ToList();
+		if (inCategory.Count == 0)
+			continue;
+
+		<details class="mb-2">
+			<summary>@label (@inCategory.Count)</summary>
+			<ul class="mt-2">
+				@foreach (var ingredient in inCategory)
+				{
+					<li>
+						@ingredient.Name
+						@if (ingredient.ParentId is not null)
+						{
+							<small class="text-muted"> — sorte de @ParentName(ingredient)</small>
+						}
+						@if (ingredient.IsPantryStaple)
+						{
+							<span class="badge bg-light text-dark border ms-1">toujours disponible</span>
+						}
+					</li>
+				}
+			</ul>
+		</details>
+	}
+}
+
+@code {
+	private List<IngredientDto>? ingredients;
+	private List<IngredientSuggestionDto>? suggestions;
+	private string query = "";
+	private string newCategory = "";
+	private string newUnit = "Gram";
+	private string? message;
+	private bool busy;
+	private CancellationTokenSource? searchCancellation;
+
+	private bool HasExactMatch => suggestions?.Any(s => s.Score >= 1) == true;
+	private string IngredientPreview => RecipeApp.Shared.Text.IngredientNameFormatter.Capitalize(query);
+
+	/// <summary>
+	/// Loads the whole reference for the list by category.
+	/// </summary>
+	protected override async Task OnInitializedAsync()
+	{
+		ingredients = await IngredientApi.GetAllAsync();
+	}
+
+	/// <summary>
+	/// Searches 250 ms after the last keystroke, cancelling the previous search.
+	/// </summary>
+	private async Task OnQueryChanged()
+	{
+		message = null;
+		searchCancellation?.Cancel();
+		searchCancellation = new CancellationTokenSource();
+		var token = searchCancellation.Token;
+		try
+		{
+			await Task.Delay(250, token);
+			suggestions = string.IsNullOrWhiteSpace(query) ? null : await IngredientApi.SearchAsync(query, token);
+		}
+		catch (OperationCanceledException)
+		{
+		}
+	}
+
+	/// <summary>
+	/// Adds the typed ingredient, then refreshes the list.
+	/// </summary>
+	private async Task CreateAsync()
+	{
+		busy = true;
+		var outcome = await IngredientApi.CreateAsync(query, newCategory, newUnit);
+		busy = false;
+
+		message = outcome.Created is not null
+			? $"« {outcome.Created.Name} » a été ajouté."
+			: $"« {outcome.Existing!.Name} » existe déjà.";
+		query = "";
+		suggestions = null;
+		newCategory = "";
+		ingredients = await IngredientApi.GetAllAsync();
+	}
+
+	/// <summary>
+	/// Name of the more general ingredient ("Pâtes" for "Spaghetti").
+	/// </summary>
+	private string ParentName(IngredientDto ingredient)
+	{
+		return ingredients!.FirstOrDefault(i => i.Id == ingredient.ParentId)?.Name ?? "";
+	}
+
+	public void Dispose()
+	{
+		searchCancellation?.Cancel();
+	}
+}
