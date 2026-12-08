@@ -4,16 +4,19 @@
 
 <PageTitle>Qu'est-ce qu'on mange ?</PageTitle>
 
-<h1>Qu'est-ce qu'on mange ?</h1>
-
 <AuthorizeView>
 	<Authorized>
 		<p>Chargement…</p>
 	</Authorized>
 	<NotAuthorized>
-		<p>Renseignez le contenu de votre frigo et de vos placards, on s'occupe de trouver le repas.</p>
-		<a class="btn btn-primary" href="login">Se connecter</a>
-		<a class="btn btn-outline-primary ms-2" href="register">Créer un compte</a>
+		<section class="hero">
+			<h1 class="hero-question">Qu'est-ce qu'on mange ce soir&nbsp;?</h1>
+			<p>Notez ce qu'il y a dans votre frigo, vos placards et votre congélateur. Le site vous propose des plats à cuisiner avec, en commençant par ce qui doit être mangé vite.</p>
+			<div class="d-flex gap-2 flex-wrap mt-4">
+				<a class="btn btn-cook" href="register">Créer un compte</a>
+				<a class="btn btn-outline-secondary" href="login">J'ai déjà un compte</a>
+			</div>
+		</section>
 	</NotAuthorized>
 </AuthorizeView>
 

@@ -24,7 +24,7 @@ else
 	<div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
 		<h1 class="mb-0">🏠 @household.Name</h1>
 		<span class="d-flex gap-2 flex-wrap">
-			<a class="btn btn-primary" href="households/@HouseholdId/suggestions">🍽️ Qu'est-ce qu'on mange ?</a>
+			<a class="btn btn-cook" href="households/@HouseholdId/suggestions">🍽️ Qu'est-ce qu'on mange ?</a>
 			<a class="btn btn-outline-secondary" href="households/@HouseholdId/settings">⚙️ Paramètres</a>
 		</span>
 	</div>
@@ -62,7 +62,7 @@ else
 	@foreach (var (key, label) in StockLabels.Locations)
 	{
 		var items = stock.Where(item => item.Location == key).ToList();
-		<h2 class="h5 mt-4">@label <small class="text-muted">(@items.Count)</small></h2>
+		<h2 class="h5 place-heading">@PlaceIcon(key) @label <span class="count">@items.Count</span></h2>
 		@if (items.Count == 0)
 		{
 			<p class="text-muted">Rien pour l'instant.</p>
@@ -81,15 +81,16 @@ else
 					}
 					else
 					{
-						<div class="d-flex justify-content-between align-items-center gap-2">
+						<div class="item-row align-items-center">
 							<span>
-								@DisplayName(item) <span class="text-muted">— @UnitConverter.FormatStock(item.Quantity, item.PackageSize, item.Ingredient.BaseUnit, AppCulture.Current)</span>
+								@DisplayName(item)
 								@if (item.ExpiryDate is not null)
 								{
 									<span class="badge ms-1 @ExpiryClass(item.ExpiryDate.Value)">@ExpiryLabel(item.ExpiryDate.Value)</span>
 								}
 							</span>
-							<span class="text-nowrap">
+							<span class="d-flex align-items-center gap-2 text-nowrap">
+								<span class="quantity">@UnitConverter.FormatStock(item.Quantity, item.PackageSize, item.Ingredient.BaseUnit, AppCulture.Current)</span>
 								<button class="btn btn-sm btn-outline-secondary" title="Modifier" @onclick="() => StartEdit(item.Id)">✏️</button>
 								<button class="btn btn-sm btn-outline-danger" title="Retirer du stock" @onclick="() => DeleteAsync(item.Id)">🗑</button>
 							</span>
@@ -194,6 +195,19 @@ else
 	}
 
 	/// <summary>
+	/// Small picture in front of each place of the stock.
+	/// </summary>
+	private static string PlaceIcon(string location)
+	{
+		return location switch
+		{
+			"Fridge" => "🧊",
+			"Freezer" => "❄️",
+			_ => "🥫"
+		};
+	}
+
+	/// <summary>
 	/// Ingredient name, in the plural for 2 pieces or more ("6 œufs").
 	/// </summary>
 	private static string DisplayName(StockItemDto item)
@@ -229,6 +243,6 @@ else
 			return "bg-danger";
 		if (days <= SoonDays)
 			return "bg-warning text-dark";
-		return "bg-light text-dark border";
+		return "bg-light text-muted border";
 	}
 }

@@ -5,8 +5,8 @@
   "lang": "fr",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#03173d",
+  "background_color": "#fffcf6",
+  "theme_color": "#c33a2c",
   "prefer_related_applications": false,
   "icons": [
     {

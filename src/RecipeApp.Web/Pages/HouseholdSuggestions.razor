@@ -83,16 +83,16 @@ else
 			var recipe = suggestion.Recipe;
 			<a class="list-group-item list-group-item-action" href="recipes/@recipe.Id?servings=@suggestion.Servings">
 				<div class="d-flex justify-content-between flex-wrap gap-2">
-					<strong>@recipe.Title</strong>
+					<strong class="h5 mb-0">@recipe.Title</strong>
 					<span class="badge align-self-center @(suggestion.Missing.Count == 0 && suggestion.NotEnough.Count == 0 ? "bg-success" : "bg-secondary")">
 						@suggestion.AvailableCount / @suggestion.RequiredCount ingrédients
 					</span>
 				</div>
-				<small class="text-muted">
-					⏱ @RecipeFormat.Duration(recipe.PrepTimeMinutes + recipe.CookTimeMinutes)
-					· @RecipeFormat.Difficulty(recipe.Difficulty)
-					· @suggestion.Servings pers.
-				</small>
+				<div class="meta">
+					<span>⏱ @RecipeFormat.Duration(recipe.PrepTimeMinutes + recipe.CookTimeMinutes)</span>
+					<span>👩‍🍳 @RecipeFormat.Difficulty(recipe.Difficulty)</span>
+					<span>👥 @suggestion.Servings pers.</span>
+				</div>
 				@if (suggestion.SoonExpiring.Count > 0)
 				{
 					<div class="mt-1"><span class="badge bg-warning text-dark">À utiliser vite</span> @Names(suggestion.SoonExpiring)</div>

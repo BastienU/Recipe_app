@@ -29,18 +29,17 @@ else
 		{
 			<a class="list-group-item list-group-item-action" href="recipes/@recipe.Id">
 				<div class="d-flex justify-content-between flex-wrap gap-2">
-					<strong>@recipe.Title</strong>
+					<strong class="h5 mb-0">@recipe.Title</strong>
 					@if (recipe.IsMine)
 					{
 						<span class="badge bg-primary align-self-center">ma recette</span>
 					}
 				</div>
-				<small class="text-muted">
-					⏱ @RecipeFormat.Duration(recipe.PrepTimeMinutes + recipe.CookTimeMinutes)
-					· @RecipeFormat.Difficulty(recipe.Difficulty)
-					· @recipe.Servings pers.
-					· @recipe.IngredientCount ingrédient@(recipe.IngredientCount > 1 ? "s" : "")
-				</small>
+				<div class="meta">
+					<span>⏱ @RecipeFormat.Duration(recipe.PrepTimeMinutes + recipe.CookTimeMinutes)</span>
+					<span>👩‍🍳 @RecipeFormat.Difficulty(recipe.Difficulty)</span>
+					<span>👥 @recipe.Servings pers.</span>
+				</div>
 			</a>
 		}
 	</div>

@@ -44,14 +44,14 @@ else
 		}
 	</div>
 
-	<p class="text-muted">
-		Préparation @RecipeFormat.Duration(recipe.PrepTimeMinutes)
+	<div class="meta mb-3">
+		<span>🔪 Préparation @RecipeFormat.Duration(recipe.PrepTimeMinutes)</span>
 		@if (recipe.CookTimeMinutes > 0)
 		{
-			<text> · Cuisson @RecipeFormat.Duration(recipe.CookTimeMinutes)</text>
+			<span>🔥 Cuisson @RecipeFormat.Duration(recipe.CookTimeMinutes)</span>
 		}
-		· @RecipeFormat.Difficulty(recipe.Difficulty)
-	</p>
+		<span>👩‍🍳 @RecipeFormat.Difficulty(recipe.Difficulty)</span>
+	</div>
 
 	@if (recipe.Utensils.Count > 0)
 	{
@@ -77,12 +77,15 @@ else
 			<ul class="list-group">
 				@foreach (var ingredient in recipe.Ingredients)
 				{
-					<li class="list-group-item">
-						@RecipeFormat.Name(ingredient, Factor) <span class="text-muted">— @RecipeFormat.Quantity(ingredient, Factor)</span>
-						@if (ingredient.IsOptional)
-						{
-							<small class="text-muted fst-italic"> (facultatif)</small>
-						}
+					<li class="list-group-item item-row">
+						<span>
+							@RecipeFormat.Name(ingredient, Factor)
+							@if (ingredient.IsOptional)
+							{
+								<small class="text-muted fst-italic"> facultatif</small>
+							}
+						</span>
+						<span class="quantity">@RecipeFormat.Quantity(ingredient, Factor)</span>
 					</li>
 				}
 			</ul>
