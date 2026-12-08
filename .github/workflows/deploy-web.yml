@@ -1,0 +1,53 @@
+name: Deploy web
+
+# Publishes the Blazor front to GitHub Pages at each push on main
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet publish src/RecipeApp.Web/RecipeApp.Web.csproj --configuration Release --output publish
+
+      # The site lives at https://bastienu.github.io/Recipe_app/, not at the root
+      - name: Adapt to GitHub Pages
+        working-directory: publish/wwwroot
+        env:
+          API_BASE_URL: ${{ vars.API_BASE_URL }}
+        run: |
+          sed -i 's|<base href="/" />|<base href="/Recipe_app/" />|' index.html
+          printf '{\n  "ApiBaseUrl": "%s"\n}\n' "$API_BASE_URL" > appsettings.json
+          rm -f index.html.br index.html.gz appsettings.json.br appsettings.json.gz
+          cp index.html 404.html
+          touch .nojekyll
+          python3 "$GITHUB_WORKSPACE/.github/scripts/fix-service-worker-hashes.py" .
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: publish/wwwroot
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

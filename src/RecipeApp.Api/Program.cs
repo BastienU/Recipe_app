@@ -50,9 +50,10 @@ builder.Services.AddSingleton<IngredientCatalog>();
 
 var app = builder.Build();
 
-// Keeps the ingredients and recipes shipped with the app in sync with the database at each start
+// At each start: brings the database schema up to date, then syncs the shipped ingredients and recipes
 using (var scope = app.Services.CreateScope())
 {
+	await scope.ServiceProvider.GetRequiredService<AppDbContext>().Database.MigrateAsync();
 	await scope.ServiceProvider.GetRequiredService<IngredientSeeder>().SeedAsync();
 	await scope.ServiceProvider.GetRequiredService<RecipeSeeder>().SeedAsync();
 }
@@ -60,7 +61,9 @@ using (var scope = app.Services.CreateScope())
 if (app.Environment.IsDevelopment())
 	app.MapOpenApi();
 
-app.UseHttpsRedirection();
+// In production, Render handles HTTPS in front of the API and forwards plain HTTP
+if (app.Environment.IsDevelopment())
+	app.UseHttpsRedirection();
 app.UseCors();
 app.UseAuthentication();
 app.UseAuthorization();

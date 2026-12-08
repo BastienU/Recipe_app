@@ -1,0 +1,17 @@
+# Render Blueprint: creates the API web service (free plan, Docker)
+services:
+  - type: web
+    name: recipe-app-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./src/RecipeApp.Api/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      # Production database connection string (Neon), asked once at creation
+      - key: ConnectionStrings__Default
+        sync: false
+      # Address of the site, allowed to call the API
+      - key: Cors__AllowedOrigins__0
+        value: https://bastienu.github.io

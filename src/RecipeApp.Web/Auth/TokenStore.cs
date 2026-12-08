@@ -8,7 +8,8 @@ public record StoredSession(string Email, string AccessToken, string RefreshToke
 
 public class TokenStore(IJSRuntime js)
 {
-	private const string StorageKey = "session";
+	// Prefixed: other sites served from the same address (GitHub Pages) share localStorage
+	private const string StorageKey = "recipe-app.session";
 	private StoredSession? session;
 	private bool loaded;
 
