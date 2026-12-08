@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using RecipeApp.Api.Data;
 using RecipeApp.Api.Services;
 using RecipeApp.Domain.Entities;
@@ -43,8 +44,8 @@ public static class IngredientEndpoints
 	}
 
 	/// <summary>
-	/// Adds an ingredient missing from the reference. Refused (409, with the existing one)
-	/// when the name or an alias already matches exactly.
+	/// Adds an ingredient missing from the reference, optionally as a kind of a more general one.
+	/// Refused (409, with the existing one) when the name or an alias already matches exactly.
 	/// </summary>
 	private static async Task<IResult> Create(CreateIngredientRequest request, AppDbContext db, IngredientCatalog catalog)
 	{
@@ -56,6 +57,13 @@ public static class IngredientEndpoints
 			errors["Category"] = ["Unknown category."];
 		if (!Enum.TryParse<BaseUnit>(request.BaseUnit, out var baseUnit) || !Enum.IsDefined(baseUnit))
 			errors["BaseUnit"] = ["Unknown unit."];
+		if (request.ParentId is not null)
+		{
+			// One level only: the parent must itself be a general ingredient
+			var parent = await db.Ingredients.FirstOrDefaultAsync(i => i.Id == request.ParentId);
+			if (parent is null || parent.ParentId is not null)
+				errors["ParentId"] = ["The parent must be an existing ingredient without parent."];
+		}
 		if (errors.Count > 0)
 			return Results.ValidationProblem(errors);
 
@@ -68,6 +76,7 @@ public static class IngredientEndpoints
 		{
 			Category = category,
 			BaseUnit = baseUnit,
+			ParentId = request.ParentId,
 			Translations = [new IngredientTranslation { Culture = culture, Name = name }]
 		};
 		db.Ingredients.Add(ingredient);

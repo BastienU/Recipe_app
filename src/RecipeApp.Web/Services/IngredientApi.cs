@@ -28,9 +28,9 @@ public class IngredientApi(HttpClient http)
 	/// <summary>
 	/// Adds an ingredient. If it already exists, returns the existing one instead.
 	/// </summary>
-	public async Task<CreateIngredientOutcome> CreateAsync(string name, string category, string baseUnit)
+	public async Task<CreateIngredientOutcome> CreateAsync(string name, string category, string baseUnit, int? parentId)
 	{
-		var response = await http.PostAsJsonAsync("api/ingredients", new CreateIngredientRequest(name, category, baseUnit, AppCulture.Current));
+		var response = await http.PostAsJsonAsync("api/ingredients", new CreateIngredientRequest(name, category, baseUnit, AppCulture.Current, parentId));
 		if (response.StatusCode == HttpStatusCode.Conflict)
 			return new CreateIngredientOutcome(null, await response.Content.ReadFromJsonAsync<IngredientDto>());
 		response.EnsureSuccessStatusCode();
