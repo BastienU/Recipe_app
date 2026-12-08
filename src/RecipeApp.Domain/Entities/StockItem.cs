@@ -1,0 +1,23 @@
+using RecipeApp.Domain.Enums;
+
+namespace RecipeApp.Domain.Entities;
+
+/// <summary>
+/// A batch of an ingredient in a household. Two packs bought on different days are two batches.
+/// </summary>
+public class StockItem
+{
+	public int Id { get; set; }
+
+	public int HouseholdId { get; set; }
+	public Household Household { get; set; } = null!;
+
+	public int IngredientId { get; set; }
+	public Ingredient Ingredient { get; set; } = null!;
+
+	// Expressed in the ingredient's base unit
+	public decimal Quantity { get; set; }
+	public DateOnly? ExpiryDate { get; set; }
+	public StorageLocation Location { get; set; }
+	public DateTime AddedAt { get; set; } = DateTime.UtcNow;
+}
