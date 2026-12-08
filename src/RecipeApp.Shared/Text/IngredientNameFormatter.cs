@@ -5,6 +5,17 @@ public static class IngredientNameFormatter
 	private static readonly string[] FrenchLinkWords = [" de ", " d'", " à ", " au ", " aux "];
 
 	/// <summary>
+	/// Cleans a name typed by a user: trimmed, single spaces, first letter uppercase and the rest lowercase.
+	/// </summary>
+	public static string Capitalize(string name)
+	{
+		var cleaned = string.Join(' ', name.Split(' ', StringSplitOptions.RemoveEmptyEntries)).ToLowerInvariant();
+		if (cleaned.Length == 0)
+			return cleaned;
+		return char.ToUpperInvariant(cleaned[0]) + cleaned[1..];
+	}
+
+	/// <summary>
 	/// In French, the plural starts at 2: "1,5 kilo" but "2 œufs".
 	/// </summary>
 	public static bool UsesPlural(decimal quantity)
