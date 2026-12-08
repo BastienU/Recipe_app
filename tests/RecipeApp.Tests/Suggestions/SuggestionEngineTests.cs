@@ -1,0 +1,115 @@
+using RecipeApp.Shared.Suggestions;
+
+namespace RecipeApp.Tests.Suggestions;
+
+public class SuggestionEngineTests
+{
+	private static readonly DateOnly Today = new(2026, 12, 8);
+
+	// 1 pasta, 2 spaghetti (kind of pasta), 3 egg, 4 salt (staple), 5 cream, 6 chicken, 7 chicken breast (150 g per piece)
+	private static readonly Dictionary<int, IngredientInfo> Ingredients = new()
+	{
+		[1] = new(1, null, "Gram", null, false),
+		[2] = new(2, 1, "Gram", null, false),
+		[3] = new(3, null, "Piece", 50, false),
+		[4] = new(4, null, "Gram", null, true),
+		[5] = new(5, null, "Milliliter", null, false),
+		[6] = new(6, null, "Gram", null, false),
+		[7] = new(7, 6, "Piece", 150, false)
+	};
+
+	private static readonly SuggestionFilters NoFilter = new(null, null, null, null, null, 3, null);
+
+	private static RecipeCandidate Recipe(int id, params RecipeNeed[] needs)
+	{
+		return new RecipeCandidate(id, 4, 10, 20, 1, ["Hob"], needs);
+	}
+
+	[Fact]
+	public void Suggest_CountsChildrenStockForParentIngredient()
+	{
+		var recipe = Recipe(1, new RecipeNeed(1, 400, false));
+		var results = SuggestionEngine.Suggest([recipe], [new StockLot(2, 500, null)], Ingredients, NoFilter, Today);
+
+		Assert.Single(results);
+		Assert.Equal(1, results[0].AvailableCount);
+	}
+
+	[Fact]
+	public void Suggest_ConvertsPiecesToGramsForParent()
+	{
+		// 3 breasts of 150 g = 450 g of chicken
+		var recipe = Recipe(1, new RecipeNeed(6, 400, false));
+		var results = SuggestionEngine.Suggest([recipe], [new StockLot(7, 3, null)], Ingredients, NoFilter, Today);
+
+		Assert.Equal(1, results[0].AvailableCount);
+	}
+
+	[Fact]
+	public void Suggest_FlagsNotEnoughAndMissing()
+	{
+		var recipe = Recipe(1, new RecipeNeed(3, 4, false), new RecipeNeed(5, 200, false), new RecipeNeed(1, 400, false));
+		var results = SuggestionEngine.Suggest([recipe], [new StockLot(3, 2, null), new StockLot(1, 500, null)], Ingredients, NoFilter, Today);
+
+		var result = Assert.Single(results);
+		Assert.Equal(new[] { 3 }, result.NotEnoughIds);
+		Assert.Equal(new[] { 5 }, result.MissingIds);
+		Assert.Equal(0.5, result.Score);
+	}
+
+	[Fact]
+	public void Suggest_IgnoresStaplesAndOptionalIngredients()
+	{
+		var recipe = Recipe(1, new RecipeNeed(1, 400, false), new RecipeNeed(4, 0, false), new RecipeNeed(5, 100, true));
+		var results = SuggestionEngine.Suggest([recipe], [new StockLot(1, 400, null)], Ingredients, NoFilter, Today);
+
+		var result = Assert.Single(results);
+		Assert.Equal(1, result.RequiredCount);
+		Assert.Empty(result.MissingIds);
+	}
+
+	[Fact]
+	public void Suggest_ScalesQuantitiesWithServings()
+	{
+		// 400 g for 4 people, 8 people need 800 g
+		var recipe = Recipe(1, new RecipeNeed(1, 400, false));
+		var filters = NoFilter with { Servings = 8 };
+		var results = SuggestionEngine.Suggest([recipe], [new StockLot(1, 500, null)], Ingredients, filters, Today);
+
+		Assert.Equal(new[] { 1 }, results[0].NotEnoughIds);
+	}
+
+	[Fact]
+	public void Suggest_LeavesOutRecipesWithoutUtensilOrStock()
+	{
+		var needsOven = Recipe(1, new RecipeNeed(1, 100, false)) with { Utensils = ["Oven"] };
+		var nothingInStock = Recipe(2, new RecipeNeed(5, 100, false));
+		var filters = NoFilter with { Utensils = ["Hob"] };
+		var results = SuggestionEngine.Suggest([needsOven, nothingInStock], [new StockLot(1, 500, null)], Ingredients, filters, Today);
+
+		Assert.Empty(results);
+	}
+
+	[Fact]
+	public void Suggest_PutsRecipesUsingSoonExpiringProductsFirst()
+	{
+		var withPasta = Recipe(1, new RecipeNeed(1, 100, false));
+		var withEggs = Recipe(2, new RecipeNeed(3, 2, false));
+		var stock = new[] { new StockLot(1, 500, Today.AddDays(30)), new StockLot(3, 6, Today.AddDays(1)) };
+		var results = SuggestionEngine.Suggest([withPasta, withEggs], stock, Ingredients, NoFilter, Today);
+
+		Assert.Equal(2, results[0].RecipeId);
+		Assert.Equal(new[] { 3 }, results[0].SoonExpiringIds);
+	}
+
+	[Fact]
+	public void Suggest_AppliesTimeAndDifficultyFilters()
+	{
+		var quick = Recipe(1, new RecipeNeed(1, 100, false));
+		var slow = Recipe(2, new RecipeNeed(1, 100, false)) with { CookTimeMinutes = 120, Difficulty = 3 };
+		var filters = NoFilter with { MaxTotalMinutes = 60 };
+		var results = SuggestionEngine.Suggest([quick, slow], [new StockLot(1, 500, null)], Ingredients, filters, Today);
+
+		Assert.Equal(new[] { 1 }, results.Select(r => r.RecipeId));
+	}
+}
