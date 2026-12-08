@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.DataProtection.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
@@ -6,7 +7,7 @@ using RecipeApp.Domain.Entities;
 namespace RecipeApp.Api.Data;
 
 public class AppDbContext(DbContextOptions<AppDbContext> options)
-	: IdentityDbContext<AppUser, IdentityRole<int>, int>(options)
+	: IdentityDbContext<AppUser, IdentityRole<int>, int>(options), IDataProtectionKeyContext
 {
 	public DbSet<Household> Households => Set<Household>();
 	public DbSet<HouseholdMember> HouseholdMembers => Set<HouseholdMember>();
@@ -17,6 +18,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
 	public DbSet<Recipe> Recipes => Set<Recipe>();
 	public DbSet<RecipeIngredient> RecipeIngredients => Set<RecipeIngredient>();
 	public DbSet<RecipeStep> RecipeSteps => Set<RecipeStep>();
+	public DbSet<DataProtectionKey> DataProtectionKeys => Set<DataProtectionKey>();
 
 	/// <summary>
 	/// Applies the Identity mapping, then every IEntityTypeConfiguration of this assembly.
