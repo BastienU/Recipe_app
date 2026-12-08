@@ -5,23 +5,23 @@ namespace RecipeApp.Tests.Units;
 public class UnitConverterTests
 {
 	[Theory]
-	[InlineData(1.5, InputUnit.Kilogram, "Gram", null, 1500)]
-	[InlineData(75, InputUnit.Centiliter, "Milliliter", null, 750)]
+	[InlineData(1.5, InputUnit.Kilogram, "Gram", 0, 1500)]
+	[InlineData(75, InputUnit.Centiliter, "Milliliter", 0, 750)]
 	[InlineData(3, InputUnit.Piece, "Gram", 150, 450)]
 	[InlineData(100, InputUnit.Gram, "Piece", 50, 2)]
 	[InlineData(6, InputUnit.Piece, "Piece", 50, 6)]
-	public void ToBase_ConvertsToBaseUnit(decimal quantity, InputUnit unit, string baseUnit, double? unitWeight, decimal expected)
+	public void ToBase_ConvertsToBaseUnit(decimal quantity, InputUnit unit, string baseUnit, int unitWeight, decimal expected)
 	{
-		Assert.Equal(expected, UnitConverter.ToBase(quantity, unit, baseUnit, (decimal?)unitWeight));
+		Assert.Equal(expected, UnitConverter.ToBase(quantity, unit, baseUnit, ToWeight(unitWeight)));
 	}
 
 	[Theory]
-	[InlineData(InputUnit.Liter, "Gram", null)]
-	[InlineData(InputUnit.Piece, "Gram", null)]
-	[InlineData(InputUnit.Gram, "Milliliter", null)]
-	public void ToBase_RejectsUnitsThatDontFit(InputUnit unit, string baseUnit, double? unitWeight)
+	[InlineData(InputUnit.Liter, "Gram", 0)]
+	[InlineData(InputUnit.Piece, "Gram", 0)]
+	[InlineData(InputUnit.Gram, "Milliliter", 0)]
+	public void ToBase_RejectsUnitsThatDontFit(InputUnit unit, string baseUnit, int unitWeight)
 	{
-		Assert.Null(UnitConverter.ToBase(1, unit, baseUnit, (decimal?)unitWeight));
+		Assert.Null(UnitConverter.ToBase(1, unit, baseUnit, ToWeight(unitWeight)));
 	}
 
 	[Theory]
@@ -33,5 +33,13 @@ public class UnitConverterTests
 	public void Format_PicksReadableUnit(decimal quantity, string baseUnit, string expected)
 	{
 		Assert.Equal(expected, UnitConverter.Format(quantity, baseUnit, "fr"));
+	}
+
+	/// <summary>
+	/// InlineData can't hold a nullable decimal: 0 stands for "piece weight unknown".
+	/// </summary>
+	private static decimal? ToWeight(int unitWeight)
+	{
+		return unitWeight == 0 ? null : unitWeight;
 	}
 }
