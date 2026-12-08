@@ -1,5 +1,5 @@
 @page "/"
-@inject HouseholdApi Households
+@inject HouseholdApi HouseholdApi
 @inject NavigationManager Navigation
 
 <PageTitle>Qu'est-ce qu'on mange ?</PageTitle>
@@ -30,7 +30,7 @@
 		if (state.User.Identity?.IsAuthenticated != true)
 			return;
 
-		var me = await Households.GetMeAsync();
+		var me = await HouseholdApi.GetMeAsync();
 		Navigation.NavigateTo(me.LastHouseholdId is null ? "households" : $"households/{me.LastHouseholdId}");
 	}
 }

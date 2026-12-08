@@ -1,6 +1,6 @@
 @page "/households"
 @attribute [Authorize]
-@inject HouseholdApi Households
+@inject HouseholdApi HouseholdApi
 @inject NavigationManager Navigation
 
 <PageTitle>Mes foyers</PageTitle>
@@ -70,7 +70,7 @@ else
 	/// </summary>
 	protected override async Task OnInitializedAsync()
 	{
-		households = await Households.GetMineAsync();
+		households = await HouseholdApi.GetMineAsync();
 	}
 
 	/// <summary>
@@ -86,7 +86,7 @@ else
 		}
 
 		busy = true;
-		var household = await Households.CreateAsync(name);
+		var household = await HouseholdApi.CreateAsync(name);
 		busy = false;
 		Navigation.NavigateTo($"households/{household.Id}");
 	}
@@ -103,7 +103,7 @@ else
 		}
 
 		busy = true;
-		var outcome = await Households.JoinAsync(joinForm.Code);
+		var outcome = await HouseholdApi.JoinAsync(joinForm.Code);
 		busy = false;
 		joinError = outcome.Error;
 		if (outcome.Household is not null)

@@ -1,6 +1,6 @@
 @page "/households/{HouseholdId:int}"
 @attribute [Authorize]
-@inject HouseholdApi Households
+@inject HouseholdApi HouseholdApi
 @inject CurrentHousehold CurrentHousehold
 @inject NavigationManager Navigation
 @inject IJSRuntime JS
@@ -86,7 +86,7 @@ else
 		confirmLeave = false;
 		copied = false;
 
-		household = await Households.GetAsync(HouseholdId);
+		household = await HouseholdApi.GetAsync(HouseholdId);
 		if (household is null)
 		{
 			notFound = true;
@@ -95,7 +95,7 @@ else
 		}
 
 		CurrentHousehold.Set(household.Id, household.Name);
-		await Households.SetLastHouseholdAsync(household.Id);
+		await HouseholdApi.SetLastHouseholdAsync(household.Id);
 	}
 
 	/// <summary>
@@ -112,7 +112,7 @@ else
 	/// </summary>
 	private async Task RegenerateCodeAsync()
 	{
-		var code = await Households.RegenerateInviteCodeAsync(HouseholdId);
+		var code = await HouseholdApi.RegenerateInviteCodeAsync(HouseholdId);
 		household = household! with { InviteCode = code };
 		copied = false;
 	}
@@ -122,7 +122,7 @@ else
 	/// </summary>
 	private async Task LeaveAsync()
 	{
-		await Households.LeaveAsync(HouseholdId);
+		await HouseholdApi.LeaveAsync(HouseholdId);
 		CurrentHousehold.Set(null, null);
 		Navigation.NavigateTo("households");
 	}
