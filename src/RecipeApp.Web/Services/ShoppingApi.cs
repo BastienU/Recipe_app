@@ -53,6 +53,15 @@ public class ShoppingApi(HttpClient http)
 	}
 
 	/// <summary>
+	/// Ties a free text line to an ingredient of the reference.
+	/// </summary>
+	public async Task LinkIngredientAsync(int householdId, int itemId, int ingredientId)
+	{
+		var response = await http.PutAsJsonAsync($"api/households/{householdId}/shopping/{itemId}/ingredient", new LinkShoppingItemRequest(ingredientId));
+		response.EnsureSuccessStatusCode();
+	}
+
+	/// <summary>
 	/// Removes one line.
 	/// </summary>
 	public async Task DeleteAsync(int householdId, int itemId)

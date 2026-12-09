@@ -5664,5 +5664,81 @@
   "en": {
    "name": "Canned cassoulet"
   }
+ },
+ {
+  "code": "egg-custard",
+  "category": "Dessert",
+  "unit": "Piece",
+  "unitWeightGrams": 100,
+  "fr": {
+   "name": "Crème aux œufs",
+   "aliases": [
+    "crème aux oeufs",
+    "petit pot de crème",
+    "œufs au lait",
+    "oeufs au lait"
+   ],
+   "plural": "Crèmes aux œufs"
+  },
+  "en": {
+   "name": "Egg custard pot"
+  }
+ },
+ {
+  "code": "floating-island",
+  "category": "Dessert",
+  "unit": "Piece",
+  "unitWeightGrams": 100,
+  "fr": {
+   "name": "Île flottante",
+   "aliases": [
+    "iles flottantes"
+   ],
+   "plural": "Îles flottantes"
+  },
+  "en": {
+   "name": "Floating island"
+  }
+ },
+ {
+  "code": "creme-brulee",
+  "category": "Dessert",
+  "unit": "Piece",
+  "unitWeightGrams": 100,
+  "fr": {
+   "name": "Crème brûlée",
+   "plural": "Crèmes brûlées"
+  },
+  "en": {
+   "name": "Crème brûlée"
+  }
+ },
+ {
+  "code": "panna-cotta",
+  "category": "Dessert",
+  "unit": "Piece",
+  "unitWeightGrams": 120,
+  "fr": {
+   "name": "Panna cotta"
+  },
+  "en": {
+   "name": "Panna cotta"
+  }
+ },
+ {
+  "code": "tiramisu-pot",
+  "category": "Dessert",
+  "unit": "Piece",
+  "unitWeightGrams": 90,
+  "fr": {
+   "name": "Tiramisu en pot",
+   "aliases": [
+    "tiramisu"
+   ],
+   "plural": "Tiramisus en pot"
+  },
+  "en": {
+   "name": "Tiramisu pot"
+  }
  }
 ]

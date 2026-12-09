@@ -18,5 +18,7 @@ public record AddShoppingItemsRequest(List<int> IngredientIds);
 
 public record SetShoppingItemCheckedRequest(bool IsChecked);
 
+public record LinkShoppingItemRequest(int IngredientId);
+
 // AddedToStock: batch created in the stock when an ingredient line is ticked as bought
 public record ShoppingCheckResultDto(StockItemDto? AddedToStock);

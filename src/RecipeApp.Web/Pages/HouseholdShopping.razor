@@ -4,6 +4,7 @@
 @using RecipeApp.Shared.Units
 @inject HouseholdApi HouseholdApi
 @inject ShoppingApi ShoppingApi
+@inject IngredientApi IngredientApi
 @inject CurrentHousehold CurrentHousehold
 
 <PageTitle>Liste de courses</PageTitle>
@@ -43,7 +44,7 @@ else
 			@foreach (var item in list.Items)
 			{
 				<li class="list-group-item d-flex align-items-center gap-2 @(item.IsChecked ? "shopping-done" : "")">
-					<input class="form-check-input mt-0" type="checkbox" id="shop-@item.Id" checked="@item.IsChecked" @onchange="() => ToggleAsync(item)" />
+					<input class="form-check-input mt-0" type="checkbox" id="shop-@item.Id" checked="@(item.IsChecked || linking?.Id == item.Id)" @onchange="() => ToggleAsync(item)" />
 					<label class="flex-grow-1" for="shop-@item.Id">@item.Label</label>
 					@if (item.Category is not null)
 					{
@@ -51,6 +52,26 @@ else
 					}
 					<button class="btn btn-sm btn-outline-danger" title="Retirer de la liste" @onclick="() => DeleteAsync(item.Id)">✕</button>
 				</li>
+				@if (linking?.Id == item.Id)
+				{
+					<li class="list-group-item bg-light">
+						<p class="mb-2">Pour l'ajouter au stock, de quel produit s'agit-il&nbsp;?</p>
+						@if (linkSuggestions.Count > 0)
+						{
+							<div class="d-flex flex-wrap gap-2 mb-2">
+								@foreach (var ingredient in linkSuggestions)
+								{
+									<button class="btn btn-sm btn-outline-secondary" @onclick="() => LinkAndCheckAsync(item, ingredient)">@ingredient.Name</button>
+								}
+							</div>
+						}
+						<IngredientPicker Placeholder="Chercher un autre produit…" OnSelected="ingredient => LinkAndCheckAsync(item, ingredient)" />
+						<div class="d-flex gap-2 mt-2">
+							<button class="btn btn-sm btn-link" @onclick="() => CheckWithoutStockAsync(item)">Cocher sans l'ajouter au stock</button>
+							<button class="btn btn-sm btn-link" @onclick="() => linking = null">Annuler</button>
+						</div>
+					</li>
+				}
 			}
 		</ul>
 		@if (list.Items.Any(i => i.IsChecked))
@@ -78,6 +99,8 @@ else
 	private ShoppingListDto? list;
 	private string freeLabel = "";
 	private string? message;
+	private ShoppingItemDto? linking;
+	private List<IngredientDto> linkSuggestions = [];
 
 	/// <summary>
 	/// Shows the household in the header and loads its list.
@@ -132,12 +155,58 @@ else
 	/// </summary>
 	private async Task ToggleAsync(ShoppingItemDto item)
 	{
+		// A free text line bought: ask which product it is before putting it in the stock
+		if (!item.IsChecked && item.IngredientId is null)
+		{
+			linking = item;
+			linkSuggestions = await GuessIngredientsAsync(item.Label);
+			return;
+		}
+
+		linking = null;
 		var result = await ShoppingApi.SetCheckedAsync(HouseholdId, item.Id, !item.IsChecked);
 		var added = result.AddedToStock;
 		message = added is null
 			? null
 			: $"« {added.Ingredient.Name} » ajouté au stock ({StockPlace(added.Location)}, {UnitConverter.Format(added.Quantity, added.Ingredient.BaseUnit, AppCulture.Current)}). Corrigez la quantité depuis le stock si besoin.";
 		await ReloadAsync();
+	}
+
+	/// <summary>
+	/// Ties the free text line to the chosen product, then ticks it (which puts it in the stock).
+	/// </summary>
+	private async Task LinkAndCheckAsync(ShoppingItemDto item, IngredientDto ingredient)
+	{
+		await ShoppingApi.LinkIngredientAsync(HouseholdId, item.Id, ingredient.Id);
+		linking = null;
+		await ToggleAsync(item with { IngredientId = ingredient.Id });
+	}
+
+	/// <summary>
+	/// Ticks the free text line without touching the stock (not a food product, for instance).
+	/// </summary>
+	private async Task CheckWithoutStockAsync(ShoppingItemDto item)
+	{
+		linking = null;
+		message = null;
+		await ShoppingApi.SetCheckedAsync(HouseholdId, item.Id, true);
+		await ReloadAsync();
+	}
+
+	/// <summary>
+	/// Products that may match a free text: search on the whole text, then on each longer word
+	/// ("crème chocolat la laitière" -> "crème", "chocolat", "laitière"), at most 6.
+	/// </summary>
+	private async Task<List<IngredientDto>> GuessIngredientsAsync(string label)
+	{
+		var found = (await IngredientApi.SearchAsync(label)).Select(s => s.Ingredient).ToList();
+		foreach (var word in label.Split(' ', StringSplitOptions.RemoveEmptyEntries).Where(w => w.Length >= 4))
+		{
+			if (found.Count >= 6)
+				break;
+			found.AddRange((await IngredientApi.SearchAsync(word)).Select(s => s.Ingredient));
+		}
+		return found.DistinctBy(i => i.Id).Take(6).ToList();
 	}
 
 	/// <summary>

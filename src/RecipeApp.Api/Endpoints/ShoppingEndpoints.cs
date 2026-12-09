@@ -28,6 +28,7 @@ public static class ShoppingEndpoints
 		group.MapPost("/", AddItem);
 		group.MapPost("/batch", AddItems);
 		group.MapPut("/{itemId:int}", SetChecked);
+		group.MapPut("/{itemId:int}/ingredient", LinkIngredient);
 		group.MapDelete("/checked", DeleteChecked);
 		group.MapDelete("/{itemId:int}", DeleteItem);
 	}
@@ -170,6 +171,23 @@ public static class ShoppingEndpoints
 	}
 
 	/// <summary>
+	/// Ties a free text line ("crème chocolat la laitière") to an ingredient of the reference chosen
+	/// by the user, so that ticking it can put it in the stock. The typed text is kept.
+	/// </summary>
+	private static async Task<IResult> LinkIngredient(int householdId, int itemId, LinkShoppingItemRequest request, AppDbContext db)
+	{
+		var item = await db.ShoppingItems.FirstOrDefaultAsync(s => s.Id == itemId && s.HouseholdId == householdId);
+		if (item is null)
+			return Results.NotFound();
+		if (!await db.Ingredients.AnyAsync(i => i.Id == request.IngredientId))
+			return Results.ValidationProblem(new Dictionary<string, string[]> { ["IngredientId"] = ["Unknown ingredient."] });
+
+		item.IngredientId = request.IngredientId;
+		await db.SaveChangesAsync();
+		return Results.NoContent();
+	}
+
+	/// <summary>
 	/// Removes every ticked line (shopping done).
 	/// </summary>
 	private static async Task<IResult> DeleteChecked(int householdId, AppDbContext db)
@@ -188,13 +206,14 @@ public static class ShoppingEndpoints
 	}
 
 	/// <summary>
-	/// Builds the DTO, naming the ingredient in the requested language when there is one.
+	/// Builds the DTO. The label stays as written, so that a precision typed by the user
+	/// ("la laitière") isn't lost when the line is tied to an ingredient.
 	/// </summary>
 	private static ShoppingItemDto ToDto(ShoppingItem item, Dictionary<int, IngredientDto> ingredients)
 	{
 		IngredientDto? ingredient = null;
 		if (item.IngredientId is not null)
 			ingredients.TryGetValue(item.IngredientId.Value, out ingredient);
-		return new ShoppingItemDto(item.Id, item.IngredientId, ingredient?.Name ?? item.Label, ingredient?.Category, item.IsChecked);
+		return new ShoppingItemDto(item.Id, item.IngredientId, item.Label, ingredient?.Category, item.IsChecked);
 	}
 }
