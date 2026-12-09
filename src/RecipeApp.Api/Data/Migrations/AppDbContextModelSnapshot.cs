@@ -603,6 +603,11 @@ namespace RecipeApp.Api.Data.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
 
+                    b.Property<int>("Quantity")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(1);
+
                     b.HasKey("Id");
 
                     b.HasIndex("AddedStockItemId");
@@ -611,7 +616,10 @@ namespace RecipeApp.Api.Data.Migrations
 
                     b.HasIndex("IngredientId");
 
-                    b.ToTable("ShoppingItems");
+                    b.ToTable("ShoppingItems", t =>
+                        {
+                            t.HasCheckConstraint("CK_ShoppingItems_Quantity", "\"Quantity\" > 0");
+                        });
                 });
 
             modelBuilder.Entity("RecipeApp.Domain.Entities.StockItem", b =>
