@@ -1,7 +1,10 @@
 @page "/recipes/{RecipeId:int}"
 @attribute [Authorize]
 @using RecipeApp.Shared.Recipes
+@using RecipeApp.Shared.Stock
 @inject RecipeApi RecipeApi
+@inject StockApi StockApi
+@inject CurrentHousehold CurrentHousehold
 @inject NavigationManager Navigation
 
 <PageTitle>@(recipe?.Title ?? "Recette")</PageTitle>
@@ -77,9 +80,9 @@ else
 		<div class="col-md-5">
 			<h2 class="h5">Ingrédients</h2>
 			<div class="d-flex align-items-center gap-2 mb-2">
-				<button class="btn btn-sm btn-outline-secondary" disabled="@(servings <= 1)" @onclick="() => servings--">−</button>
+				<button class="btn btn-sm btn-outline-secondary" disabled="@(servings <= 1)" @onclick="() => ChangeServingsAsync(-1)">−</button>
 				<span>@servings personne@(servings > 1 ? "s" : "")</span>
-				<button class="btn btn-sm btn-outline-secondary" @onclick="() => servings++">+</button>
+				<button class="btn btn-sm btn-outline-secondary" disabled="@(servings >= 50)" @onclick="() => ChangeServingsAsync(1)">+</button>
 			</div>
 			<ul class="list-group">
 				@foreach (var ingredient in recipe.Ingredients)
@@ -92,10 +95,52 @@ else
 								<small class="text-muted fst-italic"> facultatif</small>
 							}
 						</span>
-						<span class="quantity">@RecipeFormat.Quantity(ingredient, Factor)</span>
+						<span class="d-flex align-items-baseline gap-2">
+							<span class="quantity">@RecipeFormat.Quantity(ingredient, Factor)</span>
+							@StockMark(ingredient.Ingredient.Id)
+						</span>
 					</li>
 				}
 			</ul>
+
+			@if (HouseholdContext is not null && cookLines is not null)
+			{
+				@if (cookItems is null)
+				{
+					<div class="d-flex gap-2 flex-wrap mt-3">
+						<button class="btn btn-cook" @onclick="StartCooking">J'ai cuisiné ce plat</button>
+					</div>
+				}
+				else
+				{
+					<div class="card mt-3">
+						<div class="card-body">
+							<h3 class="h5">Retirer du stock</h3>
+							<p class="text-muted small">Décochez ce que vous n'avez pas utilisé, ou corrigez les quantités.</p>
+							@foreach (var item in cookItems)
+							{
+								<div class="d-flex align-items-center gap-2 mb-2 flex-wrap">
+									<input class="form-check-input mt-0" type="checkbox" id="cook-@item.Line.Ingredient.Id" @bind="item.Selected" />
+									<label class="flex-grow-1" for="cook-@item.Line.Ingredient.Id">
+										@item.Line.Ingredient.Name
+										<small class="text-muted">(en stock : @FormatBase(item.Line.InStock, item.Line.Ingredient.BaseUnit))</small>
+									</label>
+									<input type="number" class="form-control form-control-sm quantity-input" min="0" step="any" @bind="item.Quantity" disabled="@(!item.Selected)" />
+									<span class="text-muted small">@BaseUnitLabel(item.Line.Ingredient.BaseUnit)</span>
+								</div>
+							}
+							<div class="d-flex gap-2 mt-3">
+								<button class="btn btn-primary" disabled="@busy" @onclick="ConsumeAsync">Retirer du stock</button>
+								<button class="btn btn-link" @onclick="() => cookItems = null">Annuler</button>
+							</div>
+						</div>
+					</div>
+				}
+				@if (cookMessage is not null)
+				{
+					<div class="alert alert-info mt-3">@cookMessage</div>
+				}
+			}
 		</div>
 		<div class="col-md-7">
 			<h2 class="h5">Étapes</h2>
@@ -125,6 +170,13 @@ else
 	private bool notFound;
 	private int servings;
 	private bool confirmDelete;
+	private List<CookLineDto>? cookLines;
+	private List<CookItem>? cookItems;
+	private string? cookMessage;
+	private bool busy;
+
+	// Household whose stock is compared: the one of the link, or the one currently open
+	private int? HouseholdContext => Household ?? CurrentHousehold.Id;
 
 	// Every quantity is multiplied by this when the number of people changes
 	private decimal Factor => (decimal)servings / recipe!.Servings;
@@ -138,6 +190,108 @@ else
 		notFound = recipe is null;
 		servings = Servings is >= 1 and <= 50 ? Servings.Value : recipe?.Servings ?? 1;
 		confirmDelete = false;
+		cookItems = null;
+		cookMessage = null;
+		await LoadCookLinesAsync();
+	}
+
+	/// <summary>
+	/// Compares the recipe with the household's stock, for the current number of people.
+	/// </summary>
+	private async Task LoadCookLinesAsync()
+	{
+		cookLines = recipe is null || HouseholdContext is null
+			? null
+			: await StockApi.GetCookingPreviewAsync(HouseholdContext.Value, RecipeId, servings);
+	}
+
+	/// <summary>
+	/// Adds or removes one person; quantities and stock marks follow.
+	/// </summary>
+	private async Task ChangeServingsAsync(int delta)
+	{
+		servings = Math.Clamp(servings + delta, 1, 50);
+		cookItems = null;
+		await LoadCookLinesAsync();
+	}
+
+	/// <summary>
+	/// ✓ when the stock covers the ingredient, "pas assez" or "manque" otherwise. Nothing for staples.
+	/// </summary>
+	private RenderFragment? StockMark(int ingredientId)
+	{
+		var line = cookLines?.FirstOrDefault(l => l.Ingredient.Id == ingredientId);
+		if (line is null)
+			return null;
+		if (line.InStock > 0 && line.InStock >= line.Needed)
+			return @<span class="text-success" title="En stock">✓</span>;
+		if (line.InStock > 0)
+			return @<span class="badge bg-warning text-dark">pas assez</span>;
+		return @<span class="badge bg-light text-muted border">manque</span>;
+	}
+
+	/// <summary>
+	/// Opens the list of what will be taken out of the stock: what is in stock is checked,
+	/// with the quantity needed (or what is left when there is less).
+	/// </summary>
+	private void StartCooking()
+	{
+		cookMessage = null;
+		cookItems = cookLines!.Select(line => new CookItem
+		{
+			Line = line,
+			Selected = line.InStock > 0 && !line.IsOptional && !line.ToTaste,
+			Quantity = line.ToTaste ? null : line.InStock > 0 ? Math.Min(line.Needed, line.InStock) : line.Needed
+		}).ToList();
+	}
+
+	/// <summary>
+	/// Takes the checked quantities out of the stock, then refreshes the stock marks.
+	/// </summary>
+	private async Task ConsumeAsync()
+	{
+		var items = cookItems!
+			.Where(item => item.Selected && item.Quantity > 0)
+			.Select(item => new ConsumeItem(item.Line.Ingredient.Id, item.Quantity!.Value))
+			.ToList();
+
+		busy = true;
+		var result = await StockApi.ConsumeAsync(HouseholdContext!.Value, items);
+		busy = false;
+
+		cookItems = null;
+		cookMessage = result.RemovedBatches > 0
+			? $"Stock mis à jour : {result.UpdatedBatches} produit(s) entamé(s), {result.RemovedBatches} terminé(s). Bon appétit !"
+			: $"Stock mis à jour : {result.UpdatedBatches} produit(s) entamé(s). Bon appétit !";
+		await LoadCookLinesAsync();
+	}
+
+	/// <summary>
+	/// "250 g", "1 L", "3".
+	/// </summary>
+	private static string FormatBase(decimal quantity, string baseUnit)
+	{
+		return RecipeApp.Shared.Units.UnitConverter.Format(quantity, baseUnit, AppCulture.Current);
+	}
+
+	/// <summary>
+	/// Unit of the quantity fields, which are in the ingredient's base unit.
+	/// </summary>
+	private static string BaseUnitLabel(string baseUnit)
+	{
+		return baseUnit switch
+		{
+			"Gram" => "g",
+			"Milliliter" => "ml",
+			_ => "pièce(s)"
+		};
+	}
+
+	private class CookItem
+	{
+		public CookLineDto Line { get; set; } = null!;
+		public bool Selected { get; set; }
+		public decimal? Quantity { get; set; }
 	}
 
 	/// <summary>

@@ -25,6 +25,11 @@ public static class StockEndpoints
 		group.MapPost("/", AddItem);
 		group.MapPut("/{itemId:int}", UpdateItem);
 		group.MapDelete("/{itemId:int}", DeleteItem);
+		group.MapPost("/consume", Consume);
+
+		app.MapGet("/api/households/{householdId:int}/cooking/{recipeId:int}", GetCookingPreview)
+			.RequireAuthorization()
+			.AddEndpointFilter<HouseholdMemberFilter>();
 	}
 
 	/// <summary>
@@ -77,7 +82,7 @@ public static class StockEndpoints
 	/// <summary>
 	/// Changes a batch (quantity left, expiry date, place...).
 	/// </summary>
-	private static async Task<IResult> UpdateItem(int householdId, int itemId, SaveStockItemRequest request, string? culture, AppDbContext db)
+	private static async Task<IResult> UpdateItem(int householdId, int itemId, SaveStockItemRequest request, string? culture, AppDbContext db, StockConsumer consumer)
 	{
 		var item = await db.StockItems.FirstOrDefaultAsync(s => s.Id == itemId && s.HouseholdId == householdId);
 		if (item is null)
@@ -87,7 +92,11 @@ public static class StockEndpoints
 		if (errors.Count > 0)
 			return Results.ValidationProblem(errors);
 
-		item.IngredientId = ingredient!.Id;
+		// A smaller quantity of the same ingredient means some was used
+		if (item.IngredientId == ingredient!.Id && quantity < item.Quantity)
+			consumer.Log(householdId, item.IngredientId, item.Quantity - quantity);
+
+		item.IngredientId = ingredient.Id;
 		item.Ingredient = ingredient;
 		item.Quantity = quantity;
 		item.PackageSize = packageSize;
@@ -99,14 +108,39 @@ public static class StockEndpoints
 	}
 
 	/// <summary>
-	/// Removes a batch (eaten, thrown away...).
+	/// Removes a batch (eaten, thrown away...) and logs it as used.
 	/// </summary>
-	private static async Task<IResult> DeleteItem(int householdId, int itemId, AppDbContext db)
+	private static async Task<IResult> DeleteItem(int householdId, int itemId, AppDbContext db, StockConsumer consumer)
 	{
-		var deleted = await db.StockItems
-			.Where(s => s.Id == itemId && s.HouseholdId == householdId)
-			.ExecuteDeleteAsync();
-		return deleted == 0 ? Results.NotFound() : Results.NoContent();
+		var item = await db.StockItems.FirstOrDefaultAsync(s => s.Id == itemId && s.HouseholdId == householdId);
+		if (item is null)
+			return Results.NotFound();
+
+		consumer.Log(householdId, item.IngredientId, item.Quantity);
+		db.StockItems.Remove(item);
+		await db.SaveChangesAsync();
+		return Results.NoContent();
+	}
+
+	/// <summary>
+	/// Takes the quantities used by a cooked recipe out of the stock.
+	/// </summary>
+	private static async Task<IResult> Consume(int householdId, ConsumeRequest request, StockConsumer consumer)
+	{
+		return Results.Ok(await consumer.ConsumeAsync(householdId, request.Items ?? []));
+	}
+
+	/// <summary>
+	/// Compares a recipe, for the given number of people, with the household's stock.
+	/// </summary>
+	private static async Task<IResult> GetCookingPreview(int householdId, int recipeId, int? servings, string? culture, AppDbContext db, StockConsumer consumer)
+	{
+		var recipe = await db.Recipes.AsNoTracking().Include(r => r.Ingredients).FirstOrDefaultAsync(r => r.Id == recipeId);
+		if (recipe is null)
+			return Results.NotFound();
+
+		var people = servings is >= 1 and <= 50 ? servings.Value : recipe.Servings;
+		return Results.Ok(await consumer.PreviewAsync(householdId, recipe, people, IngredientCatalog.NormalizeCulture(culture)));
 	}
 
 	/// <summary>

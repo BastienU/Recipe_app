@@ -25,3 +25,23 @@ public class StockItemConfiguration : IEntityTypeConfiguration<StockItem>
 			.OnDelete(DeleteBehavior.Restrict);
 	}
 }
+
+public class ConsumptionLogConfiguration : IEntityTypeConfiguration<ConsumptionLog>
+{
+	public void Configure(EntityTypeBuilder<ConsumptionLog> builder)
+	{
+		builder.Property(c => c.Quantity).HasPrecision(10, 2);
+		builder.HasIndex(c => new { c.HouseholdId, c.ConsumedAt });
+
+		builder.HasOne(c => c.Household)
+			.WithMany()
+			.HasForeignKey(c => c.HouseholdId)
+			.OnDelete(DeleteBehavior.Cascade);
+
+		// Deleting an ingredient deletes its history rather than being refused
+		builder.HasOne(c => c.Ingredient)
+			.WithMany()
+			.HasForeignKey(c => c.IngredientId)
+			.OnDelete(DeleteBehavior.Cascade);
+	}
+}

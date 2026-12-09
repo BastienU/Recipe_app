@@ -44,6 +44,7 @@ builder.Services.AddCors(options => options.AddDefaultPolicy(policy =>
 	policy.WithOrigins(allowedOrigins).AllowAnyHeader().AllowAnyMethod()));
 
 builder.Services.AddScoped<InviteCodeGenerator>();
+builder.Services.AddScoped<StockConsumer>();
 builder.Services.AddScoped<IngredientSeeder>();
 builder.Services.AddScoped<RecipeSeeder>();
 builder.Services.AddSingleton<IngredientCatalog>();

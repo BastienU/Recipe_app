@@ -45,6 +45,25 @@ public class StockApi(HttpClient http)
 	}
 
 	/// <summary>
+	/// Compares a recipe, for the given number of people, with the household's stock.
+	/// </summary>
+	public async Task<List<CookLineDto>> GetCookingPreviewAsync(int householdId, int recipeId, int servings)
+	{
+		var url = $"api/households/{householdId}/cooking/{recipeId}?servings={servings}&culture={AppCulture.Current}";
+		return await http.GetFromJsonAsync<List<CookLineDto>>(url) ?? [];
+	}
+
+	/// <summary>
+	/// Takes the given quantities (base units) out of the household's stock.
+	/// </summary>
+	public async Task<ConsumeResultDto> ConsumeAsync(int householdId, List<ConsumeItem> items)
+	{
+		var response = await http.PostAsJsonAsync($"api/households/{householdId}/stock/consume", new ConsumeRequest(items));
+		response.EnsureSuccessStatusCode();
+		return (await response.Content.ReadFromJsonAsync<ConsumeResultDto>())!;
+	}
+
+	/// <summary>
 	/// Returns the saved batch, or a message when the API rejected the values.
 	/// </summary>
 	private static async Task<SaveStockOutcome> ReadOutcomeAsync(HttpResponseMessage response)
