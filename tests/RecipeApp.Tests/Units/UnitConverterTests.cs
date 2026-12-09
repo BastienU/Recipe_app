@@ -62,6 +62,23 @@ public class UnitConverterTests
 		Assert.DoesNotContain(InputUnit.Tablespoon, UnitConverter.AllowedUnits("Gram", null));
 	}
 
+	[Fact]
+	public void ConvertBetween_GoesThroughGrams()
+	{
+		// 3 chicken breasts of 150 g = 450 g of chicken, and back
+		Assert.Equal(450, UnitConverter.ConvertBetween(3, "Piece", 150, "Gram", null));
+		Assert.Equal(3, UnitConverter.ConvertBetween(450, "Gram", null, "Piece", 150));
+		Assert.Null(UnitConverter.ConvertBetween(100, "Milliliter", null, "Gram", null));
+	}
+
+	[Fact]
+	public void RoundForIngredient_RoundsUpWholeOnlyPieces()
+	{
+		Assert.Equal(2, UnitConverter.RoundForIngredient(1.75m, "Piece", true));
+		Assert.Equal(1.75m, UnitConverter.RoundForIngredient(1.75m, "Piece", false));
+		Assert.Equal(1.75m, UnitConverter.RoundForIngredient(1.75m, "Gram", true));
+	}
+
 	[Theory]
 	[InlineData(300, 100, "3 × 100 g")]
 	[InlineData(700, 500, "1 × 500 g + 200 g")]

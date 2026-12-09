@@ -3,7 +3,7 @@
 
 <div class="form-check mb-2">
 	<input class="form-check-input" type="checkbox" id="by-package-@Ingredient.Id" @bind="byPackage" />
-	<label class="form-check-label" for="by-package-@Ingredient.Id">En pots ou paquets (ex. : 3 pots de 100 g)</label>
+	<label class="form-check-label" for="by-package-@Ingredient.Id">@(IsDrink ? "En bouteilles (ex. : 2 bouteilles de 1,5 L)" : "En pots ou paquets (ex. : 3 pots de 100 g)")</label>
 </div>
 <div class="d-flex gap-2 flex-wrap align-items-end">
 	@if (byPackage)
@@ -13,7 +13,7 @@
 			<input type="number" class="form-control quantity-input" min="0" step="any" @bind="packageCount" />
 		</div>
 		<div>
-			<label class="form-label small mb-0">Contenance d'un pot</label>
+			<label class="form-label small mb-0">@(IsDrink ? "Contenance d'une bouteille" : "Contenance d'un pot")</label>
 			<input type="number" class="form-control quantity-input" min="0" step="any" @bind="packageSize" />
 		</div>
 	}
@@ -85,6 +85,8 @@
 	private DateOnly? expiryDate;
 	private string location = "Fridge";
 	private int? initializedFor;
+
+	private bool IsDrink => Ingredient.Category == "Drink";
 
 	private bool IsValid => byPackage ? packageCount > 0 && packageSize > 0 : quantity > 0;
 

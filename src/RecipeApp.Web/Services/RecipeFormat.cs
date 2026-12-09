@@ -39,7 +39,7 @@ public static class RecipeFormat
 
 	/// <summary>
 	/// Quantity of a recipe ingredient in the author's unit, scaled by the servings factor:
-	/// "2 c. à soupe", "300 g", "3", or "selon le goût".
+	/// "2 c. à soupe", "300 g", "3", or "selon le goût". Eggs and other whole-only pieces are rounded up.
 	/// </summary>
 	public static string Quantity(RecipeIngredientDto ingredient, decimal factor)
 	{
@@ -48,6 +48,8 @@ public static class RecipeFormat
 
 		var unit = ingredient.DisplayUnit.Value;
 		var value = UnitConverter.FromBase(ingredient.Quantity * factor, unit, ingredient.Ingredient.BaseUnit, ingredient.Ingredient.UnitWeightGrams);
+		if (unit == InputUnit.Piece && ingredient.Ingredient.WholeOnly)
+			value = Math.Ceiling(value);
 		var number = Math.Round(value, 2).ToString("0.##", French);
 		return unit == InputUnit.Piece ? number : $"{number} {StockLabels.Unit(unit)}";
 	}
@@ -62,6 +64,8 @@ public static class RecipeFormat
 			return name;
 
 		var count = UnitConverter.FromBase(ingredient.Quantity * factor, InputUnit.Piece, ingredient.Ingredient.BaseUnit, ingredient.Ingredient.UnitWeightGrams);
+		if (ingredient.Ingredient.WholeOnly)
+			count = Math.Ceiling(count);
 		return IngredientNameFormatter.UsesPlural(count)
 			? IngredientNameFormatter.Pluralize(name, ingredient.Ingredient.PluralName, AppCulture.Current)
 			: name;

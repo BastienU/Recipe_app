@@ -46,7 +46,7 @@ public static class SuggestionEndpoints
 		var ingredientDtos = (await catalog.GetAllAsync(language)).ToDictionary(i => i.Id);
 		var ingredients = ingredientDtos.Values.ToDictionary(
 			i => i.Id,
-			i => new IngredientInfo(i.Id, i.ParentId, i.BaseUnit, i.UnitWeightGrams, i.IsPantryStaple));
+			i => new IngredientInfo(i.Id, i.ParentId, i.BaseUnit, i.UnitWeightGrams, i.IsPantryStaple, i.WholeOnly));
 
 		var stock = await db.StockItems
 			.Where(s => s.HouseholdId == householdId)

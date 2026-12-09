@@ -1302,7 +1302,8 @@
   },
   "en": {
    "name": "Egg"
-  }
+  },
+  "wholeOnly": true
  },
  {
   "code": "milk",
@@ -1978,7 +1979,8 @@
   },
   "en": {
    "name": "Puff pastry"
-  }
+  },
+  "wholeOnly": true
  },
  {
   "code": "shortcrust-pastry",
@@ -1990,7 +1992,8 @@
   },
   "en": {
    "name": "Shortcrust pastry"
-  }
+  },
+  "wholeOnly": true
  },
  {
   "code": "pizza-dough",
@@ -2002,7 +2005,8 @@
   },
   "en": {
    "name": "Pizza dough"
-  }
+  },
+  "wholeOnly": true
  },
  {
   "code": "baguette",
@@ -2053,7 +2057,8 @@
   },
   "en": {
    "name": "Burger bun"
-  }
+  },
+  "wholeOnly": true
  },
  {
   "code": "tortilla",
@@ -2072,7 +2077,8 @@
    "aliases": [
     "wrap"
    ]
-  }
+  },
+  "wholeOnly": true
  },
  {
   "code": "breadcrumbs",
@@ -2249,7 +2255,8 @@
    "aliases": [
     "vanilla sugar"
    ]
-  }
+  },
+  "wholeOnly": true
  },
  {
   "code": "baking-powder",
@@ -2268,7 +2275,8 @@
    "aliases": [
     "baking powder"
    ]
-  }
+  },
+  "wholeOnly": true
  },
  {
   "code": "dry-yeast",
@@ -2332,7 +2340,8 @@
    "aliases": [
     "vanilla bean"
    ]
-  }
+  },
+  "wholeOnly": true
  },
  {
   "code": "gelatin",
@@ -2350,7 +2359,8 @@
    "aliases": [
     "gelatin"
    ]
-  }
+  },
+  "wholeOnly": true
  },
  {
   "code": "cocoa",
@@ -2613,7 +2623,8 @@
   "en": {
    "name": "Bay leaf",
    "plural": "Bay leaves"
-  }
+  },
+  "wholeOnly": true
  },
  {
   "code": "dill",
@@ -2825,7 +2836,8 @@
    "aliases": [
     "chicken stock"
    ]
-  }
+  },
+  "wholeOnly": true
  },
  {
   "code": "vegetable-stock-cube",
@@ -2844,7 +2856,8 @@
    "aliases": [
     "vegetable stock"
    ]
-  }
+  },
+  "wholeOnly": true
  },
  {
   "code": "beef-stock-cube",
@@ -2863,7 +2876,8 @@
    "aliases": [
     "beef stock"
    ]
-  }
+  },
+  "wholeOnly": true
  },
  {
   "code": "mustard",

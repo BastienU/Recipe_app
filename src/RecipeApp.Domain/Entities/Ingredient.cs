@@ -23,6 +23,9 @@ public class Ingredient
 	// Salt, pepper, oil, water: assumed to be available in every household
 	public bool IsPantryStaple { get; set; }
 
+	// Counted in whole pieces only: 1.75 eggs needed means 2 eggs
+	public bool WholeOnly { get; set; }
+
 	// Weight of one piece (one egg ≈ 50 g), used to convert pieces to grams for calories
 	public decimal? UnitWeightGrams { get; set; }
 	public decimal? KcalPer100g { get; set; }

@@ -1,6 +1,8 @@
+using RecipeApp.Shared.Units;
+
 namespace RecipeApp.Shared.Suggestions;
 
-public record IngredientInfo(int Id, int? ParentId, string BaseUnit, decimal? UnitWeightGrams, bool IsPantryStaple);
+public record IngredientInfo(int Id, int? ParentId, string BaseUnit, decimal? UnitWeightGrams, bool IsPantryStaple, bool WholeOnly = false);
 
 public record StockLot(int IngredientId, decimal Quantity, DateOnly? ExpiryDate);
 
@@ -159,7 +161,7 @@ public static class SuggestionEngine
 			if (lot.Expiry is not null && (earliestExpiry is null || lot.Expiry < earliestExpiry))
 				earliestExpiry = lot.Expiry;
 
-			var converted = Convert(lot.Quantity, candidate, info);
+			var converted = UnitConverter.ConvertBetween(lot.Quantity, candidate.BaseUnit, candidate.UnitWeightGrams, info.BaseUnit, info.UnitWeightGrams);
 			if (converted is null)
 				comparable = false;
 			else
@@ -170,35 +172,9 @@ public static class SuggestionEngine
 			return (Availability.Missing, false);
 
 		var expiresSoon = earliestExpiry is not null && earliestExpiry.Value.DayNumber - today.DayNumber <= SoonDays;
-		var needed = need.Quantity * factor;
+		var needed = UnitConverter.RoundForIngredient(need.Quantity * factor, info.BaseUnit, info.WholeOnly);
 		if (needed == 0 || !comparable || inStock >= needed)
 			return (Availability.Enough, expiresSoon);
 		return (Availability.NotEnough, expiresSoon);
-	}
-
-	/// <summary>
-	/// Converts a quantity of one ingredient into the base unit of another (a kind of it),
-	/// through grams when needed. Null when it can't be done (millilitres, unknown piece weight).
-	/// </summary>
-	private static decimal? Convert(decimal quantity, IngredientInfo from, IngredientInfo to)
-	{
-		if (from.BaseUnit == to.BaseUnit)
-			return quantity;
-
-		decimal? grams = from.BaseUnit switch
-		{
-			"Gram" => quantity,
-			"Piece" when from.UnitWeightGrams > 0 => quantity * from.UnitWeightGrams.Value,
-			_ => null
-		};
-		if (grams is null)
-			return null;
-
-		return to.BaseUnit switch
-		{
-			"Gram" => grams,
-			"Piece" when to.UnitWeightGrams > 0 => grams / to.UnitWeightGrams.Value,
-			_ => null
-		};
 	}
 }

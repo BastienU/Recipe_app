@@ -103,6 +103,21 @@ public class SuggestionEngineTests
 	}
 
 	[Fact]
+	public void Suggest_RoundsUpWholeOnlyPieces()
+	{
+		// 1 egg for 4 people, 7 people need 1.75 eggs, so 2 whole eggs: 1 in stock is not enough
+		var ingredients = new Dictionary<int, IngredientInfo>(Ingredients) { [3] = new(3, null, "Piece", 50, false, WholeOnly: true) };
+		var recipe = Recipe(1, new RecipeNeed(3, 1, false));
+		var filters = NoFilter with { Servings = 7 };
+
+		var withOne = SuggestionEngine.Suggest([recipe], [new StockLot(3, 1.8m, null)], ingredients, filters, Today);
+		var withTwo = SuggestionEngine.Suggest([recipe], [new StockLot(3, 2, null)], ingredients, filters, Today);
+
+		Assert.Equal(new[] { 3 }, withOne[0].NotEnoughIds);
+		Assert.Empty(withTwo[0].NotEnoughIds);
+	}
+
+	[Fact]
 	public void Suggest_AppliesTimeAndDifficultyFilters()
 	{
 		var quick = Recipe(1, new RecipeNeed(1, 100, false));

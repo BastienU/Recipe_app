@@ -144,6 +144,7 @@ public class IngredientCatalog(IServiceScopeFactory scopes)
 			ingredient.BaseUnit.ToString(),
 			ingredient.IsPantryStaple,
 			ingredient.ParentId,
-			ingredient.UnitWeightGrams);
+			ingredient.UnitWeightGrams,
+			ingredient.WholeOnly);
 	}
 }

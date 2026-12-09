@@ -16,7 +16,8 @@ public record IngredientSeedEntry(
 	string? Parent,
 	bool PantryStaple,
 	IngredientSeedName Fr,
-	IngredientSeedName En);
+	IngredientSeedName En,
+	bool WholeOnly = false);
 
 public class IngredientSeeder(AppDbContext db, ILogger<IngredientSeeder> logger)
 {
@@ -59,6 +60,7 @@ public class IngredientSeeder(AppDbContext db, ILogger<IngredientSeeder> logger)
 			ingredient.BaseUnit = entry.Unit;
 			ingredient.UnitWeightGrams = entry.UnitWeightGrams;
 			ingredient.IsPantryStaple = entry.PantryStaple;
+			ingredient.WholeOnly = entry.WholeOnly;
 			ApplyName(ingredient, "fr", entry.Fr);
 			ApplyName(ingredient, "en", entry.En);
 		}

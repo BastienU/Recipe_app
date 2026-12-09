@@ -144,4 +144,38 @@ public static class UnitConverter
 			return $"{Format(rest, baseUnit, culture)} ({(culture == "en" ? "of" : "sur")} {size})";
 		return $"{fullPackages:0} × {size} + {Format(rest, baseUnit, culture)}";
 	}
+
+	/// <summary>
+	/// Converts a quantity of one ingredient into the base unit of another (a kind of it),
+	/// through grams when needed. Null when it can't be done (millilitres, unknown piece weight).
+	/// </summary>
+	public static decimal? ConvertBetween(decimal quantity, string fromBaseUnit, decimal? fromUnitWeight, string toBaseUnit, decimal? toUnitWeight)
+	{
+		if (fromBaseUnit == toBaseUnit)
+			return quantity;
+
+		decimal? grams = fromBaseUnit switch
+		{
+			"Gram" => quantity,
+			"Piece" when fromUnitWeight > 0 => quantity * fromUnitWeight.Value,
+			_ => null
+		};
+		if (grams is null)
+			return null;
+
+		return toBaseUnit switch
+		{
+			"Gram" => grams,
+			"Piece" when toUnitWeight > 0 => grams / toUnitWeight.Value,
+			_ => null
+		};
+	}
+
+	/// <summary>
+	/// Rounds up to a whole number the pieces of an ingredient that can't be split (1.75 eggs -> 2).
+	/// </summary>
+	public static decimal RoundForIngredient(decimal quantity, string baseUnit, bool wholeOnly)
+	{
+		return wholeOnly && baseUnit == "Piece" ? Math.Ceiling(quantity) : quantity;
+	}
 }
