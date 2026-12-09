@@ -15,6 +15,9 @@ public class StockItem
 	public int IngredientId { get; set; }
 	public Ingredient Ingredient { get; set; } = null!;
 
+	// Precision the reference doesn't hold: "chocolat" for a dessert cream, a brand...
+	public string? Variant { get; set; }
+
 	// Expressed in the ingredient's base unit
 	public decimal Quantity { get; set; }
 

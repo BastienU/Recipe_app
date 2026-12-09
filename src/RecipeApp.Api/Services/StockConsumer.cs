@@ -87,7 +87,7 @@ public class StockConsumer(AppDbContext db, IngredientCatalog catalog)
 				remaining -= taken;
 				lot.Quantity = Math.Round(lot.Quantity - takenFromLot, 2);
 				touched.Add(lot.Id);
-				db.ConsumptionLogs.Add(new ConsumptionLog { HouseholdId = householdId, IngredientId = lot.IngredientId, Quantity = Math.Round(takenFromLot, 2) });
+				db.ConsumptionLogs.Add(new ConsumptionLog { HouseholdId = householdId, IngredientId = lot.IngredientId, Quantity = Math.Round(takenFromLot, 2), Variant = lot.Variant });
 
 				if (lot.Quantity < EmptyThreshold)
 				{
@@ -105,10 +105,10 @@ public class StockConsumer(AppDbContext db, IngredientCatalog catalog)
 	/// Writes a quantity taken out of the stock by hand (batch deleted or reduced) to the log.
 	/// The caller saves the changes.
 	/// </summary>
-	public void Log(int householdId, int ingredientId, decimal quantity)
+	public void Log(int householdId, int ingredientId, decimal quantity, string? variant)
 	{
 		if (quantity > 0)
-			db.ConsumptionLogs.Add(new ConsumptionLog { HouseholdId = householdId, IngredientId = ingredientId, Quantity = Math.Round(quantity, 2) });
+			db.ConsumptionLogs.Add(new ConsumptionLog { HouseholdId = householdId, IngredientId = ingredientId, Quantity = Math.Round(quantity, 2), Variant = variant });
 	}
 
 	/// <summary>

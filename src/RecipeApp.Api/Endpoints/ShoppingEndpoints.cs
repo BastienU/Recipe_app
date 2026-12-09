@@ -7,6 +7,7 @@ using RecipeApp.Shared.Ingredients;
 using RecipeApp.Domain.Enums;
 using RecipeApp.Shared.Shopping;
 using RecipeApp.Shared.Stock;
+using RecipeApp.Shared.Text;
 
 namespace RecipeApp.Api.Endpoints;
 
@@ -51,29 +52,34 @@ public static class ShoppingEndpoints
 		var since = DateTime.UtcNow.AddDays(-SuggestionDays);
 		var recentlyUsed = await db.ConsumptionLogs
 			.Where(c => c.HouseholdId == householdId && c.ConsumedAt >= since)
-			.GroupBy(c => c.IngredientId)
-			.Select(g => new { IngredientId = g.Key, LastUsed = g.Max(c => c.ConsumedAt) })
+			.GroupBy(c => new { c.IngredientId, c.Variant })
+			.Select(g => new { g.Key.IngredientId, g.Key.Variant, LastUsed = g.Max(c => c.ConsumedAt) })
 			.ToListAsync();
-		var inStock = await db.StockItems
+		var stock = await db.StockItems
 			.Where(s => s.HouseholdId == householdId)
-			.Select(s => s.IngredientId)
-			.Distinct()
+			.Select(s => new { s.IngredientId, s.Variant })
 			.ToListAsync();
-		var onList = items.Where(s => !s.IsChecked && s.IngredientId != null).Select(s => s.IngredientId!.Value).ToHashSet();
+		var onList = items
+			.Where(s => !s.IsChecked && s.IngredientId != null && ingredients.ContainsKey(s.IngredientId.Value))
+			.Select(s => (Id: s.IngredientId!.Value, Variant: VariantExtractor.Extract(s.Label, ingredients[s.IngredientId.Value].Name)))
+			.ToList();
 
+		// "Crème dessert chocolat" is suggested when no chocolate one is left, even if a coffee one is
 		var suggestions = recentlyUsed
-			.Where(u => !inStock.Contains(u.IngredientId) && !onList.Contains(u.IngredientId) && ingredients.ContainsKey(u.IngredientId))
-			.Where(u => !ingredients[u.IngredientId].IsPantryStaple)
+			.Where(u => ingredients.ContainsKey(u.IngredientId) && !ingredients[u.IngredientId].IsPantryStaple)
+			.Where(u => !stock.Any(s => s.IngredientId == u.IngredientId && (u.Variant == null || SameVariant(s.Variant, u.Variant))))
+			.Where(u => !onList.Any(l => l.Id == u.IngredientId && SameVariant(l.Variant, u.Variant)))
 			.OrderByDescending(u => u.LastUsed)
 			.Take(MaxSuggestions)
-			.Select(u => new ShoppingSuggestionDto(ingredients[u.IngredientId], u.LastUsed))
+			.Select(u => new ShoppingSuggestionDto(ingredients[u.IngredientId], u.Variant, u.LastUsed))
 			.ToList();
 
 		return Results.Ok(new ShoppingListDto(itemDtos, suggestions));
 	}
 
 	/// <summary>
-	/// Adds an ingredient (once: an ingredient already to buy is not added twice) or a free label.
+	/// Adds an ingredient, with an optional label carrying a precision ("Crème dessert chocolat"),
+	/// or a free label. The same ingredient with the same precision is not added twice.
 	/// </summary>
 	private static async Task<IResult> AddItem(int householdId, AddShoppingItemRequest request, string? culture, AppDbContext db, IngredientCatalog catalog)
 	{
@@ -84,10 +90,17 @@ public static class ShoppingEndpoints
 			if (!ingredients.TryGetValue(request.IngredientId.Value, out var ingredient))
 				return Results.ValidationProblem(new Dictionary<string, string[]> { ["IngredientId"] = ["Unknown ingredient."] });
 
-			var existing = await db.ShoppingItems.FirstOrDefaultAsync(s => s.HouseholdId == householdId && s.IngredientId == ingredient.Id && !s.IsChecked);
+			var label = string.IsNullOrWhiteSpace(request.Label) ? ingredient.Name : request.Label.Trim();
+			if (label.Length > MaxLabelLength)
+				label = label[..MaxLabelLength];
+			var variant = VariantExtractor.Extract(label, ingredient.Name);
+			var sameIngredient = await db.ShoppingItems
+				.Where(s => s.HouseholdId == householdId && s.IngredientId == ingredient.Id && !s.IsChecked)
+				.ToListAsync();
+			var existing = sameIngredient.FirstOrDefault(s => SameVariant(VariantExtractor.Extract(s.Label, ingredient.Name), variant));
 			if (existing is not null)
 				return Results.Ok(ToDto(existing, ingredients));
-			item = new ShoppingItem { HouseholdId = householdId, IngredientId = ingredient.Id, Label = ingredient.Name };
+			item = new ShoppingItem { HouseholdId = householdId, IngredientId = ingredient.Id, Label = label };
 		}
 		else
 		{
@@ -152,12 +165,13 @@ public static class ShoppingEndpoints
 					HouseholdId = householdId,
 					IngredientId = ingredient.Id,
 					Quantity = StockDefaults.DefaultQuantity(ingredient.BaseUnit, ingredient.UnitWeightGrams),
-					Location = Enum.Parse<StorageLocation>(StockDefaults.DefaultLocation(ingredient.Category))
+					Location = Enum.Parse<StorageLocation>(StockDefaults.DefaultLocation(ingredient.Category)),
+					Variant = VariantExtractor.Extract(item.Label, ingredient.Name)
 				};
 				item.AddedStockItem = lot;
 				db.StockItems.Add(lot);
 				await db.SaveChangesAsync();
-				added = new StockItemDto(lot.Id, ingredient, lot.Quantity, null, null, lot.Location.ToString(), lot.AddedAt);
+				added = new StockItemDto(lot.Id, ingredient, lot.Quantity, null, null, lot.Location.ToString(), lot.AddedAt, lot.Variant);
 			}
 		}
 		else if (!request.IsChecked && item.AddedStockItem is not null)
@@ -203,6 +217,14 @@ public static class ShoppingEndpoints
 	{
 		var deleted = await db.ShoppingItems.Where(s => s.Id == itemId && s.HouseholdId == householdId).ExecuteDeleteAsync();
 		return deleted == 0 ? Results.NotFound() : Results.NoContent();
+	}
+
+	/// <summary>
+	/// Same precision, ignoring case ("Chocolat" and "chocolat"); two missing precisions are equal.
+	/// </summary>
+	private static bool SameVariant(string? a, string? b)
+	{
+		return string.Equals(a, b, StringComparison.OrdinalIgnoreCase);
 	}
 
 	/// <summary>

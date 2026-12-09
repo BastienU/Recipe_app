@@ -85,6 +85,10 @@ else
 						<div class="item-row align-items-center">
 							<span>
 								@DisplayName(item)
+								@if (item.Variant is not null)
+								{
+									<small class="text-muted">@item.Variant</small>
+								}
 								@if (item.ExpiryDate is not null)
 								{
 									<span class="badge ms-1 @ExpiryClass(item.ExpiryDate.Value)">@ExpiryLabel(item.ExpiryDate.Value)</span>

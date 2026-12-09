@@ -34,6 +34,10 @@
 		</select>
 	</div>
 	<div>
+		<label class="form-label small mb-0">Précision</label>
+		<input class="form-control" maxlength="60" placeholder="ex. : chocolat, bio" @bind="variant" />
+	</div>
+	<div>
 		<label class="form-label small mb-0">À consommer avant</label>
 		<input type="date" class="form-control" @bind="expiryDate" />
 	</div>
@@ -83,6 +87,7 @@
 	private decimal? packageSize;
 	private InputUnit unit;
 	private DateOnly? expiryDate;
+	private string? variant;
 	private string location = "Fridge";
 	private int? initializedFor;
 
@@ -106,6 +111,7 @@
 		packageSize = Item?.PackageSize;
 		packageCount = Item?.PackageSize is > 0 ? Math.Round(Item.Quantity / Item.PackageSize.Value, 2) : 1;
 		expiryDate = Item?.ExpiryDate;
+		variant = Item?.Variant;
 		location = Item?.Location ?? StockDefaults.DefaultLocation(Ingredient.Category);
 	}
 
@@ -116,8 +122,8 @@
 	private async Task SubmitAsync()
 	{
 		var request = byPackage
-			? new SaveStockItemRequest(Ingredient.Id, packageCount!.Value, unit, packageSize, expiryDate, location)
-			: new SaveStockItemRequest(Ingredient.Id, quantity!.Value, unit, null, expiryDate, location);
+			? new SaveStockItemRequest(Ingredient.Id, packageCount!.Value, unit, packageSize, expiryDate, location, variant)
+			: new SaveStockItemRequest(Ingredient.Id, quantity!.Value, unit, null, expiryDate, location, variant);
 		await OnSubmit.InvokeAsync(request);
 	}
 }

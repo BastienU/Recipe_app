@@ -5,6 +5,7 @@ using RecipeApp.Api.Services;
 using RecipeApp.Domain.Entities;
 using RecipeApp.Domain.Enums;
 using RecipeApp.Shared.Stock;
+using RecipeApp.Shared.Text;
 using RecipeApp.Shared.Units;
 
 namespace RecipeApp.Api.Endpoints;
@@ -70,7 +71,8 @@ public static class StockEndpoints
 			Quantity = quantity,
 			PackageSize = packageSize,
 			ExpiryDate = request.ExpiryDate,
-			Location = location
+			Location = location,
+			Variant = VariantExtractor.Clean(request.Variant)
 		};
 		db.StockItems.Add(item);
 		await db.SaveChangesAsync();
@@ -94,7 +96,7 @@ public static class StockEndpoints
 
 		// A smaller quantity of the same ingredient means some was used
 		if (item.IngredientId == ingredient!.Id && quantity < item.Quantity)
-			consumer.Log(householdId, item.IngredientId, item.Quantity - quantity);
+			consumer.Log(householdId, item.IngredientId, item.Quantity - quantity, item.Variant);
 
 		item.IngredientId = ingredient.Id;
 		item.Ingredient = ingredient;
@@ -102,6 +104,7 @@ public static class StockEndpoints
 		item.PackageSize = packageSize;
 		item.ExpiryDate = request.ExpiryDate;
 		item.Location = location;
+		item.Variant = VariantExtractor.Clean(request.Variant);
 		await db.SaveChangesAsync();
 
 		return Results.Ok(ToDto(item, IngredientCatalog.NormalizeCulture(culture)));
@@ -116,7 +119,7 @@ public static class StockEndpoints
 		if (item is null)
 			return Results.NotFound();
 
-		consumer.Log(householdId, item.IngredientId, item.Quantity);
+		consumer.Log(householdId, item.IngredientId, item.Quantity, item.Variant);
 		db.StockItems.Remove(item);
 		await db.SaveChangesAsync();
 		return Results.NoContent();
@@ -196,6 +199,7 @@ public static class StockEndpoints
 			item.PackageSize,
 			item.ExpiryDate,
 			item.Location.ToString(),
-			item.AddedAt);
+			item.AddedAt,
+			item.Variant);
 	}
 }

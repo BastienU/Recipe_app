@@ -6,12 +6,12 @@ namespace RecipeApp.Shared.Shopping;
 // Category: the ingredient's category ("Dairy"), null for free text lines
 public record ShoppingItemDto(int Id, int? IngredientId, string Label, string? Category, bool IsChecked);
 
-// Ingredient used lately that is no longer in stock
-public record ShoppingSuggestionDto(IngredientDto Ingredient, DateTime LastUsed);
+// Ingredient (with its precision, if any) used lately that is no longer in stock
+public record ShoppingSuggestionDto(IngredientDto Ingredient, string? Variant, DateTime LastUsed);
 
 public record ShoppingListDto(List<ShoppingItemDto> Items, List<ShoppingSuggestionDto> Suggestions);
 
-// Either an ingredient of the reference or a free label
+// An ingredient of the reference (Label then optional, to add a precision: "Crème dessert chocolat"), or a free label
 public record AddShoppingItemRequest(int? IngredientId, string? Label);
 
 public record AddShoppingItemsRequest(List<int> IngredientIds);

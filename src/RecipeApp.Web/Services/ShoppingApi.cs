@@ -14,11 +14,11 @@ public class ShoppingApi(HttpClient http)
 	}
 
 	/// <summary>
-	/// Adds an ingredient of the reference.
+	/// Adds an ingredient of the reference, with an optional label carrying a precision ("Crème dessert chocolat").
 	/// </summary>
-	public async Task AddIngredientAsync(int householdId, int ingredientId)
+	public async Task AddIngredientAsync(int householdId, int ingredientId, string? label = null)
 	{
-		var response = await http.PostAsJsonAsync($"api/households/{householdId}/shopping?culture={AppCulture.Current}", new AddShoppingItemRequest(ingredientId, null));
+		var response = await http.PostAsJsonAsync($"api/households/{householdId}/shopping?culture={AppCulture.Current}", new AddShoppingItemRequest(ingredientId, label));
 		response.EnsureSuccessStatusCode();
 	}
 

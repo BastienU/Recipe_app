@@ -10,6 +10,7 @@ public class StockItemConfiguration : IEntityTypeConfiguration<StockItem>
 	{
 		builder.Property(s => s.Quantity).HasPrecision(10, 2);
 		builder.Property(s => s.PackageSize).HasPrecision(10, 2);
+		builder.Property(s => s.Variant).HasMaxLength(60);
 		builder.Property(s => s.Location).HasConversion<string>().HasMaxLength(20);
 		builder.ToTable(t => t.HasCheckConstraint("CK_StockItems_Quantity", "\"Quantity\" > 0"));
 
@@ -31,6 +32,7 @@ public class ConsumptionLogConfiguration : IEntityTypeConfiguration<ConsumptionL
 	public void Configure(EntityTypeBuilder<ConsumptionLog> builder)
 	{
 		builder.Property(c => c.Quantity).HasPrecision(10, 2);
+		builder.Property(c => c.Variant).HasMaxLength(60);
 		builder.HasIndex(c => new { c.HouseholdId, c.ConsumedAt });
 
 		builder.HasOne(c => c.Household)

@@ -86,7 +86,7 @@ else
 		<div class="d-flex flex-wrap gap-2">
 			@foreach (var suggestion in list.Suggestions)
 			{
-				<button class="btn btn-sm btn-outline-secondary" @onclick="() => AddIngredientAsync(suggestion.Ingredient)">+ @suggestion.Ingredient.Name</button>
+				<button class="btn btn-sm btn-outline-secondary" @onclick="() => AddSuggestionAsync(suggestion)">+ @SuggestionLabel(suggestion)</button>
 			}
 		</div>
 	}
@@ -130,6 +130,23 @@ else
 	}
 
 	/// <summary>
+	/// Adds a suggestion with its precision ("Crème dessert chocolat").
+	/// </summary>
+	private async Task AddSuggestionAsync(ShoppingSuggestionDto suggestion)
+	{
+		await ShoppingApi.AddIngredientAsync(HouseholdId, suggestion.Ingredient.Id, SuggestionLabel(suggestion));
+		await ReloadAsync();
+	}
+
+	/// <summary>
+	/// "Crème dessert chocolat", or the plain name without precision.
+	/// </summary>
+	private static string SuggestionLabel(ShoppingSuggestionDto suggestion)
+	{
+		return suggestion.Variant is null ? suggestion.Ingredient.Name : $"{suggestion.Ingredient.Name} {suggestion.Variant}";
+	}
+
+	/// <summary>
 	/// Adds the typed free text.
 	/// </summary>
 	private async Task AddLabelAsync()
@@ -168,7 +185,7 @@ else
 		var added = result.AddedToStock;
 		message = added is null
 			? null
-			: $"« {added.Ingredient.Name} » ajouté au stock ({StockPlace(added.Location)}, {UnitConverter.Format(added.Quantity, added.Ingredient.BaseUnit, AppCulture.Current)}). Corrigez la quantité depuis le stock si besoin.";
+			: $"« {added.Ingredient.Name}{(added.Variant is null ? "" : " " + added.Variant)} » ajouté au stock ({StockPlace(added.Location)}, {UnitConverter.Format(added.Quantity, added.Ingredient.BaseUnit, AppCulture.Current)}). Corrigez la quantité depuis le stock si besoin.";
 		await ReloadAsync();
 	}
 

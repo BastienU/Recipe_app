@@ -14,6 +14,9 @@ public class ConsumptionLog
 	public int IngredientId { get; set; }
 	public Ingredient Ingredient { get; set; } = null!;
 
+	// Precision of the batch it came from ("chocolat")
+	public string? Variant { get; set; }
+
 	// Expressed in the ingredient's base unit
 	public decimal Quantity { get; set; }
 	public DateTime ConsumedAt { get; set; } = DateTime.UtcNow;
