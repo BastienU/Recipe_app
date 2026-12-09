@@ -16,6 +16,11 @@ public class ShoppingItemConfiguration : IEntityTypeConfiguration<ShoppingItem>
 			.HasForeignKey(s => s.HouseholdId)
 			.OnDelete(DeleteBehavior.Cascade);
 
+		builder.HasOne(s => s.AddedStockItem)
+			.WithMany()
+			.HasForeignKey(s => s.AddedStockItemId)
+			.OnDelete(DeleteBehavior.SetNull);
+
 		// The line keeps its label if the ingredient disappears from the reference
 		builder.HasOne(s => s.Ingredient)
 			.WithMany()

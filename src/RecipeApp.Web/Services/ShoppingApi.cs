@@ -42,12 +42,14 @@ public class ShoppingApi(HttpClient http)
 	}
 
 	/// <summary>
-	/// Ticks or unticks a line.
+	/// Ticks or unticks a line. Returns the stock batch created when an ingredient is ticked as bought.
 	/// </summary>
-	public async Task SetCheckedAsync(int householdId, int itemId, bool isChecked)
+	public async Task<ShoppingCheckResultDto> SetCheckedAsync(int householdId, int itemId, bool isChecked)
 	{
-		var response = await http.PutAsJsonAsync($"api/households/{householdId}/shopping/{itemId}", new SetShoppingItemCheckedRequest(isChecked));
+		var url = $"api/households/{householdId}/shopping/{itemId}?culture={AppCulture.Current}";
+		var response = await http.PutAsJsonAsync(url, new SetShoppingItemCheckedRequest(isChecked));
 		response.EnsureSuccessStatusCode();
+		return (await response.Content.ReadFromJsonAsync<ShoppingCheckResultDto>())!;
 	}
 
 	/// <summary>

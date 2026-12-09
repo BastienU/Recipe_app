@@ -106,7 +106,7 @@
 		packageSize = Item?.PackageSize;
 		packageCount = Item?.PackageSize is > 0 ? Math.Round(Item.Quantity / Item.PackageSize.Value, 2) : 1;
 		expiryDate = Item?.ExpiryDate;
-		location = Item?.Location ?? StockLabels.DefaultLocation(Ingredient.Category);
+		location = Item?.Location ?? StockDefaults.DefaultLocation(Ingredient.Category);
 	}
 
 	/// <summary>

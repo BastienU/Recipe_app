@@ -1,4 +1,5 @@
 using RecipeApp.Shared.Ingredients;
+using RecipeApp.Shared.Stock;
 
 namespace RecipeApp.Shared.Shopping;
 
@@ -16,3 +17,6 @@ public record AddShoppingItemRequest(int? IngredientId, string? Label);
 public record AddShoppingItemsRequest(List<int> IngredientIds);
 
 public record SetShoppingItemCheckedRequest(bool IsChecked);
+
+// AddedToStock: batch created in the stock when an ingredient line is ticked as bought
+public record ShoppingCheckResultDto(StockItemDto? AddedToStock);

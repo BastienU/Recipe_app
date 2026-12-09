@@ -3,7 +3,7 @@ using RecipeApp.Shared.Units;
 namespace RecipeApp.Web.Services;
 
 /// <summary>
-/// French labels of storage places and units, and the default place of each category.
+/// French labels of storage places and units.
 /// </summary>
 public static class StockLabels
 {
@@ -13,8 +13,6 @@ public static class StockLabels
 		("Pantry", "Placard"),
 		("Freezer", "Congélateur")
 	];
-
-	private static readonly HashSet<string> FridgeCategories = ["Vegetable", "Dessert", "Meat", "Fish", "Seafood", "Dairy", "Cheese", "Egg", "Herb"];
 
 	/// <summary>
 	/// Short label of a unit for a quantity field.
@@ -33,16 +31,5 @@ public static class StockLabels
 			InputUnit.Pinch => "pincée(s)",
 			_ => "pièce(s)"
 		};
-	}
-
-	/// <summary>
-	/// Where an ingredient of this category is usually kept: frozen food in the freezer,
-	/// fresh products (vegetables included) in the fridge, the rest in the pantry.
-	/// </summary>
-	public static string DefaultLocation(string category)
-	{
-		if (category == "FrozenFood")
-			return "Freezer";
-		return FridgeCategories.Contains(category) ? "Fridge" : "Pantry";
 	}
 }

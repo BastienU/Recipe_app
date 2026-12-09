@@ -1,6 +1,7 @@
 @page "/households/{HouseholdId:int}/shopping"
 @attribute [Authorize]
 @using RecipeApp.Shared.Shopping
+@using RecipeApp.Shared.Units
 @inject HouseholdApi HouseholdApi
 @inject ShoppingApi ShoppingApi
 @inject CurrentHousehold CurrentHousehold
@@ -20,6 +21,11 @@
 	</div>
 </div>
 
+@if (message is not null)
+{
+	<div class="alert alert-info">@message</div>
+}
+
 @if (list is null)
 {
 	<p>Chargement…</p>
@@ -32,6 +38,7 @@ else
 	}
 	else
 	{
+		<p class="text-muted small">Cocher un produit acheté l'ajoute aussi au stock, avec une quantité habituelle à corriger si besoin.</p>
 		<ul class="list-group mb-2">
 			@foreach (var item in list.Items)
 			{
@@ -70,6 +77,7 @@ else
 
 	private ShoppingListDto? list;
 	private string freeLabel = "";
+	private string? message;
 
 	/// <summary>
 	/// Shows the household in the header and loads its list.
@@ -120,12 +128,24 @@ else
 	}
 
 	/// <summary>
-	/// Ticks or unticks a line; ticked lines go to the bottom.
+	/// Ticks or unticks a line; ticked lines go to the bottom. Says what was added to the stock.
 	/// </summary>
 	private async Task ToggleAsync(ShoppingItemDto item)
 	{
-		await ShoppingApi.SetCheckedAsync(HouseholdId, item.Id, !item.IsChecked);
+		var result = await ShoppingApi.SetCheckedAsync(HouseholdId, item.Id, !item.IsChecked);
+		var added = result.AddedToStock;
+		message = added is null
+			? null
+			: $"« {added.Ingredient.Name} » ajouté au stock ({StockPlace(added.Location)}, {UnitConverter.Format(added.Quantity, added.Ingredient.BaseUnit, AppCulture.Current)}). Corrigez la quantité depuis le stock si besoin.";
 		await ReloadAsync();
+	}
+
+	/// <summary>
+	/// "frigo", "placard" or "congélateur".
+	/// </summary>
+	private static string StockPlace(string location)
+	{
+		return StockLabels.Locations.FirstOrDefault(l => l.Key == location).Label?.ToLowerInvariant() ?? location;
 	}
 
 	/// <summary>

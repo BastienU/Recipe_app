@@ -14,6 +14,10 @@ public class ShoppingItem
 	public Ingredient? Ingredient { get; set; }
 
 	public required string Label { get; set; }
+
+	// Stock batch created when the line was ticked as bought, removed again if it is unticked
+	public int? AddedStockItemId { get; set; }
+	public StockItem? AddedStockItem { get; set; }
 	public bool IsChecked { get; set; }
 	public DateTime AddedAt { get; set; } = DateTime.UtcNow;
 }

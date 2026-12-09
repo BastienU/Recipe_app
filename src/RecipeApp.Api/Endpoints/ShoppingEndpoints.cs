@@ -4,7 +4,9 @@ using RecipeApp.Api.Filters;
 using RecipeApp.Api.Services;
 using RecipeApp.Domain.Entities;
 using RecipeApp.Shared.Ingredients;
+using RecipeApp.Domain.Enums;
 using RecipeApp.Shared.Shopping;
+using RecipeApp.Shared.Stock;
 
 namespace RecipeApp.Api.Endpoints;
 
@@ -126,17 +128,45 @@ public static class ShoppingEndpoints
 	}
 
 	/// <summary>
-	/// Ticks or unticks a line.
+	/// Ticks or unticks a line. Ticking an ingredient as bought puts a usual quantity of it in the
+	/// stock, at its usual place, for the user to correct; unticking takes that batch back out.
 	/// </summary>
-	private static async Task<IResult> SetChecked(int householdId, int itemId, SetShoppingItemCheckedRequest request, AppDbContext db)
+	private static async Task<IResult> SetChecked(int householdId, int itemId, SetShoppingItemCheckedRequest request, string? culture, AppDbContext db, IngredientCatalog catalog)
 	{
-		var item = await db.ShoppingItems.FirstOrDefaultAsync(s => s.Id == itemId && s.HouseholdId == householdId);
+		var item = await db.ShoppingItems
+			.Include(s => s.AddedStockItem)
+			.FirstOrDefaultAsync(s => s.Id == itemId && s.HouseholdId == householdId);
 		if (item is null)
 			return Results.NotFound();
 
 		item.IsChecked = request.IsChecked;
+		StockItemDto? added = null;
+		if (request.IsChecked && item.IngredientId is not null && item.AddedStockItemId is null)
+		{
+			var ingredients = (await catalog.GetAllAsync(IngredientCatalog.NormalizeCulture(culture))).ToDictionary(i => i.Id);
+			if (ingredients.TryGetValue(item.IngredientId.Value, out var ingredient))
+			{
+				var lot = new StockItem
+				{
+					HouseholdId = householdId,
+					IngredientId = ingredient.Id,
+					Quantity = StockDefaults.DefaultQuantity(ingredient.BaseUnit, ingredient.UnitWeightGrams),
+					Location = Enum.Parse<StorageLocation>(StockDefaults.DefaultLocation(ingredient.Category))
+				};
+				item.AddedStockItem = lot;
+				db.StockItems.Add(lot);
+				await db.SaveChangesAsync();
+				added = new StockItemDto(lot.Id, ingredient, lot.Quantity, null, null, lot.Location.ToString(), lot.AddedAt);
+			}
+		}
+		else if (!request.IsChecked && item.AddedStockItem is not null)
+		{
+			db.StockItems.Remove(item.AddedStockItem);
+			item.AddedStockItemId = null;
+		}
+
 		await db.SaveChangesAsync();
-		return Results.NoContent();
+		return Results.Ok(new ShoppingCheckResultDto(added));
 	}
 
 	/// <summary>
