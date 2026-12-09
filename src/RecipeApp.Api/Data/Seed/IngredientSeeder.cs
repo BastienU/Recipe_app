@@ -83,7 +83,7 @@ public class IngredientSeeder(AppDbContext db, ILogger<IngredientSeeder> logger)
 	}
 
 	/// <summary>
-	/// Sets the name and plural of one language, and adds the aliases that are missing.
+	/// Sets the name, plural and aliases of one language as they are in the file.
 	/// </summary>
 	private static void ApplyName(Ingredient ingredient, string culture, IngredientSeedName name)
 	{
@@ -96,7 +96,9 @@ public class IngredientSeeder(AppDbContext db, ILogger<IngredientSeeder> logger)
 		translation.Name = name.Name;
 		translation.PluralName = name.Plural;
 
-		foreach (var alias in name.Aliases ?? [])
+		var aliases = name.Aliases ?? [];
+		ingredient.Aliases.RemoveAll(a => a.Culture == culture && !aliases.Contains(a.Alias));
+		foreach (var alias in aliases)
 			if (!ingredient.Aliases.Any(a => a.Culture == culture && a.Alias == alias))
 				ingredient.Aliases.Add(new IngredientAlias { Culture = culture, Alias = alias });
 	}

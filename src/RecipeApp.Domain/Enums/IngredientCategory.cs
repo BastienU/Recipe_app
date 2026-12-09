@@ -22,5 +22,9 @@ public enum IngredientCategory
 	Sweet,
 	NutAndSeed,
 	Drink,
-	Other
+	Other,
+	Snack,
+	Dessert,
+	Breakfast,
+	FrozenFood
 }
