@@ -243,6 +243,40 @@ namespace RecipeApp.Api.Data.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
+            modelBuilder.Entity("RecipeApp.Domain.Entities.ConsumptionLog", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("ConsumedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("HouseholdId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("IngredientId")
+                        .HasColumnType("integer");
+
+                    b.Property<decimal>("Quantity")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("numeric(10,2)");
+
+                    b.Property<string>("Variant")
+                        .HasMaxLength(60)
+                        .HasColumnType("character varying(60)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IngredientId");
+
+                    b.HasIndex("HouseholdId", "ConsumedAt");
+
+                    b.ToTable("ConsumptionLogs");
+                });
+
             modelBuilder.Entity("RecipeApp.Domain.Entities.Household", b =>
                 {
                     b.Property<int>("Id")
@@ -344,6 +378,9 @@ namespace RecipeApp.Api.Data.Migrations
                     b.Property<decimal?>("UnitWeightGrams")
                         .HasPrecision(8, 2)
                         .HasColumnType("numeric(8,2)");
+
+                    b.Property<bool>("WholeOnly")
+                        .HasColumnType("boolean");
 
                     b.HasKey("Id");
 
@@ -538,6 +575,45 @@ namespace RecipeApp.Api.Data.Migrations
                     b.ToTable("RecipeUtensils");
                 });
 
+            modelBuilder.Entity("RecipeApp.Domain.Entities.ShoppingItem", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("AddedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int?>("AddedStockItemId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("HouseholdId")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("IngredientId")
+                        .HasColumnType("integer");
+
+                    b.Property<bool>("IsChecked")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Label")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AddedStockItemId");
+
+                    b.HasIndex("HouseholdId");
+
+                    b.HasIndex("IngredientId");
+
+                    b.ToTable("ShoppingItems");
+                });
+
             modelBuilder.Entity("RecipeApp.Domain.Entities.StockItem", b =>
                 {
                     b.Property<int>("Id")
@@ -570,6 +646,10 @@ namespace RecipeApp.Api.Data.Migrations
                     b.Property<decimal>("Quantity")
                         .HasPrecision(10, 2)
                         .HasColumnType("numeric(10,2)");
+
+                    b.Property<string>("Variant")
+                        .HasMaxLength(60)
+                        .HasColumnType("character varying(60)");
 
                     b.HasKey("Id");
 
@@ -632,6 +712,25 @@ namespace RecipeApp.Api.Data.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("RecipeApp.Domain.Entities.ConsumptionLog", b =>
+                {
+                    b.HasOne("RecipeApp.Domain.Entities.Household", "Household")
+                        .WithMany()
+                        .HasForeignKey("HouseholdId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("RecipeApp.Domain.Entities.Ingredient", "Ingredient")
+                        .WithMany()
+                        .HasForeignKey("IngredientId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Household");
+
+                    b.Navigation("Ingredient");
                 });
 
             modelBuilder.Entity("RecipeApp.Domain.Entities.HouseholdMember", b =>
@@ -741,6 +840,31 @@ namespace RecipeApp.Api.Data.Migrations
                         .IsRequired();
 
                     b.Navigation("Recipe");
+                });
+
+            modelBuilder.Entity("RecipeApp.Domain.Entities.ShoppingItem", b =>
+                {
+                    b.HasOne("RecipeApp.Domain.Entities.StockItem", "AddedStockItem")
+                        .WithMany()
+                        .HasForeignKey("AddedStockItemId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("RecipeApp.Domain.Entities.Household", "Household")
+                        .WithMany()
+                        .HasForeignKey("HouseholdId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("RecipeApp.Domain.Entities.Ingredient", "Ingredient")
+                        .WithMany()
+                        .HasForeignKey("IngredientId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("AddedStockItem");
+
+                    b.Navigation("Household");
+
+                    b.Navigation("Ingredient");
                 });
 
             modelBuilder.Entity("RecipeApp.Domain.Entities.StockItem", b =>
