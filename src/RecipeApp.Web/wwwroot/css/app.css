@@ -428,3 +428,8 @@ code {
 	text-decoration: line-through;
 	color: var(--ink-soft);
 }
+
+/* Razor drops the space between the name and the precision: the gap is set here */
+.item-variant {
+	margin-left: 0.35em;
+}
