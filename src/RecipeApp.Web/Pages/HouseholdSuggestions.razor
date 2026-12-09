@@ -4,6 +4,7 @@
 @inject HouseholdApi HouseholdApi
 @inject SuggestionApi SuggestionApi
 @inject CurrentHousehold CurrentHousehold
+@inject SuggestionFilterState FilterState
 
 <PageTitle>Qu'est-ce qu'on mange ?</PageTitle>
 
@@ -81,7 +82,7 @@ else
 		@foreach (var suggestion in suggestions)
 		{
 			var recipe = suggestion.Recipe;
-			<a class="list-group-item list-group-item-action" href="recipes/@recipe.Id?servings=@suggestion.Servings">
+			<a class="list-group-item list-group-item-action" href="recipes/@recipe.Id?servings=@suggestion.Servings&household=@HouseholdId">
 				<div class="d-flex justify-content-between flex-wrap gap-2">
 					<strong class="h5 mb-0">@recipe.Title</strong>
 					<span class="badge align-self-center @(suggestion.Missing.Count == 0 && suggestion.NotEnough.Count == 0 ? "bg-success" : "bg-secondary")">
@@ -133,10 +134,14 @@ else
 	private int maxMissing = 2;
 
 	/// <summary>
-	/// Shows the household in the header and runs a first search without limits.
+	/// Shows the household in the header and searches with the filters last used for it, if any.
 	/// </summary>
 	protected override async Task OnParametersSetAsync()
 	{
+		var saved = FilterState.Get(HouseholdId);
+		if (saved is not null)
+			(servings, maxTotal, maxPrep, maxCook, maxDifficulty, maxMissing) = saved;
+
 		var household = await HouseholdApi.GetAsync(HouseholdId);
 		CurrentHousehold.Set(household?.Id, household?.Name);
 		await SearchAsync();
@@ -148,6 +153,7 @@ else
 	private async Task SearchAsync()
 	{
 		suggestions = null;
+		FilterState.Save(HouseholdId, new SuggestionFilterValues(servings, maxTotal, maxPrep, maxCook, maxDifficulty, maxMissing));
 		var query = new SuggestionQuery(
 			ToInt(maxPrep),
 			ToInt(maxCook),

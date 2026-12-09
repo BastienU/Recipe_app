@@ -33,6 +33,7 @@ builder.Services.AddScoped<IngredientApi>();
 builder.Services.AddScoped<StockApi>();
 builder.Services.AddScoped<RecipeApi>();
 builder.Services.AddScoped<SuggestionApi>();
+builder.Services.AddScoped<SuggestionFilterState>();
 builder.Services.AddScoped<CurrentHousehold>();
 
 await builder.Build().RunAsync();

@@ -6,7 +6,14 @@
 
 <PageTitle>@(recipe?.Title ?? "Recette")</PageTitle>
 
-<a href="recipes">← Toutes les recettes</a>
+@if (Household is not null)
+{
+	<a href="households/@Household/suggestions">← Recettes réalisables</a>
+}
+else
+{
+	<a href="recipes">← Toutes les recettes</a>
+}
 
 @if (notFound)
 {
@@ -109,6 +116,10 @@ else
 	// Number of people chosen on the suggestions page, if any
 	[SupplyParameterFromQuery]
 	public int? Servings { get; set; }
+
+	// Household the recipe was opened from (suggestions page), to go back there and check its stock
+	[SupplyParameterFromQuery]
+	public int? Household { get; set; }
 
 	private RecipeDetailsDto? recipe;
 	private bool notFound;
