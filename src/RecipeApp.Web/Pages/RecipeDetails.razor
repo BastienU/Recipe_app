@@ -4,6 +4,7 @@
 @using RecipeApp.Shared.Stock
 @inject RecipeApi RecipeApi
 @inject StockApi StockApi
+@inject ShoppingApi ShoppingApi
 @inject CurrentHousehold CurrentHousehold
 @inject NavigationManager Navigation
 
@@ -109,6 +110,10 @@ else
 				{
 					<div class="d-flex gap-2 flex-wrap mt-3">
 						<button class="btn btn-cook" @onclick="StartCooking">J'ai cuisiné ce plat</button>
+						@if (MissingIngredientIds.Count > 0)
+						{
+							<button class="btn btn-outline-secondary" @onclick="AddMissingToShoppingAsync">🛒 Ajouter les manquants à la liste</button>
+						}
 					</div>
 				}
 				else
@@ -177,6 +182,12 @@ else
 
 	// Household whose stock is compared: the one of the link, or the one currently open
 	private int? HouseholdContext => Household ?? CurrentHousehold.Id;
+
+	// Ingredients the stock doesn't cover (optional ones excepted)
+	private List<int> MissingIngredientIds => cookLines?
+		.Where(line => !line.IsOptional && (line.InStock == 0 || line.InStock < line.Needed))
+		.Select(line => line.Ingredient.Id)
+		.ToList() ?? [];
 
 	// Every quantity is multiplied by this when the number of people changes
 	private decimal Factor => (decimal)servings / recipe!.Servings;
@@ -264,6 +275,17 @@ else
 			? $"Stock mis à jour : {result.UpdatedBatches} produit(s) entamé(s), {result.RemovedBatches} terminé(s). Bon appétit !"
 			: $"Stock mis à jour : {result.UpdatedBatches} produit(s) entamé(s). Bon appétit !";
 		await LoadCookLinesAsync();
+	}
+
+	/// <summary>
+	/// Puts the ingredients the stock doesn't cover on the household's shopping list.
+	/// </summary>
+	private async Task AddMissingToShoppingAsync()
+	{
+		var added = await ShoppingApi.AddIngredientsAsync(HouseholdContext!.Value, MissingIngredientIds);
+		cookMessage = added == 0
+			? "Tout ce qui manque est déjà sur la liste de courses."
+			: $"{added} produit(s) ajouté(s) à la liste de courses.";
 	}
 
 	/// <summary>

@@ -76,6 +76,7 @@ app.MapIngredientEndpoints();
 app.MapStockEndpoints();
 app.MapRecipeEndpoints();
 app.MapSuggestionEndpoints();
+app.MapShoppingEndpoints();
 
 // Lets Render (and us) check that the API is up
 app.MapGet("/health", () => Results.Ok("OK"));

@@ -1,0 +1,19 @@
+namespace RecipeApp.Domain.Entities;
+
+/// <summary>
+/// Line of a household's shopping list: an ingredient of the reference, or free text ("piles AA").
+/// </summary>
+public class ShoppingItem
+{
+	public int Id { get; set; }
+
+	public int HouseholdId { get; set; }
+	public Household Household { get; set; } = null!;
+
+	public int? IngredientId { get; set; }
+	public Ingredient? Ingredient { get; set; }
+
+	public required string Label { get; set; }
+	public bool IsChecked { get; set; }
+	public DateTime AddedAt { get; set; } = DateTime.UtcNow;
+}

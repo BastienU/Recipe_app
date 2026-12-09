@@ -1,0 +1,148 @@
+@page "/households/{HouseholdId:int}/shopping"
+@attribute [Authorize]
+@using RecipeApp.Shared.Shopping
+@inject HouseholdApi HouseholdApi
+@inject ShoppingApi ShoppingApi
+@inject CurrentHousehold CurrentHousehold
+
+<PageTitle>Liste de courses</PageTitle>
+
+<a href="households/@HouseholdId">← Retour au stock</a>
+<h1>Liste de courses</h1>
+
+<div class="card mb-3">
+	<div class="card-body">
+		<IngredientPicker Placeholder="Ajouter un produit… (ex. : lait)" OnSelected="AddIngredientAsync" />
+		<div class="d-flex gap-2 mt-2 ingredient-search">
+			<input class="form-control" placeholder="…ou un texte libre (ex. : piles AA)" maxlength="100" @bind="freeLabel" @bind:event="oninput" @onkeydown="OnFreeLabelKeyDown" />
+			<button class="btn btn-outline-secondary" disabled="@string.IsNullOrWhiteSpace(freeLabel)" @onclick="AddLabelAsync">Ajouter</button>
+		</div>
+	</div>
+</div>
+
+@if (list is null)
+{
+	<p>Chargement…</p>
+}
+else
+{
+	@if (list.Items.Count == 0)
+	{
+		<p class="text-muted">La liste est vide. Ajoutez des produits ci-dessus, ou reprenez les suggestions ci-dessous.</p>
+	}
+	else
+	{
+		<ul class="list-group mb-2">
+			@foreach (var item in list.Items)
+			{
+				<li class="list-group-item d-flex align-items-center gap-2 @(item.IsChecked ? "shopping-done" : "")">
+					<input class="form-check-input mt-0" type="checkbox" id="shop-@item.Id" checked="@item.IsChecked" @onchange="() => ToggleAsync(item)" />
+					<label class="flex-grow-1" for="shop-@item.Id">@item.Label</label>
+					@if (item.Category is not null)
+					{
+						<small class="text-muted">@IngredientLabels.Category(item.Category)</small>
+					}
+					<button class="btn btn-sm btn-outline-danger" title="Retirer de la liste" @onclick="() => DeleteAsync(item.Id)">✕</button>
+				</li>
+			}
+		</ul>
+		@if (list.Items.Any(i => i.IsChecked))
+		{
+			<button class="btn btn-sm btn-outline-secondary" @onclick="DeleteCheckedAsync">Retirer les articles cochés</button>
+		}
+	}
+
+	@if (list.Suggestions.Count > 0)
+	{
+		<h2 class="h5 mt-4">Utilisés récemment, plus en stock</h2>
+		<div class="d-flex flex-wrap gap-2">
+			@foreach (var suggestion in list.Suggestions)
+			{
+				<button class="btn btn-sm btn-outline-secondary" @onclick="() => AddIngredientAsync(suggestion.Ingredient)">+ @suggestion.Ingredient.Name</button>
+			}
+		</div>
+	}
+}
+
+@code {
+	[Parameter]
+	public int HouseholdId { get; set; }
+
+	private ShoppingListDto? list;
+	private string freeLabel = "";
+
+	/// <summary>
+	/// Shows the household in the header and loads its list.
+	/// </summary>
+	protected override async Task OnParametersSetAsync()
+	{
+		var household = await HouseholdApi.GetAsync(HouseholdId);
+		CurrentHousehold.Set(household?.Id, household?.Name);
+		await ReloadAsync();
+	}
+
+	/// <summary>
+	/// Reloads the list and the suggestions after a change.
+	/// </summary>
+	private async Task ReloadAsync()
+	{
+		list = await ShoppingApi.GetAsync(HouseholdId);
+	}
+
+	/// <summary>
+	/// Adds the picked or suggested ingredient.
+	/// </summary>
+	private async Task AddIngredientAsync(IngredientDto ingredient)
+	{
+		await ShoppingApi.AddIngredientAsync(HouseholdId, ingredient.Id);
+		await ReloadAsync();
+	}
+
+	/// <summary>
+	/// Adds the typed free text.
+	/// </summary>
+	private async Task AddLabelAsync()
+	{
+		if (string.IsNullOrWhiteSpace(freeLabel))
+			return;
+		await ShoppingApi.AddLabelAsync(HouseholdId, freeLabel);
+		freeLabel = "";
+		await ReloadAsync();
+	}
+
+	/// <summary>
+	/// Enter in the free text field adds it.
+	/// </summary>
+	private async Task OnFreeLabelKeyDown(KeyboardEventArgs e)
+	{
+		if (e.Key == "Enter")
+			await AddLabelAsync();
+	}
+
+	/// <summary>
+	/// Ticks or unticks a line; ticked lines go to the bottom.
+	/// </summary>
+	private async Task ToggleAsync(ShoppingItemDto item)
+	{
+		await ShoppingApi.SetCheckedAsync(HouseholdId, item.Id, !item.IsChecked);
+		await ReloadAsync();
+	}
+
+	/// <summary>
+	/// Removes one line.
+	/// </summary>
+	private async Task DeleteAsync(int itemId)
+	{
+		await ShoppingApi.DeleteAsync(HouseholdId, itemId);
+		await ReloadAsync();
+	}
+
+	/// <summary>
+	/// Removes the ticked lines once the shopping is done.
+	/// </summary>
+	private async Task DeleteCheckedAsync()
+	{
+		await ShoppingApi.DeleteCheckedAsync(HouseholdId);
+		await ReloadAsync();
+	}
+}

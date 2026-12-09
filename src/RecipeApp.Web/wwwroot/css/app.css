@@ -423,3 +423,8 @@ a {
 code {
 	color: var(--tomato-dark);
 }
+
+.shopping-done label {
+	text-decoration: line-through;
+	color: var(--ink-soft);
+}
