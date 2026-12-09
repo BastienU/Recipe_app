@@ -433,3 +433,7 @@ code {
 .item-variant {
 	margin-left: 0.35em;
 }
+
+.quantity-small {
+	width: 4.5rem;
+}

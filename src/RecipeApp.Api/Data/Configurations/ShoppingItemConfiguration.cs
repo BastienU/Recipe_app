@@ -10,6 +10,8 @@ public class ShoppingItemConfiguration : IEntityTypeConfiguration<ShoppingItem>
 	{
 		builder.Property(s => s.Label).HasMaxLength(100);
 		builder.HasIndex(s => s.HouseholdId);
+		builder.Property(s => s.Quantity).HasDefaultValue(1);
+		builder.ToTable(t => t.HasCheckConstraint("CK_ShoppingItems_Quantity", "\"Quantity\" > 0"));
 
 		builder.HasOne(s => s.Household)
 			.WithMany()

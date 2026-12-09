@@ -14,6 +14,7 @@ namespace RecipeApp.Api.Endpoints;
 public static class ShoppingEndpoints
 {
 	private const int MaxLabelLength = 100;
+	private const int MaxQuantity = 99;
 	private const int SuggestionDays = 30;
 	private const int MaxSuggestions = 15;
 
@@ -30,6 +31,7 @@ public static class ShoppingEndpoints
 		group.MapPost("/batch", AddItems);
 		group.MapPut("/{itemId:int}", SetChecked);
 		group.MapPut("/{itemId:int}/ingredient", LinkIngredient);
+		group.MapPut("/{itemId:int}/quantity", SetQuantity);
 		group.MapDelete("/checked", DeleteChecked);
 		group.MapDelete("/{itemId:int}", DeleteItem);
 	}
@@ -79,11 +81,13 @@ public static class ShoppingEndpoints
 
 	/// <summary>
 	/// Adds an ingredient, with an optional label carrying a precision ("Crème dessert chocolat"),
-	/// or a free label. The same ingredient with the same precision is not added twice.
+	/// or a free label, in the given quantity. The same ingredient with the same precision is not
+	/// added twice: its quantity grows instead.
 	/// </summary>
 	private static async Task<IResult> AddItem(int householdId, AddShoppingItemRequest request, string? culture, AppDbContext db, IngredientCatalog catalog)
 	{
 		var ingredients = (await catalog.GetAllAsync(IngredientCatalog.NormalizeCulture(culture))).ToDictionary(i => i.Id);
+		var quantity = Math.Clamp(request.Quantity, 1, MaxQuantity);
 		ShoppingItem item;
 		if (request.IngredientId is not null)
 		{
@@ -99,15 +103,19 @@ public static class ShoppingEndpoints
 				.ToListAsync();
 			var existing = sameIngredient.FirstOrDefault(s => SameVariant(VariantExtractor.Extract(s.Label, ingredient.Name), variant));
 			if (existing is not null)
+			{
+				existing.Quantity = Math.Min(existing.Quantity + quantity, MaxQuantity);
+				await db.SaveChangesAsync();
 				return Results.Ok(ToDto(existing, ingredients));
-			item = new ShoppingItem { HouseholdId = householdId, IngredientId = ingredient.Id, Label = label };
+			}
+			item = new ShoppingItem { HouseholdId = householdId, IngredientId = ingredient.Id, Label = label, Quantity = quantity };
 		}
 		else
 		{
 			var label = request.Label?.Trim() ?? "";
 			if (label.Length == 0 || label.Length > MaxLabelLength)
 				return Results.ValidationProblem(new Dictionary<string, string[]> { ["Label"] = [$"The label must be 1 to {MaxLabelLength} characters long."] });
-			item = new ShoppingItem { HouseholdId = householdId, Label = label };
+			item = new ShoppingItem { HouseholdId = householdId, Label = label, Quantity = quantity };
 		}
 
 		db.ShoppingItems.Add(item);
@@ -142,8 +150,9 @@ public static class ShoppingEndpoints
 	}
 
 	/// <summary>
-	/// Ticks or unticks a line. Ticking an ingredient as bought puts a usual quantity of it in the
-	/// stock, at its usual place, for the user to correct; unticking takes that batch back out.
+	/// Ticks or unticks a line. Ticking an ingredient as bought puts it in the stock at its usual
+	/// place: as many pieces as asked, or as many usual packs (2 × 1 L of milk), for the user to
+	/// correct; unticking takes that batch back out.
 	/// </summary>
 	private static async Task<IResult> SetChecked(int householdId, int itemId, SetShoppingItemCheckedRequest request, string? culture, AppDbContext db, IngredientCatalog catalog)
 	{
@@ -160,18 +169,20 @@ public static class ShoppingEndpoints
 			var ingredients = (await catalog.GetAllAsync(IngredientCatalog.NormalizeCulture(culture))).ToDictionary(i => i.Id);
 			if (ingredients.TryGetValue(item.IngredientId.Value, out var ingredient))
 			{
+				var packSize = StockDefaults.DefaultQuantity(ingredient.BaseUnit, ingredient.UnitWeightGrams);
 				var lot = new StockItem
 				{
 					HouseholdId = householdId,
 					IngredientId = ingredient.Id,
-					Quantity = StockDefaults.DefaultQuantity(ingredient.BaseUnit, ingredient.UnitWeightGrams),
+					Quantity = packSize * item.Quantity,
+					PackageSize = ingredient.BaseUnit == "Piece" ? null : packSize,
 					Location = Enum.Parse<StorageLocation>(StockDefaults.DefaultLocation(ingredient.Category)),
 					Variant = VariantExtractor.Extract(item.Label, ingredient.Name)
 				};
 				item.AddedStockItem = lot;
 				db.StockItems.Add(lot);
 				await db.SaveChangesAsync();
-				added = new StockItemDto(lot.Id, ingredient, lot.Quantity, null, null, lot.Location.ToString(), lot.AddedAt, lot.Variant);
+				added = new StockItemDto(lot.Id, ingredient, lot.Quantity, lot.PackageSize, null, lot.Location.ToString(), lot.AddedAt, lot.Variant);
 			}
 		}
 		else if (!request.IsChecked && item.AddedStockItem is not null)
@@ -197,6 +208,23 @@ public static class ShoppingEndpoints
 			return Results.ValidationProblem(new Dictionary<string, string[]> { ["IngredientId"] = ["Unknown ingredient."] });
 
 		item.IngredientId = request.IngredientId;
+		await db.SaveChangesAsync();
+		return Results.NoContent();
+	}
+
+	/// <summary>
+	/// Changes how many of a line to buy.
+	/// </summary>
+	private static async Task<IResult> SetQuantity(int householdId, int itemId, SetShoppingItemQuantityRequest request, AppDbContext db)
+	{
+		if (request.Quantity < 1 || request.Quantity > MaxQuantity)
+			return Results.ValidationProblem(new Dictionary<string, string[]> { ["Quantity"] = [$"The quantity must be between 1 and {MaxQuantity}."] });
+
+		var item = await db.ShoppingItems.FirstOrDefaultAsync(s => s.Id == itemId && s.HouseholdId == householdId);
+		if (item is null)
+			return Results.NotFound();
+
+		item.Quantity = request.Quantity;
 		await db.SaveChangesAsync();
 		return Results.NoContent();
 	}
@@ -236,6 +264,6 @@ public static class ShoppingEndpoints
 		IngredientDto? ingredient = null;
 		if (item.IngredientId is not null)
 			ingredients.TryGetValue(item.IngredientId.Value, out ingredient);
-		return new ShoppingItemDto(item.Id, item.IngredientId, item.Label, ingredient?.Category, item.IsChecked);
+		return new ShoppingItemDto(item.Id, item.IngredientId, item.Label, ingredient?.Category, item.IsChecked, item.Quantity);
 	}
 }

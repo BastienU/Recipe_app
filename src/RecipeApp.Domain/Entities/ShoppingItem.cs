@@ -15,6 +15,9 @@ public class ShoppingItem
 
 	public required string Label { get; set; }
 
+	// How many to buy: 5 bananas, 2 packs of milk...
+	public int Quantity { get; set; } = 1;
+
 	// Stock batch created when the line was ticked as bought, removed again if it is unticked
 	public int? AddedStockItemId { get; set; }
 	public StockItem? AddedStockItem { get; set; }

@@ -16,18 +16,18 @@ public class ShoppingApi(HttpClient http)
 	/// <summary>
 	/// Adds an ingredient of the reference, with an optional label carrying a precision ("Crème dessert chocolat").
 	/// </summary>
-	public async Task AddIngredientAsync(int householdId, int ingredientId, string? label = null)
+	public async Task AddIngredientAsync(int householdId, int ingredientId, string? label = null, int quantity = 1)
 	{
-		var response = await http.PostAsJsonAsync($"api/households/{householdId}/shopping?culture={AppCulture.Current}", new AddShoppingItemRequest(ingredientId, label));
+		var response = await http.PostAsJsonAsync($"api/households/{householdId}/shopping?culture={AppCulture.Current}", new AddShoppingItemRequest(ingredientId, label, quantity));
 		response.EnsureSuccessStatusCode();
 	}
 
 	/// <summary>
 	/// Adds a free text line ("piles AA").
 	/// </summary>
-	public async Task AddLabelAsync(int householdId, string label)
+	public async Task AddLabelAsync(int householdId, string label, int quantity = 1)
 	{
-		var response = await http.PostAsJsonAsync($"api/households/{householdId}/shopping", new AddShoppingItemRequest(null, label));
+		var response = await http.PostAsJsonAsync($"api/households/{householdId}/shopping", new AddShoppingItemRequest(null, label, quantity));
 		response.EnsureSuccessStatusCode();
 	}
 
@@ -58,6 +58,15 @@ public class ShoppingApi(HttpClient http)
 	public async Task LinkIngredientAsync(int householdId, int itemId, int ingredientId)
 	{
 		var response = await http.PutAsJsonAsync($"api/households/{householdId}/shopping/{itemId}/ingredient", new LinkShoppingItemRequest(ingredientId));
+		response.EnsureSuccessStatusCode();
+	}
+
+	/// <summary>
+	/// Changes how many of a line to buy.
+	/// </summary>
+	public async Task SetQuantityAsync(int householdId, int itemId, int quantity)
+	{
+		var response = await http.PutAsJsonAsync($"api/households/{householdId}/shopping/{itemId}/quantity", new SetShoppingItemQuantityRequest(quantity));
 		response.EnsureSuccessStatusCode();
 	}
 

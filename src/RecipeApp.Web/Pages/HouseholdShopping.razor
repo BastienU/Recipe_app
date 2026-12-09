@@ -14,8 +14,16 @@
 
 <div class="card mb-3">
 	<div class="card-body">
-		<IngredientPicker Placeholder="Ajouter un produit… (ex. : lait)" OnSelected="AddIngredientAsync" />
-		<div class="d-flex gap-2 mt-2 ingredient-search">
+		<div class="d-flex gap-2 align-items-start ingredient-search">
+			<div>
+				<input type="number" class="form-control quantity-small" min="1" max="99" title="Combien ?" @bind="addQuantity" />
+			</div>
+			<div class="flex-grow-1">
+				<IngredientPicker Placeholder="Ajouter un produit… (ex. : banane)" OnSelected="AddIngredientAsync" />
+			</div>
+		</div>
+		<div class="form-text mb-2">Choisissez d'abord combien il en faut, puis le produit.</div>
+		<div class="d-flex gap-2 ingredient-search">
 			<input class="form-control" placeholder="…ou un texte libre (ex. : piles AA)" maxlength="100" @bind="freeLabel" @bind:event="oninput" @onkeydown="OnFreeLabelKeyDown" />
 			<button class="btn btn-outline-secondary" disabled="@string.IsNullOrWhiteSpace(freeLabel)" @onclick="AddLabelAsync">Ajouter</button>
 		</div>
@@ -45,7 +53,20 @@ else
 			{
 				<li class="list-group-item d-flex align-items-center gap-2 @(item.IsChecked ? "shopping-done" : "")">
 					<input class="form-check-input mt-0" type="checkbox" id="shop-@item.Id" checked="@(item.IsChecked || linking?.Id == item.Id)" @onchange="() => ToggleAsync(item)" />
-					<label class="flex-grow-1" for="shop-@item.Id">@item.Label</label>
+					<label class="flex-grow-1" for="shop-@item.Id">
+						@if (item.Quantity > 1)
+						{
+							<strong class="me-1">@item.Quantity ×</strong>
+						}
+						@item.Label
+					</label>
+					@if (!item.IsChecked)
+					{
+						<span class="d-flex align-items-center gap-1">
+							<button class="btn btn-sm btn-outline-secondary" title="Un de moins" disabled="@(item.Quantity <= 1)" @onclick="() => ChangeQuantityAsync(item, -1)">−</button>
+							<button class="btn btn-sm btn-outline-secondary" title="Un de plus" disabled="@(item.Quantity >= 99)" @onclick="() => ChangeQuantityAsync(item, 1)">+</button>
+						</span>
+					}
 					@if (item.Category is not null)
 					{
 						<small class="text-muted">@IngredientLabels.Category(item.Category)</small>
@@ -98,6 +119,7 @@ else
 
 	private ShoppingListDto? list;
 	private string freeLabel = "";
+	private int addQuantity = 1;
 	private string? message;
 	private ShoppingItemDto? linking;
 	private List<IngredientDto> linkSuggestions = [];
@@ -125,7 +147,20 @@ else
 	/// </summary>
 	private async Task AddIngredientAsync(IngredientDto ingredient)
 	{
-		await ShoppingApi.AddIngredientAsync(HouseholdId, ingredient.Id);
+		await ShoppingApi.AddIngredientAsync(HouseholdId, ingredient.Id, null, AddQuantity);
+		addQuantity = 1;
+		await ReloadAsync();
+	}
+
+	// The typed number, kept between 1 and 99
+	private int AddQuantity => Math.Clamp(addQuantity, 1, 99);
+
+	/// <summary>
+	/// Buys one more or one less of a line.
+	/// </summary>
+	private async Task ChangeQuantityAsync(ShoppingItemDto item, int delta)
+	{
+		await ShoppingApi.SetQuantityAsync(HouseholdId, item.Id, Math.Clamp(item.Quantity + delta, 1, 99));
 		await ReloadAsync();
 	}
 
@@ -153,8 +188,9 @@ else
 	{
 		if (string.IsNullOrWhiteSpace(freeLabel))
 			return;
-		await ShoppingApi.AddLabelAsync(HouseholdId, freeLabel);
+		await ShoppingApi.AddLabelAsync(HouseholdId, freeLabel, AddQuantity);
 		freeLabel = "";
+		addQuantity = 1;
 		await ReloadAsync();
 	}
 
