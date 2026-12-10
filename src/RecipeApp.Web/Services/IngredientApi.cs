@@ -26,6 +26,16 @@ public class IngredientApi(HttpClient http)
 	}
 
 	/// <summary>
+	/// Matches the names of a quick entry list against the reference, in the same order.
+	/// </summary>
+	public async Task<List<IngredientMatchDto>> MatchAsync(List<string> names)
+	{
+		var response = await http.PostAsJsonAsync("api/ingredients/match", new MatchIngredientsRequest(names, AppCulture.Current));
+		response.EnsureSuccessStatusCode();
+		return await response.Content.ReadFromJsonAsync<List<IngredientMatchDto>>() ?? [];
+	}
+
+	/// <summary>
 	/// Adds an ingredient. If it already exists, returns the existing one instead.
 	/// </summary>
 	public async Task<CreateIngredientOutcome> CreateAsync(string name, string category, string baseUnit, int? parentId)

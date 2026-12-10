@@ -1,0 +1,273 @@
+@page "/households/{HouseholdId:int}/stock/quick"
+@attribute [Authorize]
+@using RecipeApp.Shared.Stock
+@using RecipeApp.Shared.Text
+@using RecipeApp.Shared.Units
+@inject IngredientApi IngredientApi
+@inject StockApi StockApi
+@inject NavigationManager Navigation
+
+<PageTitle>Saisie rapide</PageTitle>
+
+<a href="households/@HouseholdId">← Retour au stock</a>
+<h1 class="mt-2">⚡ Saisie rapide</h1>
+
+@if (rows is null)
+{
+	<p class="text-muted">Écrivez ou dictez tout ce que vous rangez, un produit par ligne ou séparés par des virgules. Les quantités sont facultatives.</p>
+	<textarea class="form-control quick-text" rows="8" placeholder="@Example" @bind="text" @bind:event="oninput"></textarea>
+	<div class="form-text">🎤 Sur téléphone, le micro du clavier permet de tout dicter d'un coup.</div>
+
+	<div class="d-flex gap-2 flex-wrap align-items-end mt-3">
+		<div>
+			<label class="form-label small mb-0">Rangé dans</label>
+			<select class="form-select" @bind="location">
+				<option value="">Selon le produit</option>
+				@foreach (var (key, label) in StockLabels.Locations)
+				{
+					<option value="@key">@label</option>
+				}
+			</select>
+		</div>
+		<button class="btn btn-primary" disabled="@(string.IsNullOrWhiteSpace(text) || busy)" @onclick="AnalyseAsync">@(busy ? "Lecture…" : "Lire la liste")</button>
+	</div>
+}
+else
+{
+	<p class="text-muted">
+		@Recognized.Count produit(s) reconnu(s)@(Unrecognized > 0 ? $", {Unrecognized} à choisir" : "").
+		Vérifiez surtout les quantités estimées.
+	</p>
+
+	<div class="d-flex gap-2 flex-wrap align-items-end mb-3">
+		<div>
+			<label class="form-label small mb-0">Tout ranger dans</label>
+			<select class="form-select" value="@location" @onchange="e => MoveAll(e.Value?.ToString())">
+				<option value="">Selon le produit</option>
+				@foreach (var (key, label) in StockLabels.Locations)
+				{
+					<option value="@key">@label</option>
+				}
+			</select>
+		</div>
+	</div>
+
+	<ul class="list-group mb-3">
+		@foreach (var row in rows)
+		{
+			<li class="list-group-item quick-row @(row.Ingredient is null ? "quick-row-missing" : "")">
+				<div class="d-flex justify-content-between align-items-start gap-2">
+					<small class="text-muted">« @row.Line.Text »</small>
+					<button class="btn btn-sm btn-link text-danger p-0" title="Ne pas ajouter" @onclick="() => rows!.Remove(row)">✕</button>
+				</div>
+
+				@if (row.Ingredient is null || row.Picking)
+				{
+					@if (row.Ingredient is null)
+					{
+						<p class="small mb-1">Produit non reconnu, lequel est-ce ?</p>
+					}
+					@if (row.Choices.Count > 0)
+					{
+						<div class="d-flex gap-1 flex-wrap mb-1">
+							@foreach (var choice in row.Choices.Where(c => c.Id != row.Ingredient?.Id))
+							{
+								<button class="btn btn-sm btn-outline-secondary" @onclick="() => Apply(row, choice, null)">@choice.Name</button>
+							}
+						</div>
+					}
+					<IngredientPicker Placeholder="Chercher le produit…" OnSelected="ingredient => Apply(row, ingredient, null)" />
+					@if (row.Picking)
+					{
+						<button class="btn btn-sm btn-link" @onclick="() => row.Picking = false">Annuler</button>
+					}
+				}
+				else
+				{
+					<div class="d-flex gap-2 flex-wrap align-items-end mt-1">
+						<div>
+							<label class="form-label small mb-0">Produit</label>
+							<button class="btn btn-outline-secondary d-block text-start" title="Changer de produit" @onclick="() => row.Picking = true">@row.Ingredient.Name ✏️</button>
+						</div>
+						@if (row.PackageCount is not null)
+						{
+							<div>
+								<label class="form-label small mb-0">@(row.Ingredient.Category == "Drink" ? "Bouteilles" : "Paquets")</label>
+								<input type="number" class="form-control count-input" min="0" step="1" @bind="row.PackageCount" @bind:after="() => row.Guessed = false" />
+							</div>
+						}
+						<div>
+							<label class="form-label small mb-0">@(row.PackageCount is null ? "Quantité" : "de")</label>
+							<input type="number" class="form-control quantity-input" min="0" step="any" @bind="row.Quantity" @bind:after="() => row.Guessed = false" />
+						</div>
+						<div>
+							<label class="form-label small mb-0">Unité</label>
+							<select class="form-select" @bind="row.Unit" @bind:after="() => row.Guessed = false">
+								@foreach (var unit in row.Units)
+								{
+									<option value="@unit">@StockLabels.Unit(unit)</option>
+								}
+							</select>
+						</div>
+						<div>
+							<label class="form-label small mb-0">Précision</label>
+							<input class="form-control variant-input" maxlength="60" placeholder="ex. : bio" @bind="row.Variant" />
+						</div>
+						<div>
+							<label class="form-label small mb-0">Rangé dans</label>
+							<select class="form-select" @bind="row.Location">
+								@foreach (var (key, label) in StockLabels.Locations)
+								{
+									<option value="@key">@label</option>
+								}
+							</select>
+						</div>
+					</div>
+					@if (row.Guessed)
+					{
+						<div class="small guessed mt-1">Quantité estimée, à vérifier</div>
+					}
+				}
+			</li>
+		}
+	</ul>
+
+	@if (error is not null)
+	{
+		<div class="alert alert-danger">@error</div>
+	}
+	<div class="d-flex gap-2 flex-wrap">
+		<button class="btn btn-primary" disabled="@(Recognized.Count == 0 || busy)" @onclick="SaveAsync">
+			@(busy ? "Ajout…" : $"Ajouter {Recognized.Count} produit(s) au stock")
+		</button>
+		<button class="btn btn-outline-secondary" @onclick="() => rows = null">Modifier le texte</button>
+	</div>
+	@if (Unrecognized > 0)
+	{
+		<div class="form-text">Les produits non reconnus ne seront pas ajoutés.</div>
+	}
+}
+
+@code {
+	private const string Example = "6 œufs\n1 kg de farine\n2 boîtes de thon\n3 pots de 125 g de yaourt nature\nbeurre";
+
+	[Parameter]
+	public int HouseholdId { get; set; }
+
+	private string text = "";
+	private string location = "";
+	private List<QuickRow>? rows;
+	private bool busy;
+	private string? error;
+
+	private List<QuickRow> Recognized => rows!.Where(r => r.Ingredient is not null && r.IsValid).ToList();
+
+	private int Unrecognized => rows!.Count(r => r.Ingredient is null);
+
+	/// <summary>
+	/// One product of the list being checked before it goes into the stock.
+	/// </summary>
+	private class QuickRow(ParsedStockLine line, List<IngredientDto> choices)
+	{
+		public ParsedStockLine Line { get; } = line;
+		public List<IngredientDto> Choices { get; } = choices;
+		public IngredientDto? Ingredient { get; set; }
+		public List<InputUnit> Units { get; set; } = [];
+		public decimal? PackageCount { get; set; }
+		public decimal? Quantity { get; set; }
+		public InputUnit Unit { get; set; }
+		public string? Variant { get; set; }
+		public string Location { get; set; } = "Pantry";
+		public bool Guessed { get; set; }
+		public bool Picking { get; set; }
+
+		public bool IsValid => Quantity > 0 && (PackageCount is null || PackageCount > 0);
+	}
+
+	/// <summary>
+	/// Cuts the text into products and asks the API which ingredient each one is.
+	/// </summary>
+	private async Task AnalyseAsync()
+	{
+		error = null;
+		var lines = StockLineParser.Parse(text);
+		if (lines.Count == 0)
+			return;
+
+		busy = true;
+		try
+		{
+			var matches = await IngredientApi.MatchAsync(lines.Select(l => l.Name).ToList());
+			rows = [];
+			for (var index = 0; index < lines.Count; index++)
+			{
+				var match = matches[index];
+				List<IngredientDto> choices = match.Best is null ? match.Alternatives : [match.Best, .. match.Alternatives];
+				var row = new QuickRow(lines[index], choices);
+				if (match.Best is not null)
+					Apply(row, match.Best, match.MatchedAlias);
+				rows.Add(row);
+			}
+		}
+		finally
+		{
+			busy = false;
+		}
+	}
+
+	/// <summary>
+	/// Sets the product of a row and fills its amount, unit, precision and place from the typed line.
+	/// </summary>
+	private void Apply(QuickRow row, IngredientDto ingredient, string? matchedAlias)
+	{
+		var draft = StockLineResolver.Resolve(row.Line, ingredient);
+		row.Ingredient = ingredient;
+		row.Units = UnitConverter.AllowedUnits(ingredient.BaseUnit, ingredient.UnitWeightGrams);
+		row.PackageCount = draft.PackageCount;
+		row.Quantity = draft.Quantity;
+		row.Unit = draft.Unit;
+		row.Guessed = draft.Guessed;
+		row.Location = location.Length > 0 ? location : StockDefaults.DefaultLocation(ingredient.Category);
+		row.Picking = false;
+
+		// "beurre doux" for Beurre keeps "doux"; a matched alias ("pdt") isn't a precision
+		var variant = VariantExtractor.Extract(row.Line.Name, ingredient.Name);
+		if (variant is not null && matchedAlias is not null)
+			variant = VariantExtractor.Extract(variant, matchedAlias);
+		row.Variant = variant;
+	}
+
+	/// <summary>
+	/// Puts every product in the chosen place, or back in its usual one.
+	/// </summary>
+	private void MoveAll(string? place)
+	{
+		location = place ?? "";
+		foreach (var row in rows!.Where(r => r.Ingredient is not null))
+			row.Location = location.Length > 0 ? location : StockDefaults.DefaultLocation(row.Ingredient!.Category);
+	}
+
+	/// <summary>
+	/// Adds all recognized products in one call, then goes back to the stock.
+	/// </summary>
+	private async Task SaveAsync()
+	{
+		error = null;
+		var requests = Recognized
+			.Select(row => StockLineResolver.ToRequest(new StockLineDraft(row.PackageCount, row.Quantity!.Value, row.Unit, false), row.Ingredient!.Id, row.Location, row.Variant))
+			.ToList();
+
+		busy = true;
+		try
+		{
+			if (await StockApi.AddBatchAsync(HouseholdId, requests))
+				Navigation.NavigateTo($"households/{HouseholdId}");
+			else
+				error = "Certaines quantités ne conviennent pas à leur produit, vérifiez-les.";
+		}
+		finally
+		{
+			busy = false;
+		}
+	}
+}

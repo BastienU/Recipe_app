@@ -13,6 +13,7 @@ namespace RecipeApp.Api.Endpoints;
 public static class StockEndpoints
 {
 	private const decimal MaxQuantity = 1_000_000;
+	private const int MaxBatchItems = 100;
 
 	/// <summary>
 	/// Maps the stock routes of a household, restricted to its members.
@@ -24,6 +25,7 @@ public static class StockEndpoints
 			.AddEndpointFilter<HouseholdMemberFilter>();
 		group.MapGet("/", GetStock);
 		group.MapPost("/", AddItem);
+		group.MapPost("/batch", AddItems);
 		group.MapPut("/{itemId:int}", UpdateItem);
 		group.MapDelete("/{itemId:int}", DeleteItem);
 		group.MapPost("/consume", Consume);
@@ -79,6 +81,55 @@ public static class StockEndpoints
 
 		var dto = ToDto(item, IngredientCatalog.NormalizeCulture(culture));
 		return Results.Created($"/api/households/{householdId}/stock/{item.Id}", dto);
+	}
+
+	/// <summary>
+	/// Adds several batches at once (quick entry). Nothing is added when one of them is invalid;
+	/// errors are keyed by position ("2.Unit").
+	/// </summary>
+	private static async Task<IResult> AddItems(int householdId, AddStockItemsRequest request, string? culture, AppDbContext db)
+	{
+		var requests = request.Items ?? [];
+		if (requests.Count == 0 || requests.Count > MaxBatchItems)
+			return Results.ValidationProblem(new Dictionary<string, string[]> { ["Items"] = [$"Send 1 to {MaxBatchItems} items."] });
+
+		var ids = requests.Select(r => r.IngredientId).Distinct().ToList();
+		var ingredients = await db.Ingredients
+			.Include(i => i.Translations)
+			.Where(i => ids.Contains(i.Id))
+			.ToDictionaryAsync(i => i.Id);
+
+		var errors = new Dictionary<string, string[]>();
+		var items = new List<StockItem>();
+		for (var index = 0; index < requests.Count; index++)
+		{
+			var item = requests[index];
+			var (itemErrors, ingredient, quantity, packageSize, location) = Validate(item, ingredients.GetValueOrDefault(item.IngredientId));
+			foreach (var (field, messages) in itemErrors)
+				errors[$"{index}.{field}"] = messages;
+			if (itemErrors.Count > 0)
+				continue;
+
+			items.Add(new StockItem
+			{
+				HouseholdId = householdId,
+				IngredientId = ingredient!.Id,
+				Ingredient = ingredient,
+				Quantity = quantity,
+				PackageSize = packageSize,
+				ExpiryDate = item.ExpiryDate,
+				Location = location,
+				Variant = VariantExtractor.Clean(item.Variant)
+			});
+		}
+		if (errors.Count > 0)
+			return Results.ValidationProblem(errors);
+
+		db.StockItems.AddRange(items);
+		await db.SaveChangesAsync();
+
+		var language = IngredientCatalog.NormalizeCulture(culture);
+		return Results.Ok(items.Select(item => ToDto(item, language)).ToList());
 	}
 
 	/// <summary>
@@ -152,10 +203,19 @@ public static class StockEndpoints
 	private static async Task<(Dictionary<string, string[]> Errors, Ingredient? Ingredient, decimal Quantity, decimal? PackageSize, StorageLocation Location)> ValidateAsync(
 		SaveStockItemRequest request, AppDbContext db)
 	{
-		var errors = new Dictionary<string, string[]>();
 		var ingredient = await db.Ingredients
 			.Include(i => i.Translations)
 			.FirstOrDefaultAsync(i => i.Id == request.IngredientId);
+		return Validate(request, ingredient);
+	}
+
+	/// <summary>
+	/// Checks the request against its already loaded ingredient (null when unknown) and converts the amounts.
+	/// </summary>
+	private static (Dictionary<string, string[]> Errors, Ingredient? Ingredient, decimal Quantity, decimal? PackageSize, StorageLocation Location) Validate(
+		SaveStockItemRequest request, Ingredient? ingredient)
+	{
+		var errors = new Dictionary<string, string[]>();
 		if (ingredient is null)
 			errors["IngredientId"] = ["Unknown ingredient."];
 

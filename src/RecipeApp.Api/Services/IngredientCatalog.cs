@@ -14,6 +14,9 @@ public class IngredientCatalog(IServiceScopeFactory scopes)
 {
 	public static readonly string[] Cultures = ["fr", "en"];
 	private const double MinScore = 0.6;
+	private const double MatchScore = 0.8;
+	private const double WordPenalty = 0.95;
+	private const int MaxAlternatives = 4;
 
 	private record Entry(IngredientDto Ingredient, string NormalizedText, string? Alias);
 	private record Snapshot(Dictionary<string, List<IngredientDto>> Ingredients, Dictionary<string, List<Entry>> Entries);
@@ -58,6 +61,31 @@ public class IngredientCatalog(IServiceScopeFactory scopes)
 			.Take(max)
 			.Select(match => new IngredientSuggestionDto(match.entry.Ingredient, Math.Round(match.score, 2), match.entry.Alias))
 			.ToList();
+	}
+
+	/// <summary>
+	/// Finds the ingredient a quick entry name stands for: the whole name first, then each of its words
+	/// ("yaourt nature bio" -> "Yaourt"), slightly less trusted. Best is null when nothing is close enough.
+	/// </summary>
+	public async Task<IngredientMatchDto> MatchAsync(string name, string culture)
+	{
+		var candidates = await SearchAsync(name, culture, MaxAlternatives + 1);
+		if (candidates.FirstOrDefault()?.Score is not >= MatchScore)
+			foreach (var word in name.Split([' ', '\'', '-'], StringSplitOptions.RemoveEmptyEntries).Where(w => TextNormalizer.Normalize(w).Length >= 3))
+				candidates.AddRange((await SearchAsync(word, culture, 3)).Select(s => s with { Score = Math.Round(s.Score * WordPenalty, 2) }));
+
+		var ranked = candidates
+			.OrderByDescending(s => s.Score)
+			.ThenBy(s => s.Ingredient.Name.Length)
+			.DistinctBy(s => s.Ingredient.Id)
+			.ToList();
+		var best = ranked.FirstOrDefault(s => s.Score >= MatchScore);
+		var alternatives = ranked
+			.Where(s => s != best)
+			.Take(MaxAlternatives)
+			.Select(s => s.Ingredient)
+			.ToList();
+		return new IngredientMatchDto(name, best?.Ingredient, best?.MatchedAlias, alternatives);
 	}
 
 	/// <summary>

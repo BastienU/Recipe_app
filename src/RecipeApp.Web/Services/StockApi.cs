@@ -27,6 +27,18 @@ public class StockApi(HttpClient http)
 	}
 
 	/// <summary>
+	/// Adds several batches at once; false when the API refused them.
+	/// </summary>
+	public async Task<bool> AddBatchAsync(int householdId, List<SaveStockItemRequest> items)
+	{
+		var response = await http.PostAsJsonAsync($"api/households/{householdId}/stock/batch?culture={AppCulture.Current}", new AddStockItemsRequest(items));
+		if (response.StatusCode == System.Net.HttpStatusCode.BadRequest)
+			return false;
+		response.EnsureSuccessStatusCode();
+		return true;
+	}
+
+	/// <summary>
 	/// Updates a batch.
 	/// </summary>
 	public async Task<SaveStockOutcome> UpdateAsync(int householdId, int itemId, SaveStockItemRequest request)

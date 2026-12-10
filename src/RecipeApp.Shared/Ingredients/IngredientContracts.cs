@@ -9,3 +9,9 @@ public record IngredientSuggestionDto(IngredientDto Ingredient, double Score, st
 
 // ParentId: the more general ingredient this one can replace in a recipe ("Pâtes" for "Spaghetti")
 public record CreateIngredientRequest(string Name, string Category, string BaseUnit, string Culture, int? ParentId);
+
+// Names read from a quick entry list, to be matched against the reference in one call
+public record MatchIngredientsRequest(List<string> Names, string Culture);
+
+// Best: the ingredient taken by default, null when nothing is close enough; Alternatives: other likely ones to choose from
+public record IngredientMatchDto(string Name, IngredientDto? Best, string? MatchedAlias, List<IngredientDto> Alternatives);

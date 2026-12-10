@@ -51,6 +51,7 @@ else
 			@if (adding is null)
 			{
 				<IngredientPicker OnSelected="ingredient => { adding = ingredient; addError = null; }" />
+				<a class="btn btn-sm btn-outline-secondary mt-2" href="households/@HouseholdId/stock/quick">⚡ Saisie rapide de plusieurs produits</a>
 			}
 			else
 			{

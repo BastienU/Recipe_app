@@ -5,6 +5,7 @@ using RecipeApp.Api.Services;
 using RecipeApp.Domain.Entities;
 using RecipeApp.Domain.Enums;
 using RecipeApp.Shared.Ingredients;
+using RecipeApp.Shared.Stock;
 using RecipeApp.Shared.Text;
 
 namespace RecipeApp.Api.Endpoints;
@@ -23,6 +24,7 @@ public static class IngredientEndpoints
 		group.MapGet("/", GetAll);
 		group.MapGet("/search", Search);
 		group.MapPost("/", Create);
+		group.MapPost("/match", Match);
 	}
 
 	/// <summary>
@@ -41,6 +43,22 @@ public static class IngredientEndpoints
 		if (string.IsNullOrWhiteSpace(query))
 			return Results.Ok(new List<IngredientSuggestionDto>());
 		return Results.Ok(await catalog.SearchAsync(query, IngredientCatalog.NormalizeCulture(culture), MaxSuggestions));
+	}
+
+	/// <summary>
+	/// Matches every name of a quick entry list against the reference, in the same order.
+	/// </summary>
+	private static async Task<IResult> Match(MatchIngredientsRequest request, IngredientCatalog catalog)
+	{
+		var names = request.Names ?? [];
+		if (names.Count > StockLineParser.MaxLines || names.Any(n => string.IsNullOrWhiteSpace(n) || n.Length > StockLineParser.MaxNameLength))
+			return Results.ValidationProblem(new Dictionary<string, string[]> { ["Names"] = [$"Up to {StockLineParser.MaxLines} names of 1 to {StockLineParser.MaxNameLength} characters."] });
+
+		var culture = IngredientCatalog.NormalizeCulture(request.Culture);
+		var matches = new List<IngredientMatchDto>();
+		foreach (var name in names)
+			matches.Add(await catalog.MatchAsync(name.Trim(), culture));
+		return Results.Ok(matches);
 	}
 
 	/// <summary>

@@ -437,3 +437,24 @@ code {
 .quantity-small {
 	width: 4.5rem;
 }
+
+/* Quick stock entry */
+.quick-text {
+	max-width: 600px;
+}
+
+.quick-row-missing {
+	background: var(--crumb);
+}
+
+.count-input {
+	width: 5rem;
+}
+
+.variant-input {
+	width: 9rem;
+}
+
+.guessed {
+	color: #8a5a00;
+}

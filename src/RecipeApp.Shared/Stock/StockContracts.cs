@@ -11,3 +11,6 @@ public record StockItemDto(int Id, IngredientDto Ingredient, decimal Quantity, d
 // Without PackageSize: Quantity is the amount in Unit ("300 g").
 // With PackageSize: Quantity is the number of packages, each of PackageSize in Unit ("3 × 100 g").
 public record SaveStockItemRequest(int IngredientId, decimal Quantity, InputUnit Unit, decimal? PackageSize, DateOnly? ExpiryDate, string Location, string? Variant = null);
+
+// Several batches added together (quick entry); all are refused if one is invalid
+public record AddStockItemsRequest(List<SaveStockItemRequest> Items);
