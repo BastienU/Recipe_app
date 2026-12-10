@@ -22,6 +22,6 @@ Site qui propose des repas à partir de ce qu'il y a réellement dans le frigo, 
 
 ## Hébergement
 
-- API : Render (offre gratuite, image Docker)
-- Front : Render, site statique
+- API : Render (offre gratuite, image Docker), maintenue éveillée par une tâche cron-job.org qui appelle `/health` toutes les 10 minutes (une seule instance 24 h/24 reste sous les 750 h gratuites par mois)
+- Front : GitHub Pages (workflow `deploy-web.yml`)
 - Base de données : Neon (PostgreSQL, offre gratuite)
