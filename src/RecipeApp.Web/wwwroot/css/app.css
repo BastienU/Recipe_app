@@ -30,6 +30,11 @@ html, body {
 	line-height: 1.55;
 }
 
+/* A row too wide must never widen the page on a phone (clip keeps the sticky header working) */
+body {
+	overflow-x: clip;
+}
+
 .page-width {
 	max-width: 1100px;
 	margin: 0 auto;
@@ -232,6 +237,27 @@ a {
 	color: var(--ink-soft);
 	white-space: nowrap;
 	font-variant-numeric: tabular-nums;
+}
+
+/* Stock rows: on a narrow screen the quantity and buttons go under the name instead of pushing the page wider */
+.stock-row {
+	flex-wrap: wrap;
+	align-items: center;
+	row-gap: 0.35rem;
+}
+
+.stock-name {
+	flex: 1 1 10rem;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.stock-actions {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	margin-left: auto;
+	white-space: nowrap;
 }
 
 /* Places of the stock */

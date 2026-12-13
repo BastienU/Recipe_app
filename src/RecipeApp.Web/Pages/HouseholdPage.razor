@@ -83,8 +83,8 @@ else
 					}
 					else
 					{
-						<div class="item-row align-items-center">
-							<span>
+						<div class="item-row stock-row">
+							<span class="stock-name">
 								@DisplayName(item)
 								@if (item.Variant is not null)
 								{
@@ -95,7 +95,7 @@ else
 									<span class="badge ms-1 @ExpiryClass(item.ExpiryDate.Value)">@ExpiryLabel(item.ExpiryDate.Value)</span>
 								}
 							</span>
-							<span class="d-flex align-items-center gap-2 text-nowrap">
+							<span class="stock-actions">
 								<span class="quantity">@UnitConverter.FormatStock(item.Quantity, item.PackageSize, item.Ingredient.BaseUnit, AppCulture.Current)</span>
 								<button class="btn btn-sm btn-outline-secondary" title="Modifier" @onclick="() => StartEdit(item.Id)">✏️</button>
 								<button class="btn btn-sm btn-outline-danger" title="Retirer du stock" @onclick="() => DeleteAsync(item.Id)">🗑</button>
