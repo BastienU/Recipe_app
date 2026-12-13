@@ -96,4 +96,15 @@ public class UnitConverterTests
 	{
 		return unitWeight == 0 ? null : unitWeight;
 	}
+
+	[Theory]
+	[InlineData("2.00", "2")]
+	[InlineData("1.50", "1.5")]
+	[InlineData("500.000", "500")]
+	public void Trim_DropsTrailingZeros(string value, string expected)
+	{
+		var trimmed = UnitConverter.Trim(decimal.Parse(value, System.Globalization.CultureInfo.InvariantCulture));
+
+		Assert.Equal(expected, trimmed.ToString(System.Globalization.CultureInfo.InvariantCulture));
+	}
 }

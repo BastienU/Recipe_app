@@ -69,7 +69,7 @@ else
 		{
 			<div class="d-flex gap-2 flex-wrap align-items-center mb-2">
 				<span class="ingredient-name">@line.Ingredient.Name</span>
-				<input type="number" class="form-control quantity-input" min="0" step="any" placeholder="au goût" @bind="line.Quantity" />
+				<input type="number" class="form-control quantity-input" min="0" step="@(line.Unit == InputUnit.Piece ? "1" : "any")" placeholder="au goût" @bind="line.Quantity" />
 				<select class="form-select w-auto" @bind="line.Unit">
 					@foreach (var unit in UnitConverter.AllowedRecipeUnits(line.Ingredient.BaseUnit, line.Ingredient.UnitWeightGrams))
 					{
@@ -246,7 +246,7 @@ else
 			decimal? quantity = ingredient.DisplayUnit is null
 				? null
 				: Math.Round(UnitConverter.FromBase(ingredient.Quantity, unit, ingredient.Ingredient.BaseUnit, ingredient.Ingredient.UnitWeightGrams), 2);
-			return new IngredientLine { Ingredient = ingredient.Ingredient, Quantity = quantity, Unit = unit, IsOptional = ingredient.IsOptional };
+			return new IngredientLine { Ingredient = ingredient.Ingredient, Quantity = quantity is decimal value ? UnitConverter.Trim(value) : null, Unit = unit, IsOptional = ingredient.IsOptional };
 		}
 	}
 

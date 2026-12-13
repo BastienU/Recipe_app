@@ -98,7 +98,7 @@ else
 						}
 						<div>
 							<label class="form-label small mb-0">@(row.PackageCount is null ? "Quantité" : "de")</label>
-							<input type="number" class="form-control quantity-input" min="0" step="any" @bind="row.Quantity" @bind:after="() => row.Guessed = false" />
+							<input type="number" class="form-control quantity-input" min="0" step="@(row.Unit == InputUnit.Piece ? "1" : "any")" @bind="row.Quantity" @bind:after="() => row.Guessed = false" />
 						</div>
 						<div>
 							<label class="form-label small mb-0">Unité</label>

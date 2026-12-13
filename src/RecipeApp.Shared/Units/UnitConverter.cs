@@ -111,6 +111,15 @@ public static class UnitConverter
 	}
 
 	/// <summary>
+	/// Drops the zeros the database adds after the decimal point, so an input shows "2" and not "2.00"
+	/// (a real fraction such as 1.5 is kept).
+	/// </summary>
+	public static decimal Trim(decimal value)
+	{
+		return value / 1.0000000000000000000000000000m;
+	}
+
+	/// <summary>
 	/// Formats a quantity stored in base unit: "250 g", "1,5 kg", "75 ml", "2 L", "6".
 	/// </summary>
 	public static string Format(decimal quantity, string baseUnit, string culture)

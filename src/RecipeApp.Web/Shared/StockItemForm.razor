@@ -10,7 +10,7 @@
 	{
 		<div>
 			<label class="form-label small mb-0">Nombre</label>
-			<input type="number" class="form-control quantity-input" min="0" step="any" @bind="packageCount" />
+			<input type="number" class="form-control quantity-input" min="0" step="1" @bind="packageCount" />
 		</div>
 		<div>
 			<label class="form-label small mb-0">@(IsDrink ? "Contenance d'une bouteille" : "Contenance d'un pot")</label>
@@ -21,7 +21,7 @@
 	{
 		<div>
 			<label class="form-label small mb-0">Quantité</label>
-			<input type="number" class="form-control quantity-input" min="0" step="any" @bind="quantity" />
+			<input type="number" class="form-control quantity-input" min="0" step="@(unit == InputUnit.Piece ? "1" : "any")" @bind="quantity" />
 		</div>
 	}
 	<div>
@@ -106,10 +106,10 @@
 
 		allowedUnits = UnitConverter.AllowedUnits(Ingredient.BaseUnit, Ingredient.UnitWeightGrams);
 		unit = UnitConverter.DefaultUnit(Ingredient.BaseUnit);
-		quantity = Item?.Quantity ?? (Ingredient.BaseUnit == "Piece" ? 1 : null);
+		quantity = Item is null ? (Ingredient.BaseUnit == "Piece" ? 1 : null) : UnitConverter.Trim(Item.Quantity);
 		byPackage = Item?.PackageSize is not null;
-		packageSize = Item?.PackageSize;
-		packageCount = Item?.PackageSize is > 0 ? Math.Round(Item.Quantity / Item.PackageSize.Value, 2) : 1;
+		packageSize = Item?.PackageSize is decimal size ? UnitConverter.Trim(size) : null;
+		packageCount = Item?.PackageSize is > 0 ? UnitConverter.Trim(Math.Round(Item.Quantity / Item.PackageSize.Value, 2)) : 1;
 		expiryDate = Item?.ExpiryDate;
 		variant = Item?.Variant;
 		location = Item?.Location ?? StockDefaults.DefaultLocation(Ingredient.Category);

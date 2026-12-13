@@ -2,6 +2,7 @@
 @attribute [Authorize]
 @using RecipeApp.Shared.Recipes
 @using RecipeApp.Shared.Stock
+@using RecipeApp.Shared.Units
 @inject RecipeApi RecipeApi
 @inject StockApi StockApi
 @inject ShoppingApi ShoppingApi
@@ -131,7 +132,7 @@ else
 										@item.Line.Ingredient.Name
 										<small class="text-muted">(en stock : @FormatBase(item.Line.InStock, item.Line.Ingredient.BaseUnit))</small>
 									</label>
-									<input type="number" class="form-control form-control-sm quantity-input" min="0" step="any" @bind="item.Quantity" disabled="@(!item.Selected)" />
+									<input type="number" class="form-control form-control-sm quantity-input" min="0" step="@(item.Line.Ingredient.BaseUnit == "Piece" ? "1" : "any")" @bind="item.Quantity" disabled="@(!item.Selected)" />
 									<span class="text-muted small">@BaseUnitLabel(item.Line.Ingredient.BaseUnit)</span>
 								</div>
 							}
@@ -253,7 +254,7 @@ else
 		{
 			Line = line,
 			Selected = line.InStock > 0 && !line.IsOptional && !line.ToTaste,
-			Quantity = line.ToTaste ? null : line.InStock > 0 ? Math.Min(line.Needed, line.InStock) : line.Needed
+			Quantity = line.ToTaste ? null : UnitConverter.Trim(line.InStock > 0 ? Math.Min(line.Needed, line.InStock) : line.Needed)
 		}).ToList();
 	}
 
