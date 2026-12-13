@@ -3,8 +3,8 @@ using RecipeApp.Shared.Units;
 
 namespace RecipeApp.Shared.Recipes;
 
-// Difficulty: 1 easy, 2 medium, 3 hard; IsShipped: recipe provided with the app; Utensils: enum names ("Oven")
-public record RecipeSummaryDto(int Id, string Title, int Servings, int PrepTimeMinutes, int CookTimeMinutes, int Difficulty, int IngredientCount, bool IsMine, bool IsShipped, List<string> Utensils);
+// Difficulty: 1 easy, 2 medium, 3 hard; Course: "Starter", "Main" or "Dessert"; IsShipped: recipe provided with the app; Utensils: enum names ("Oven")
+public record RecipeSummaryDto(int Id, string Title, int Servings, int PrepTimeMinutes, int CookTimeMinutes, int Difficulty, string Course, int IngredientCount, bool IsMine, bool IsShipped, List<string> Utensils);
 
 // Quantity is in the ingredient's base unit, 0 meaning "to taste"; DisplayUnit is the unit chosen by the author
 public record RecipeIngredientDto(IngredientDto Ingredient, decimal Quantity, InputUnit? DisplayUnit, bool IsOptional);
@@ -18,6 +18,7 @@ public record RecipeDetailsDto(
 	int PrepTimeMinutes,
 	int CookTimeMinutes,
 	int Difficulty,
+	string Course,
 	bool IsMine,
 	bool IsShipped,
 	List<string> Utensils,
@@ -37,4 +38,5 @@ public record SaveRecipeRequest(
 	int Difficulty,
 	List<SaveRecipeIngredient> Ingredients,
 	List<string> Steps,
-	List<string>? Utensils);
+	List<string>? Utensils,
+	string? Course = null);

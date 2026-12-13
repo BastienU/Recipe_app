@@ -41,6 +41,9 @@ public static class RecipeWriter
 			errors["Times"] = [$"Times must be between 0 and {MaxMinutes} minutes."];
 		if (!Enum.IsDefined((Difficulty)request.Difficulty))
 			errors["Difficulty"] = ["Difficulty must be 1, 2 or 3."];
+		var course = recipe.Course;
+		if (request.Course is not null && !(Enum.TryParse(request.Course, out course) && Enum.IsDefined(course)))
+			errors["Course"] = ["Course must be Starter, Main or Dessert."];
 		if (steps.Count == 0 || steps.Count > MaxSteps || steps.Any(s => s.Length > MaxStepLength))
 			errors["Steps"] = [$"A recipe needs 1 to {MaxSteps} steps of at most {MaxStepLength} characters."];
 		if (requestedIngredients.Count == 0)
@@ -102,6 +105,7 @@ public static class RecipeWriter
 		recipe.PrepTimeMinutes = request.PrepTimeMinutes;
 		recipe.CookTimeMinutes = request.CookTimeMinutes;
 		recipe.Difficulty = (Difficulty)request.Difficulty;
+		recipe.Course = course;
 		ReplaceIngredients(recipe, recipeIngredients);
 		ReplaceSteps(recipe, steps);
 		ReplaceUtensils(recipe, utensils.Distinct().ToList());

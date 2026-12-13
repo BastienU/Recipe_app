@@ -4,6 +4,7 @@ using RecipeApp.Api.Auth;
 using RecipeApp.Api.Data;
 using RecipeApp.Api.Filters;
 using RecipeApp.Api.Services;
+using RecipeApp.Domain.Enums;
 using RecipeApp.Shared.Recipes;
 using RecipeApp.Shared.Suggestions;
 
@@ -25,7 +26,7 @@ public static class SuggestionEndpoints
 	}
 
 	/// <summary>
-	/// Returns the recipes the household can cook with its stock and utensils, best first.
+	/// Returns the recipes the household can cook with its stock and utensils, best first, optionally of one course.
 	/// The client sends its own date (today), so that "expires soon" follows the user's time zone.
 	/// </summary>
 	private static async Task<IResult> GetSuggestions(
@@ -34,6 +35,7 @@ public static class SuggestionEndpoints
 		int? maxCookMinutes,
 		int? maxTotalMinutes,
 		int? maxDifficulty,
+		string? course,
 		int? servings,
 		int? maxMissing,
 		DateOnly? today,
@@ -58,8 +60,10 @@ public static class SuggestionEndpoints
 			.ToListAsync())
 			.Select(u => u.ToString())
 			.ToList();
-		var recipes = await db.Recipes
-			.AsNoTracking()
+		var recipeQuery = db.Recipes.AsNoTracking();
+		if (Enum.TryParse<Course>(course, true, out var wanted))
+			recipeQuery = recipeQuery.Where(r => r.Course == wanted);
+		var recipes = await recipeQuery
 			.Include(r => r.Ingredients)
 			.Include(r => r.Utensils)
 			.AsSplitQuery()
@@ -97,6 +101,7 @@ public static class SuggestionEndpoints
 				recipe.PrepTimeMinutes,
 				recipe.CookTimeMinutes,
 				(int)recipe.Difficulty,
+				recipe.Course.ToString(),
 				recipe.Ingredients.Count,
 				recipe.AuthorId == userId,
 				recipe.Code is not null,

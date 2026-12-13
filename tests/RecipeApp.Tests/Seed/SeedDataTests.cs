@@ -60,6 +60,7 @@ public class SeedDataTests
 		{
 			var code = recipe.GetProperty("code").GetString();
 			Assert.InRange(recipe.GetProperty("difficulty").GetInt32(), 1, 3);
+			Assert.True(recipe.TryGetProperty("course", out var course) && Enum.TryParse<Course>(course.GetString(), out _), $"{code}: course must be Starter, Main or Dessert");
 			Assert.InRange(recipe.GetProperty("servings").GetInt32(), 1, 50);
 			Assert.NotEmpty(recipe.GetProperty("steps").EnumerateArray());
 			Assert.NotEmpty(recipe.GetProperty("ingredients").EnumerateArray());

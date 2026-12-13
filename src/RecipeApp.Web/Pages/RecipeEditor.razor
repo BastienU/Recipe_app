@@ -45,6 +45,15 @@ else
 				<input type="number" class="form-control quantity-input" min="0" @bind="cookTime" />
 			</div>
 			<div>
+				<label class="form-label">Type de plat</label>
+				<select class="form-select" @bind="course">
+					@foreach (var (value, label) in RecipeFormat.Courses)
+					{
+						<option value="@value">@label</option>
+					}
+				</select>
+			</div>
+			<div>
 				<label class="form-label">Difficulté</label>
 				<select class="form-select" @bind="difficulty">
 					@foreach (var (value, label) in RecipeFormat.Difficulties)
@@ -127,6 +136,7 @@ else
 	private int prepTime = 15;
 	private int cookTime;
 	private int difficulty = 1;
+	private string course = "Main";
 	private List<IngredientLine> ingredients = [];
 	private List<StepLine> steps = [new()];
 	private HashSet<string> utensils = ["Hob"];
@@ -158,6 +168,7 @@ else
 		prepTime = recipe.PrepTimeMinutes;
 		cookTime = recipe.CookTimeMinutes;
 		difficulty = recipe.Difficulty;
+		course = recipe.Course;
 		ingredients = recipe.Ingredients.Select(IngredientLine.From).ToList();
 		steps = recipe.Steps.Select(text => new StepLine { Text = text }).ToList();
 		utensils = recipe.Utensils.ToHashSet();
@@ -208,7 +219,8 @@ else
 			difficulty,
 			ingredients.Select(line => new SaveRecipeIngredient(line.Ingredient.Id, line.Quantity, line.Quantity is null or 0 ? null : line.Unit, line.IsOptional)).ToList(),
 			stepTexts,
-			utensils.ToList());
+			utensils.ToList(),
+			course);
 
 		busy = true;
 		var outcome = await RecipeApi.SaveAsync(RecipeId, request);

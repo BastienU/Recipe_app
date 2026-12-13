@@ -1,6 +1,6 @@
 namespace RecipeApp.Web.Services;
 
-public record SuggestionFilterValues(int? Servings, string MaxTotal, string MaxPrep, string MaxCook, string MaxDifficulty, int MaxMissing);
+public record SuggestionFilterValues(int? Servings, string MaxTotal, string MaxPrep, string MaxCook, string MaxDifficulty, int MaxMissing, string Course);
 
 /// <summary>
 /// Remembers the filters of the suggestions page for each household while the app is open,

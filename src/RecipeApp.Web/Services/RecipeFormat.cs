@@ -6,11 +6,26 @@ using RecipeApp.Shared.Units;
 namespace RecipeApp.Web.Services;
 
 /// <summary>
-/// French texts shown for recipes: difficulty, durations, quantities.
+/// French texts shown for recipes: course, difficulty, durations, quantities.
 /// </summary>
 public static class RecipeFormat
 {
 	private static readonly CultureInfo French = CultureInfo.GetCultureInfo("fr-FR");
+
+	public static readonly IReadOnlyList<(string Value, string Label)> Courses =
+	[
+		("Starter", "Entrée"),
+		("Main", "Plat"),
+		("Dessert", "Dessert")
+	];
+
+	/// <summary>
+	/// "Entrée", "Plat" or "Dessert".
+	/// </summary>
+	public static string Course(string course)
+	{
+		return Courses.FirstOrDefault(c => c.Value == course).Label ?? "";
+	}
 
 	public static readonly IReadOnlyList<(int Value, string Label)> Difficulties =
 	[

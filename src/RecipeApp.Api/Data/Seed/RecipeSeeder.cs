@@ -21,7 +21,8 @@ public record RecipeSeedEntry(
 	int Difficulty,
 	List<string> Utensils,
 	List<RecipeSeedIngredient> Ingredients,
-	List<string> Steps);
+	List<string> Steps,
+	string? Course = null);
 
 public class RecipeSeeder(AppDbContext db, ILogger<RecipeSeeder> logger)
 {
@@ -75,7 +76,8 @@ public class RecipeSeeder(AppDbContext db, ILogger<RecipeSeeder> logger)
 				entry.Difficulty,
 				entry.Ingredients.Select(i => new SaveRecipeIngredient(ingredientIds[i.Code], i.Quantity, i.Unit, i.Optional)).ToList(),
 				entry.Steps,
-				entry.Utensils);
+				entry.Utensils,
+				entry.Course);
 			var errors = await RecipeWriter.ApplyAsync(recipe, request, db);
 			if (errors.Count > 0)
 			{

@@ -11,8 +11,15 @@
 	<a class="btn btn-primary" href="recipes/new">+ Nouvelle recette</a>
 </div>
 
-<input class="form-control mb-3 ingredient-search" placeholder="Rechercher une recette…"
+<input class="form-control mb-2 ingredient-search" placeholder="Rechercher une recette…"
 	   @bind="search" @bind:event="oninput" @bind:after="OnSearchChanged" />
+<div class="d-flex gap-2 flex-wrap mb-3">
+	<button class="btn btn-sm @(course == "" ? "btn-primary" : "btn-outline-secondary")" @onclick="() => FilterAsync(string.Empty)">Toutes</button>
+	@foreach (var (value, label) in RecipeFormat.Courses)
+	{
+		<button class="btn btn-sm @(course == value ? "btn-primary" : "btn-outline-secondary")" @onclick="() => FilterAsync(value)">@label</button>
+	}
+</div>
 
 @if (recipes is null)
 {
@@ -36,6 +43,7 @@ else
 					}
 				</div>
 				<div class="meta">
+					<span>🍽️ @RecipeFormat.Course(recipe.Course)</span>
 					<span>⏱ @RecipeFormat.Duration(recipe.PrepTimeMinutes + recipe.CookTimeMinutes)</span>
 					<span>👩‍🍳 @RecipeFormat.Difficulty(recipe.Difficulty)</span>
 					<span>👥 @recipe.Servings pers.</span>
@@ -48,6 +56,7 @@ else
 @code {
 	private List<RecipeSummaryDto>? recipes;
 	private string search = "";
+	private string course = "";
 	private CancellationTokenSource? searchCancellation;
 
 	/// <summary>
@@ -69,11 +78,22 @@ else
 		try
 		{
 			await Task.Delay(300, token);
-			recipes = await RecipeApi.GetAllAsync(search, token);
+			recipes = await RecipeApi.GetAllAsync(search, course, token);
 		}
 		catch (OperationCanceledException)
 		{
 		}
+	}
+
+	/// <summary>
+	/// Shows only the starters, main dishes or desserts ("" for all), keeping the searched text.
+	/// </summary>
+	private async Task FilterAsync(string value)
+	{
+		course = value;
+		searchCancellation?.Cancel();
+		recipes = null;
+		recipes = await RecipeApi.GetAllAsync(search, course);
 	}
 
 	public void Dispose()

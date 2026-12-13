@@ -20,6 +20,7 @@ public class Recipe
 	public int PrepTimeMinutes { get; set; }
 	public int CookTimeMinutes { get; set; }
 	public Difficulty Difficulty { get; set; }
+	public Course Course { get; set; } = Course.Main;
 
 	// Null for shipped recipes, and if the author deleted their account: the recipe stays available
 	public int? AuthorId { get; set; }

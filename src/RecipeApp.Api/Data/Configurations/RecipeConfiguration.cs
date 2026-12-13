@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using RecipeApp.Domain.Entities;
+using RecipeApp.Domain.Enums;
 
 namespace RecipeApp.Api.Data.Configurations;
 
@@ -13,6 +14,8 @@ public class RecipeConfiguration : IEntityTypeConfiguration<Recipe>
 		builder.Property(r => r.Title).HasMaxLength(150);
 		builder.Property(r => r.Description).HasMaxLength(2000);
 		builder.Property(r => r.Language).HasMaxLength(5);
+		// Recipes written before courses existed become main dishes
+		builder.Property(r => r.Course).HasConversion<string>().HasMaxLength(20).HasDefaultValue(Course.Main);
 		builder.ToTable(t =>
 		{
 			t.HasCheckConstraint("CK_Recipes_Servings", "\"Servings\" > 0");

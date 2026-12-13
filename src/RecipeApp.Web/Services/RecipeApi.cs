@@ -9,11 +9,16 @@ public record SaveRecipeOutcome(RecipeDetailsDto? Recipe, string? Error);
 public class RecipeApi(HttpClient http)
 {
 	/// <summary>
-	/// Lists the recipes, optionally filtered on the title.
+	/// Lists the recipes, optionally filtered on the title and on the course ("Starter", "Main", "Dessert").
 	/// </summary>
-	public async Task<List<RecipeSummaryDto>> GetAllAsync(string? search = null, CancellationToken cancellationToken = default)
+	public async Task<List<RecipeSummaryDto>> GetAllAsync(string? search = null, string? course = null, CancellationToken cancellationToken = default)
 	{
-		var url = string.IsNullOrWhiteSpace(search) ? "api/recipes" : $"api/recipes?search={Uri.EscapeDataString(search)}";
+		var parameters = new List<string>();
+		if (!string.IsNullOrWhiteSpace(search))
+			parameters.Add($"search={Uri.EscapeDataString(search)}");
+		if (!string.IsNullOrEmpty(course))
+			parameters.Add($"course={course}");
+		var url = parameters.Count == 0 ? "api/recipes" : $"api/recipes?{string.Join('&', parameters)}";
 		return await http.GetFromJsonAsync<List<RecipeSummaryDto>>(url, cancellationToken) ?? [];
 	}
 

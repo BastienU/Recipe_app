@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using RecipeApp.Api.Auth;
 using RecipeApp.Api.Data;
 using RecipeApp.Api.Services;
+using RecipeApp.Domain.Enums;
 using RecipeApp.Domain.Entities;
 using RecipeApp.Shared.Recipes;
 using RecipeApp.Shared.Units;
@@ -25,12 +26,14 @@ public static class RecipeEndpoints
 	}
 
 	/// <summary>
-	/// Lists the recipes, optionally those whose title contains the searched text.
+	/// Lists the recipes, optionally those whose title contains the searched text and of one course.
 	/// </summary>
-	private static async Task<IResult> GetRecipes(string? search, ClaimsPrincipal user, AppDbContext db)
+	private static async Task<IResult> GetRecipes(string? search, string? course, ClaimsPrincipal user, AppDbContext db)
 	{
 		var userId = user.GetUserId();
 		var query = db.Recipes.AsNoTracking();
+		if (Enum.TryParse<Course>(course, true, out var wanted))
+			query = query.Where(r => r.Course == wanted);
 		if (!string.IsNullOrWhiteSpace(search))
 			query = query.Where(r => EF.Functions.ILike(r.Title, $"%{search.Trim()}%"));
 
@@ -43,6 +46,7 @@ public static class RecipeEndpoints
 				r.PrepTimeMinutes,
 				r.CookTimeMinutes,
 				(int)r.Difficulty,
+				r.Course.ToString(),
 				r.Ingredients.Count,
 				r.AuthorId == userId,
 				r.Code != null,
@@ -153,6 +157,7 @@ public static class RecipeEndpoints
 			recipe.PrepTimeMinutes,
 			recipe.CookTimeMinutes,
 			(int)recipe.Difficulty,
+			recipe.Course.ToString(),
 			recipe.AuthorId == userId,
 			recipe.Code is not null,
 			recipe.Utensils.Select(u => u.Utensil.ToString()).OrderBy(u => u).ToList(),

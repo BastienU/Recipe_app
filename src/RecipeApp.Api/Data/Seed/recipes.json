@@ -7,6 +7,7 @@
   "prepTimeMinutes": 10,
   "cookTimeMinutes": 15,
   "difficulty": 1,
+  "course": "Main",
   "utensils": [
    "Hob"
   ],
@@ -54,6 +55,7 @@
   "prepTimeMinutes": 15,
   "cookTimeMinutes": 35,
   "difficulty": 1,
+  "course": "Main",
   "utensils": [
    "Hob",
    "Oven"
@@ -113,6 +115,7 @@
   "prepTimeMinutes": 15,
   "cookTimeMinutes": 40,
   "difficulty": 1,
+  "course": "Main",
   "utensils": [
    "Hob",
    "Oven"
@@ -171,6 +174,7 @@
   "prepTimeMinutes": 10,
   "cookTimeMinutes": 10,
   "difficulty": 1,
+  "course": "Main",
   "utensils": [
    "Hob"
   ],
@@ -219,6 +223,7 @@
   "prepTimeMinutes": 15,
   "cookTimeMinutes": 25,
   "difficulty": 1,
+  "course": "Main",
   "utensils": [
    "Hob"
   ],
@@ -279,6 +284,7 @@
   "prepTimeMinutes": 10,
   "cookTimeMinutes": 10,
   "difficulty": 1,
+  "course": "Main",
   "utensils": [
    "Multicooker"
   ],
@@ -334,6 +340,7 @@
   "prepTimeMinutes": 10,
   "cookTimeMinutes": 25,
   "difficulty": 2,
+  "course": "Main",
   "utensils": [
    "Hob"
   ],
@@ -407,6 +414,7 @@
   "prepTimeMinutes": 10,
   "cookTimeMinutes": 20,
   "difficulty": 1,
+  "course": "Main",
   "utensils": [
    "FoodProcessorCooker"
   ],
@@ -479,6 +487,7 @@
   "prepTimeMinutes": 30,
   "cookTimeMinutes": 180,
   "difficulty": 2,
+  "course": "Main",
   "utensils": [
    "Hob",
    "DutchOven"
@@ -563,6 +572,7 @@
   "prepTimeMinutes": 30,
   "cookTimeMinutes": 60,
   "difficulty": 2,
+  "course": "Main",
   "utensils": [
    "Hob",
    "PressureCooker"
@@ -646,6 +656,7 @@
   "prepTimeMinutes": 15,
   "cookTimeMinutes": 30,
   "difficulty": 1,
+  "course": "Starter",
   "utensils": [
    "Hob",
    "HandBlender"
@@ -709,6 +720,7 @@
   "prepTimeMinutes": 15,
   "cookTimeMinutes": 40,
   "difficulty": 1,
+  "course": "Main",
   "utensils": [
    "Hob"
   ],
@@ -786,6 +798,7 @@
   "prepTimeMinutes": 25,
   "cookTimeMinutes": 30,
   "difficulty": 2,
+  "course": "Main",
   "utensils": [
    "Hob",
    "Oven"
@@ -849,6 +862,7 @@
   "prepTimeMinutes": 10,
   "cookTimeMinutes": 30,
   "difficulty": 1,
+  "course": "Dessert",
   "utensils": [
    "Hob"
   ],
@@ -905,6 +919,7 @@
   "prepTimeMinutes": 10,
   "cookTimeMinutes": 35,
   "difficulty": 1,
+  "course": "Dessert",
   "utensils": [
    "Oven"
   ],
@@ -961,6 +976,7 @@
   "prepTimeMinutes": 20,
   "cookTimeMinutes": 5,
   "difficulty": 2,
+  "course": "Dessert",
   "utensils": [
    "Hob"
   ],
@@ -1003,6 +1019,7 @@
   "prepTimeMinutes": 25,
   "cookTimeMinutes": 45,
   "difficulty": 1,
+  "course": "Main",
   "utensils": [
    "Hob"
   ],
@@ -1069,6 +1086,7 @@
   "prepTimeMinutes": 10,
   "cookTimeMinutes": 25,
   "difficulty": 1,
+  "course": "Starter",
   "utensils": [
    "Hob"
   ],
@@ -1132,6 +1150,7 @@
   "prepTimeMinutes": 10,
   "cookTimeMinutes": 10,
   "difficulty": 1,
+  "course": "Main",
   "utensils": [
    "Oven"
   ],
@@ -1179,6 +1198,7 @@
   "prepTimeMinutes": 15,
   "cookTimeMinutes": 25,
   "difficulty": 1,
+  "course": "Main",
   "utensils": [
    "AirFryer"
   ],
@@ -1218,6 +1238,7 @@
   "prepTimeMinutes": 10,
   "cookTimeMinutes": 20,
   "difficulty": 1,
+  "course": "Main",
   "utensils": [
    "Oven"
   ],
@@ -1271,6 +1292,7 @@
   "prepTimeMinutes": 15,
   "cookTimeMinutes": 40,
   "difficulty": 1,
+  "course": "Main",
   "utensils": [
    "Hob"
   ],
@@ -1344,6 +1366,7 @@
   "prepTimeMinutes": 15,
   "cookTimeMinutes": 35,
   "difficulty": 1,
+  "course": "Starter",
   "utensils": [
    "Oven"
   ],
@@ -1400,6 +1423,7 @@
   "prepTimeMinutes": 15,
   "cookTimeMinutes": 45,
   "difficulty": 1,
+  "course": "Starter",
   "utensils": [
    "Oven"
   ],
@@ -1466,6 +1490,7 @@
   "prepTimeMinutes": 15,
   "cookTimeMinutes": 15,
   "difficulty": 1,
+  "course": "Main",
   "utensils": [
    "Hob"
   ],
@@ -1521,6 +1546,7 @@
   "prepTimeMinutes": 10,
   "cookTimeMinutes": 25,
   "difficulty": 1,
+  "course": "Starter",
   "utensils": [
    "FoodProcessorCooker"
   ],
@@ -1573,6 +1599,7 @@
   "prepTimeMinutes": 15,
   "cookTimeMinutes": 20,
   "difficulty": 1,
+  "course": "Main",
   "utensils": [
    "Multicooker"
   ],
@@ -1637,6 +1664,7 @@
   "prepTimeMinutes": 10,
   "cookTimeMinutes": 25,
   "difficulty": 1,
+  "course": "Main",
   "utensils": [
    "Hob"
   ],
@@ -1706,6 +1734,7 @@
   "prepTimeMinutes": 10,
   "cookTimeMinutes": 20,
   "difficulty": 1,
+  "course": "Dessert",
   "utensils": [
    "WaffleIron"
   ],
@@ -1761,6 +1790,7 @@
   "prepTimeMinutes": 15,
   "cookTimeMinutes": 25,
   "difficulty": 1,
+  "course": "Main",
   "utensils": [
    "Hob",
    "RacletteMachine"
@@ -1808,6 +1838,7 @@
   "prepTimeMinutes": 10,
   "cookTimeMinutes": 15,
   "difficulty": 1,
+  "course": "Main",
   "utensils": [
    "Oven"
   ],
@@ -1865,6 +1896,7 @@
   "prepTimeMinutes": 15,
   "cookTimeMinutes": 35,
   "difficulty": 1,
+  "course": "Dessert",
   "utensils": [
    "Oven"
   ],
@@ -1911,6 +1943,7 @@
   "prepTimeMinutes": 10,
   "cookTimeMinutes": 10,
   "difficulty": 1,
+  "course": "Dessert",
   "utensils": [
    "Hob"
   ],
@@ -1962,6 +1995,7 @@
   "prepTimeMinutes": 5,
   "cookTimeMinutes": 10,
   "difficulty": 1,
+  "course": "Main",
   "utensils": [
    "Hob"
   ],
@@ -2009,6 +2043,7 @@
   "prepTimeMinutes": 25,
   "cookTimeMinutes": 45,
   "difficulty": 1,
+  "course": "Main",
   "utensils": [
    "Hob",
    "Oven"
@@ -2068,6 +2103,7 @@
   "prepTimeMinutes": 20,
   "cookTimeMinutes": 50,
   "difficulty": 2,
+  "course": "Main",
   "utensils": [
    "Hob",
    "Oven"
@@ -2136,6 +2172,7 @@
   "prepTimeMinutes": 20,
   "cookTimeMinutes": 75,
   "difficulty": 1,
+  "course": "Main",
   "utensils": [
    "Hob",
    "Oven"
@@ -2193,6 +2230,7 @@
   "prepTimeMinutes": 30,
   "cookTimeMinutes": 210,
   "difficulty": 2,
+  "course": "Main",
   "utensils": [
    "Hob",
    "DutchOven"
@@ -2289,6 +2327,7 @@
   "prepTimeMinutes": 15,
   "cookTimeMinutes": 30,
   "difficulty": 1,
+  "course": "Starter",
   "utensils": [
    "Hob",
    "HandBlender"
@@ -2347,6 +2386,7 @@
   "prepTimeMinutes": 15,
   "cookTimeMinutes": 60,
   "difficulty": 2,
+  "course": "Starter",
   "utensils": [
    "Hob",
    "Oven"
@@ -2415,6 +2455,7 @@
   "prepTimeMinutes": 15,
   "cookTimeMinutes": 30,
   "difficulty": 2,
+  "course": "Main",
   "utensils": [
    "Hob"
   ],
@@ -2488,6 +2529,7 @@
   "prepTimeMinutes": 25,
   "cookTimeMinutes": 150,
   "difficulty": 2,
+  "course": "Main",
   "utensils": [
    "Hob",
    "DutchOven"
@@ -2561,6 +2603,7 @@
   "prepTimeMinutes": 15,
   "cookTimeMinutes": 45,
   "difficulty": 1,
+  "course": "Main",
   "utensils": [
    "Hob"
   ],
@@ -2629,6 +2672,7 @@
   "prepTimeMinutes": 30,
   "cookTimeMinutes": 180,
   "difficulty": 3,
+  "course": "Main",
   "utensils": [
    "Hob",
    "Oven",
@@ -2713,6 +2757,7 @@
   "prepTimeMinutes": 20,
   "cookTimeMinutes": 40,
   "difficulty": 1,
+  "course": "Main",
   "utensils": [
    "Hob",
    "Oven"
@@ -2787,6 +2832,7 @@
   "prepTimeMinutes": 15,
   "cookTimeMinutes": 40,
   "difficulty": 1,
+  "course": "Main",
   "utensils": [
    "Hob",
    "Oven"
@@ -2845,6 +2891,7 @@
   "prepTimeMinutes": 15,
   "cookTimeMinutes": 25,
   "difficulty": 1,
+  "course": "Main",
   "utensils": [
    "Hob"
   ],
@@ -2891,6 +2938,7 @@
   "prepTimeMinutes": 20,
   "cookTimeMinutes": 60,
   "difficulty": 2,
+  "course": "Main",
   "utensils": [
    "Hob",
    "DutchOven"
@@ -2971,6 +3019,7 @@
   "prepTimeMinutes": 30,
   "cookTimeMinutes": 60,
   "difficulty": 2,
+  "course": "Main",
   "utensils": [
    "Hob",
    "DutchOven"
@@ -3065,6 +3114,7 @@
   "prepTimeMinutes": 15,
   "cookTimeMinutes": 30,
   "difficulty": 1,
+  "course": "Main",
   "utensils": [
    "Hob"
   ],
@@ -3146,6 +3196,7 @@
   "prepTimeMinutes": 20,
   "cookTimeMinutes": 90,
   "difficulty": 1,
+  "course": "Main",
   "utensils": [
    "Oven"
   ],
@@ -3223,6 +3274,7 @@
   "prepTimeMinutes": 20,
   "cookTimeMinutes": 40,
   "difficulty": 1,
+  "course": "Main",
   "utensils": [
    "Oven"
   ],
@@ -3275,6 +3327,7 @@
   "prepTimeMinutes": 25,
   "cookTimeMinutes": 120,
   "difficulty": 2,
+  "course": "Main",
   "utensils": [
    "Hob",
    "DutchOven"
@@ -3353,6 +3406,7 @@
   "prepTimeMinutes": 15,
   "cookTimeMinutes": 30,
   "difficulty": 1,
+  "course": "Starter",
   "utensils": [
    "Hob",
    "HandBlender"
@@ -3416,6 +3470,7 @@
   "prepTimeMinutes": 20,
   "cookTimeMinutes": 50,
   "difficulty": 2,
+  "course": "Main",
   "utensils": [
    "Hob",
    "DutchOven"
@@ -3497,6 +3552,7 @@
   "prepTimeMinutes": 20,
   "cookTimeMinutes": 45,
   "difficulty": 2,
+  "course": "Main",
   "utensils": [
    "Hob"
   ],
@@ -3584,6 +3640,7 @@
   "prepTimeMinutes": 15,
   "cookTimeMinutes": 75,
   "difficulty": 1,
+  "course": "Main",
   "utensils": [
    "Oven"
   ],
@@ -3641,6 +3698,7 @@
   "prepTimeMinutes": 25,
   "cookTimeMinutes": 45,
   "difficulty": 2,
+  "course": "Main",
   "utensils": [
    "Hob",
    "Oven"
@@ -3711,6 +3769,7 @@
   "prepTimeMinutes": 15,
   "cookTimeMinutes": 35,
   "difficulty": 1,
+  "course": "Main",
   "utensils": [
    "Hob"
   ],
@@ -3785,6 +3844,7 @@
   "prepTimeMinutes": 30,
   "cookTimeMinutes": 75,
   "difficulty": 2,
+  "course": "Main",
   "utensils": [
    "Hob",
    "Oven"
@@ -3883,6 +3943,7 @@
   "prepTimeMinutes": 5,
   "cookTimeMinutes": 15,
   "difficulty": 1,
+  "course": "Main",
   "utensils": [
    "Hob"
   ],
@@ -3956,6 +4017,7 @@
   "prepTimeMinutes": 15,
   "cookTimeMinutes": 10,
   "difficulty": 1,
+  "course": "Main",
   "utensils": [
    "Hob"
   ],
@@ -4028,6 +4090,7 @@
   "prepTimeMinutes": 15,
   "cookTimeMinutes": 15,
   "difficulty": 1,
+  "course": "Main",
   "utensils": [
    "Hob"
   ],
@@ -4108,6 +4171,7 @@
   "prepTimeMinutes": 10,
   "cookTimeMinutes": 20,
   "difficulty": 1,
+  "course": "Main",
   "utensils": [
    "Hob"
   ],
@@ -4171,6 +4235,7 @@
   "prepTimeMinutes": 5,
   "cookTimeMinutes": 15,
   "difficulty": 1,
+  "course": "Main",
   "utensils": [
    "Hob"
   ],
@@ -4230,6 +4295,7 @@
   "prepTimeMinutes": 10,
   "cookTimeMinutes": 25,
   "difficulty": 1,
+  "course": "Main",
   "utensils": [
    "Hob"
   ],
@@ -4309,6 +4375,7 @@
   "prepTimeMinutes": 20,
   "cookTimeMinutes": 15,
   "difficulty": 2,
+  "course": "Main",
   "utensils": [
    "Hob"
   ],
@@ -4397,6 +4464,7 @@
   "prepTimeMinutes": 10,
   "cookTimeMinutes": 20,
   "difficulty": 1,
+  "course": "Main",
   "utensils": [
    "Hob"
   ],
@@ -4465,6 +4533,7 @@
   "prepTimeMinutes": 10,
   "cookTimeMinutes": 30,
   "difficulty": 1,
+  "course": "Main",
   "utensils": [
    "Hob",
    "Oven"
@@ -4522,6 +4591,7 @@
   "prepTimeMinutes": 20,
   "cookTimeMinutes": 15,
   "difficulty": 1,
+  "course": "Main",
   "utensils": [
    "Hob"
   ],
@@ -4600,6 +4670,7 @@
   "prepTimeMinutes": 15,
   "cookTimeMinutes": 10,
   "difficulty": 1,
+  "course": "Main",
   "utensils": [
    "Hob"
   ],
@@ -4681,6 +4752,7 @@
   "prepTimeMinutes": 15,
   "cookTimeMinutes": 35,
   "difficulty": 2,
+  "course": "Main",
   "utensils": [
    "Hob"
   ],
@@ -4728,6 +4800,7 @@
   "prepTimeMinutes": 10,
   "cookTimeMinutes": 15,
   "difficulty": 1,
+  "course": "Main",
   "utensils": [
    "Hob"
   ],
@@ -4790,6 +4863,7 @@
   "prepTimeMinutes": 15,
   "cookTimeMinutes": 10,
   "difficulty": 1,
+  "course": "Main",
   "utensils": [
    "Hob"
   ],
@@ -4846,6 +4920,7 @@
   "prepTimeMinutes": 10,
   "cookTimeMinutes": 15,
   "difficulty": 1,
+  "course": "Main",
   "utensils": [
    "Hob"
   ],
@@ -4913,6 +4988,7 @@
   "prepTimeMinutes": 5,
   "cookTimeMinutes": 15,
   "difficulty": 1,
+  "course": "Starter",
   "utensils": [
    "Oven"
   ],
@@ -4971,6 +5047,7 @@
   "prepTimeMinutes": 25,
   "cookTimeMinutes": 0,
   "difficulty": 2,
+  "course": "Dessert",
   "utensils": [],
   "ingredients": [
    {
@@ -5026,6 +5103,7 @@
   "prepTimeMinutes": 25,
   "cookTimeMinutes": 60,
   "difficulty": 2,
+  "course": "Dessert",
   "utensils": [
    "Oven"
   ],
@@ -5088,6 +5166,7 @@
   "prepTimeMinutes": 15,
   "cookTimeMinutes": 50,
   "difficulty": 1,
+  "course": "Dessert",
   "utensils": [
    "Oven"
   ],
@@ -5156,6 +5235,7 @@
   "prepTimeMinutes": 10,
   "cookTimeMinutes": 40,
   "difficulty": 1,
+  "course": "Dessert",
   "utensils": [
    "Oven"
   ],
@@ -5219,6 +5299,7 @@
   "prepTimeMinutes": 10,
   "cookTimeMinutes": 15,
   "difficulty": 1,
+  "course": "Dessert",
   "utensils": [
    "Oven"
   ],
@@ -5261,6 +5342,7 @@
   "prepTimeMinutes": 10,
   "cookTimeMinutes": 10,
   "difficulty": 1,
+  "course": "Dessert",
   "utensils": [
    "Hob"
   ],
@@ -5318,6 +5400,7 @@
   "prepTimeMinutes": 15,
   "cookTimeMinutes": 25,
   "difficulty": 1,
+  "course": "Dessert",
   "utensils": [
    "Hob"
   ],
@@ -5374,6 +5457,7 @@
   "prepTimeMinutes": 15,
   "cookTimeMinutes": 12,
   "difficulty": 1,
+  "course": "Dessert",
   "utensils": [
    "Oven"
   ],
