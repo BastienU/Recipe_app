@@ -467,6 +467,13 @@ namespace RecipeApp.Api.Data.Migrations
                     b.Property<int>("CookTimeMinutes")
                         .HasColumnType("integer");
 
+                    b.Property<string>("Course")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasDefaultValue("Main");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
