@@ -5002,6 +5002,21 @@
   }
  },
  {
+  "code": "kale",
+  "category": "Vegetable",
+  "unit": "Gram",
+  "fr": {
+   "name": "Chou kale",
+   "aliases": [
+    "kale",
+    "chou frisé"
+   ]
+  },
+  "en": {
+   "name": "Kale"
+  }
+ },
+ {
   "code": "red-kuri",
   "category": "Vegetable",
   "unit": "Piece",

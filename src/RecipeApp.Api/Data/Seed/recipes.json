@@ -5510,5 +5510,5549 @@
    "Formez des boules de la taille d'une noix sur une plaque recouverte de papier cuisson, en les espaçant bien.",
    "Enfournez 10 à 12 minutes : les bords doivent être dorés et le centre encore mou. Laissez refroidir sur la plaque."
   ]
+ },
+ {
+  "code": "chicken-basquaise-rice",
+  "title": "Poulet basquaise au riz et au chorizo",
+  "description": "Une variante au four du poulet basquaise : poivrons, chorizo et olives, avec le riz cuit dans la sauce.",
+  "servings": 6,
+  "prepTimeMinutes": 30,
+  "cookTimeMinutes": 75,
+  "difficulty": 2,
+  "course": "Main",
+  "utensils": [
+   "Hob",
+   "Oven",
+   "DutchOven"
+  ],
+  "ingredients": [
+   {
+    "code": "whole-chicken",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "bell-pepper",
+    "quantity": 3,
+    "unit": "Piece"
+   },
+   {
+    "code": "red-onion",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "chorizo",
+    "quantity": 130,
+    "unit": "Gram"
+   },
+   {
+    "code": "garlic-clove",
+    "quantity": 6,
+    "unit": "Piece"
+   },
+   {
+    "code": "basmati-rice",
+    "quantity": 300,
+    "unit": "Gram"
+   },
+   {
+    "code": "sun-dried-tomatoes",
+    "quantity": 50,
+    "unit": "Gram",
+    "optional": true
+   },
+   {
+    "code": "tomato-paste",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "paprika",
+    "quantity": 1,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "bay-leaf",
+    "quantity": 3,
+    "unit": "Piece"
+   },
+   {
+    "code": "thyme",
+    "quantity": 1,
+    "unit": "Pinch"
+   },
+   {
+    "code": "white-wine",
+    "quantity": 18,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "chicken-stock-cube",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "black-olives",
+    "quantity": 100,
+    "unit": "Gram"
+   },
+   {
+    "code": "lemon",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 4,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "butter",
+    "quantity": 25,
+    "unit": "Gram"
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Préchauffez le four à 180 °C. Découpez le poulet en morceaux et faites-les dorer dans le beurre et la moitié de l'huile, en plusieurs fois, dans une cocotte allant au four. Salez, poivrez et réservez.",
+   "Faites fondre les oignons émincés 10 minutes à feu moyen, puis ajoutez les poivrons en lanières et laissez cuire 5 minutes.",
+   "Ajoutez le chorizo en rondelles, l'ail, les tomates séchées, le concentré de tomate et le paprika, puis le riz. Remuez 2 minutes pour bien l'enrober.",
+   "Versez le vin blanc et 35 cl de bouillon préparé avec le cube, ajoutez le laurier et le thym, puis posez les morceaux de poulet par-dessus.",
+   "Couvrez et enfournez 45 minutes, jusqu'à ce que le riz ait absorbé le liquide et que le poulet soit cuit.",
+   "Parsemez d'olives, laissez reposer 5 minutes à couvert et servez avec des quartiers de citron."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/52934"
+ },
+ {
+  "code": "chicken-apricot-couscous",
+  "title": "Couscous express au poulet et aux abricots",
+  "description": "Un couscous en une poêle, relevé à l'harissa et adouci par les abricots secs.",
+  "servings": 2,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 20,
+  "difficulty": 1,
+  "course": "Main",
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "chicken-breast",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "onion",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "couscous",
+    "quantity": 200,
+    "unit": "Gram"
+   },
+   {
+    "code": "chickpeas",
+    "quantity": 220,
+    "unit": "Gram"
+   },
+   {
+    "code": "dried-apricot",
+    "quantity": 60,
+    "unit": "Gram"
+   },
+   {
+    "code": "harissa",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "ground-ginger",
+    "quantity": 1,
+    "unit": "Pinch"
+   },
+   {
+    "code": "chicken-stock-cube",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "coriander",
+    "quantity": 1,
+    "unit": "Tablespoon",
+    "optional": true
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "salt"
+   }
+  ],
+  "steps": [
+   "Faites revenir l'oignon émincé 2 minutes dans l'huile, puis ajoutez le poulet coupé en dés et laissez dorer 8 minutes.",
+   "Ajoutez le gingembre et l'harissa, mélangez 1 minute, puis les abricots coupés en morceaux, les pois chiches égouttés et la semoule.",
+   "Versez 20 cl de bouillon chaud préparé avec le cube, remuez une fois, couvrez et laissez gonfler 5 minutes hors du feu.",
+   "Égrainez à la fourchette, parsemez de coriandre et servez avec un peu d'harissa en plus pour ceux qui aiment."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/52850"
+ },
+ {
+  "code": "chicken-fried-rice",
+  "title": "Riz frit au poulet",
+  "description": "Le riz sauté à la chinoise avec du poulet, des œufs et des légumes, idéal pour finir un reste de riz.",
+  "servings": 4,
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 20,
+  "difficulty": 1,
+  "course": "Main",
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "chicken-thigh",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "jasmine-rice",
+    "quantity": 300,
+    "unit": "Gram"
+   },
+   {
+    "code": "egg",
+    "quantity": 3,
+    "unit": "Piece"
+   },
+   {
+    "code": "onion",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "garlic-clove",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "carrot",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "peas",
+    "quantity": 100,
+    "unit": "Gram"
+   },
+   {
+    "code": "spring-onion",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "ground-ginger",
+    "quantity": 1,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "soy-sauce",
+    "quantity": 3,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "sesame-oil",
+    "quantity": 1,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "vegetable-oil",
+    "quantity": 3,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "salt"
+   }
+  ],
+  "steps": [
+   "Faites cuire le riz la veille si possible et laissez-le refroidir étalé : un riz froid colle beaucoup moins à la poêle.",
+   "Désossez le poulet, coupez-le en petits dés et salez-le. Faites-le dorer 6 minutes dans un wok avec 1 cuillère d'huile, puis réservez.",
+   "Battez les œufs, faites-les cuire en omelette brouillée dans un peu d'huile et réservez-les avec le poulet.",
+   "Faites sauter l'oignon, l'ail, la carotte en petits dés et le gingembre 4 minutes dans le reste d'huile, puis ajoutez les petits pois.",
+   "Ajoutez le riz et faites-le sauter à feu vif 5 minutes en remuant, puis remettez le poulet et les œufs.",
+   "Assaisonnez avec la sauce soja et l'huile de sésame, parsemez d'oignon nouveau émincé et servez."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/53367"
+ },
+ {
+  "code": "chicken-marengo",
+  "title": "Poulet Marengo",
+  "description": "Des cuisses de poulet mijotées dans une sauce tomate aux champignons et aux olives.",
+  "servings": 4,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 45,
+  "difficulty": 1,
+  "course": "Main",
+  "utensils": [
+   "Hob",
+   "DutchOven"
+  ],
+  "ingredients": [
+   {
+    "code": "chicken-thigh",
+    "quantity": 4,
+    "unit": "Piece"
+   },
+   {
+    "code": "mushroom",
+    "quantity": 300,
+    "unit": "Gram"
+   },
+   {
+    "code": "tomato-sauce",
+    "quantity": 500,
+    "unit": "Gram"
+   },
+   {
+    "code": "chicken-stock-cube",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "black-olives",
+    "quantity": 100,
+    "unit": "Gram"
+   },
+   {
+    "code": "parsley",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Faites revenir les champignons émincés dans l'huile jusqu'à ce qu'ils commencent à dorer.",
+   "Ajoutez les cuisses de poulet et faites-les colorer rapidement sur chaque face.",
+   "Versez le coulis de tomate, émiettez le cube et ajoutez les olives. Poivrez : le cube et les olives salent déjà assez.",
+   "Couvrez et laissez mijoter 40 minutes, jusqu'à ce que le poulet soit tendre.",
+   "Parsemez de persil et servez avec des pâtes, du riz ou une purée."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/52920"
+ },
+ {
+  "code": "chicken-parmentier",
+  "title": "Parmentier de poulet",
+  "description": "Une version au poulet du hachis parmentier, avec une garniture tomatée aux légumes et aux olives.",
+  "servings": 6,
+  "prepTimeMinutes": 40,
+  "cookTimeMinutes": 45,
+  "difficulty": 2,
+  "course": "Main",
+  "utensils": [
+   "Hob",
+   "Oven"
+  ],
+  "ingredients": [
+   {
+    "code": "potato",
+    "quantity": 1.5,
+    "unit": "Kilogram"
+   },
+   {
+    "code": "chicken",
+    "quantity": 600,
+    "unit": "Gram"
+   },
+   {
+    "code": "shallot",
+    "quantity": 6,
+    "unit": "Piece"
+   },
+   {
+    "code": "carrot",
+    "quantity": 3,
+    "unit": "Piece"
+   },
+   {
+    "code": "celery",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "garlic-clove",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "white-wine",
+    "quantity": 6,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "tomato-paste",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "canned-tomatoes",
+    "quantity": 400,
+    "unit": "Gram"
+   },
+   {
+    "code": "chicken-stock-cube",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "black-olives",
+    "quantity": 50,
+    "unit": "Gram",
+    "optional": true
+   },
+   {
+    "code": "parsley",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "butter",
+    "quantity": 60,
+    "unit": "Gram"
+   },
+   {
+    "code": "cream",
+    "quantity": 8,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "egg",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "grated-gruyere",
+    "quantity": 50,
+    "unit": "Gram"
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Faites cuire les pommes de terre épluchées dans l'eau salée jusqu'à ce qu'elles soient tendres, puis écrasez-les avec 30 g de beurre, la crème et les jaunes d'œufs. Salez, poivrez et réservez.",
+   "Faites fondre les échalotes, les carottes et le céleri en petits dés dans le reste du beurre, puis ajoutez l'ail.",
+   "Versez le vin blanc et laissez réduire 1 minute. Ajoutez le concentré, les tomates et 35 cl de bouillon préparé avec le cube, puis laissez épaissir 15 minutes.",
+   "Ajoutez le poulet cuit effiloché (un reste de poulet rôti convient très bien), les olives et le persil. Rectifiez l'assaisonnement.",
+   "Préchauffez le four à 180 °C. Versez la garniture dans un plat, couvrez de purée, parsemez de gruyère et enfournez 25 minutes jusqu'à ce que le dessus soit doré."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/52879"
+ },
+ {
+  "code": "coq-au-vin",
+  "title": "Coq au vin",
+  "description": "Le poulet mijoté au vin rouge avec lardons, échalotes et champignons.",
+  "servings": 6,
+  "prepTimeMinutes": 30,
+  "cookTimeMinutes": 90,
+  "difficulty": 2,
+  "course": "Main",
+  "utensils": [
+   "Hob",
+   "DutchOven"
+  ],
+  "ingredients": [
+   {
+    "code": "whole-chicken",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "bacon-lardons",
+    "quantity": 100,
+    "unit": "Gram"
+   },
+   {
+    "code": "shallot",
+    "quantity": 12,
+    "unit": "Piece"
+   },
+   {
+    "code": "mushroom",
+    "quantity": 250,
+    "unit": "Gram"
+   },
+   {
+    "code": "garlic-clove",
+    "quantity": 3,
+    "unit": "Piece"
+   },
+   {
+    "code": "red-wine",
+    "quantity": 60,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "chicken-stock-cube",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "tomato-paste",
+    "quantity": 2,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "thyme",
+    "quantity": 1,
+    "unit": "Pinch"
+   },
+   {
+    "code": "rosemary",
+    "quantity": 1,
+    "unit": "Pinch"
+   },
+   {
+    "code": "bay-leaf",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "flour",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "butter",
+    "quantity": 10,
+    "unit": "Gram"
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "parsley",
+    "quantity": 1,
+    "unit": "Tablespoon",
+    "optional": true
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Faites dorer les lardons dans une cocotte avec un peu d'huile, puis les échalotes entières 6 minutes. Réservez.",
+   "Découpez le poulet en morceaux, séchez-les et faites-les dorer en deux fois dans le reste d'huile. Réservez.",
+   "Faites revenir l'ail rapidement, versez le vin rouge en grattant le fond, puis ajoutez 15 cl de bouillon préparé avec le cube, le concentré de tomate et les herbes.",
+   "Remettez le poulet, les lardons et les échalotes, couvrez et laissez mijoter 1 heure à feu doux.",
+   "Ajoutez les champignons en quartiers et poursuivez 15 minutes sans couvercle.",
+   "Mélangez la farine et le beurre en pâte, incorporez-la à la sauce et laissez épaissir 5 minutes. Parsemez de persil et servez avec une purée ou des pâtes."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/52832"
+ },
+ {
+  "code": "creamy-mustard-chicken",
+  "title": "Poulet à la moutarde et au miel",
+  "description": "Des cuisses de poulet dorées puis mijotées dans une sauce crémeuse à la moutarde.",
+  "servings": 4,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 40,
+  "difficulty": 1,
+  "course": "Main",
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "chicken-thigh",
+    "quantity": 4,
+    "unit": "Piece"
+   },
+   {
+    "code": "onion",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "garlic-clove",
+    "quantity": 3,
+    "unit": "Piece"
+   },
+   {
+    "code": "mustard",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "honey",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "cream",
+    "quantity": 25,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "chicken-stock-cube",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "paprika",
+    "quantity": 1,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 3,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "parsley",
+    "quantity": 1,
+    "unit": "Tablespoon",
+    "optional": true
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Séchez le poulet et assaisonnez-le de sel, de poivre et de paprika.",
+   "Faites-le dorer 10 minutes dans l'huile sur toutes les faces, puis réservez-le.",
+   "Faites revenir l'oignon et l'ail hachés 2 minutes dans la même poêle.",
+   "Ajoutez 45 cl de bouillon préparé avec le cube, la moutarde, le miel et la crème, puis remettez le poulet.",
+   "Couvrez et laissez cuire 25 minutes à feu moyen, en retournant les morceaux à mi-cuisson. Parsemez de persil et servez avec du riz."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/53530"
+ },
+ {
+  "code": "spanish-chicken-chorizo",
+  "title": "Poulet à l'espagnole, chorizo et haricots blancs",
+  "description": "Des cuisses de poulet rôties sur une sauce tomate aux poivrons, au chorizo et aux olives.",
+  "servings": 4,
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 60,
+  "difficulty": 1,
+  "course": "Main",
+  "utensils": [
+   "Hob",
+   "Oven"
+  ],
+  "ingredients": [
+   {
+    "code": "chicken-thigh",
+    "quantity": 4,
+    "unit": "Piece"
+   },
+   {
+    "code": "chorizo",
+    "quantity": 150,
+    "unit": "Gram"
+   },
+   {
+    "code": "onion",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "bell-pepper",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "garlic-clove",
+    "quantity": 4,
+    "unit": "Piece"
+   },
+   {
+    "code": "paprika",
+    "quantity": 1,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "canned-tomatoes",
+    "quantity": 400,
+    "unit": "Gram"
+   },
+   {
+    "code": "green-olives",
+    "quantity": 150,
+    "unit": "Gram"
+   },
+   {
+    "code": "white-beans",
+    "quantity": 400,
+    "unit": "Gram"
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "parsley",
+    "quantity": 1,
+    "unit": "Tablespoon",
+    "optional": true
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Préchauffez le four à 200 °C.",
+   "Dans une sauteuse allant au four, faites revenir l'oignon, le chorizo en dés et les poivrons en lanières dans l'huile pendant 15 minutes.",
+   "Ajoutez le paprika et l'ail écrasé, puis les tomates, les olives et les haricots égouttés. Salez légèrement et poivrez.",
+   "Posez les cuisses de poulet dessus, peau vers le haut, assaisonnez-les et enfournez 40 minutes jusqu'à ce que la peau soit croustillante.",
+   "Parsemez de persil et servez avec du pain."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/53143"
+ },
+ {
+  "code": "honey-balsamic-chicken",
+  "title": "Poulet au miel et au balsamique, brocoli et pommes de terre rôtis",
+  "description": "Un plat complet au four : pommes de terre et brocoli croustillants, poulet laqué au balsamique.",
+  "servings": 2,
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 30,
+  "difficulty": 1,
+  "course": "Main",
+  "utensils": [
+   "Hob",
+   "Oven"
+  ],
+  "ingredients": [
+   {
+    "code": "chicken-breast",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "potato",
+    "quantity": 500,
+    "unit": "Gram"
+   },
+   {
+    "code": "broccoli",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "garlic-clove",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "balsamic-vinegar",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "honey",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "chicken-stock-cube",
+    "quantity": 0.5,
+    "unit": "Piece"
+   },
+   {
+    "code": "butter",
+    "quantity": 15,
+    "unit": "Gram"
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Préchauffez le four à 220 °C. Coupez les pommes de terre en quartiers, mélangez-les avec un filet d'huile, du sel et du poivre et enfournez 5 minutes.",
+   "Détaillez le brocoli en fleurettes, mélangez-le avec le reste d'huile et la moitié de l'ail haché, puis ajoutez-le sur la plaque. Poursuivez 20 minutes.",
+   "Pendant ce temps, faites dorer les blancs de poulet assaisonnés 5 à 7 minutes par face à la poêle, puis réservez.",
+   "Dans la même poêle, faites revenir le reste d'ail, versez le vinaigre balsamique, le miel et 10 cl de bouillon. Laissez réduire jusqu'à obtenir une sauce sirupeuse, puis ajoutez le beurre.",
+   "Remettez le poulet tranché dans la sauce pour l'enrober et servez avec les légumes rôtis."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/52993"
+ },
+ {
+  "code": "chicken-sweet-potato-tagine",
+  "title": "Tajine de poulet aux carottes et patates douces",
+  "description": "Un tajine doux et parfumé, avec raisins secs et pruneaux.",
+  "servings": 4,
+  "prepTimeMinutes": 20,
+  "cookTimeMinutes": 75,
+  "difficulty": 2,
+  "course": "Main",
+  "utensils": [
+   "Hob",
+   "Oven"
+  ],
+  "ingredients": [
+   {
+    "code": "chicken-thigh",
+    "quantity": 4,
+    "unit": "Piece"
+   },
+   {
+    "code": "onion",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "celery",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "sweet-potato",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "carrot",
+    "quantity": 3,
+    "unit": "Piece"
+   },
+   {
+    "code": "raisins",
+    "quantity": 40,
+    "unit": "Gram"
+   },
+   {
+    "code": "prunes",
+    "quantity": 40,
+    "unit": "Gram"
+   },
+   {
+    "code": "coriander",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "parsley",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "turmeric",
+    "quantity": 0.5,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "cumin",
+    "quantity": 0.5,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "paprika",
+    "quantity": 0.5,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "ground-ginger",
+    "quantity": 1,
+    "unit": "Pinch"
+   },
+   {
+    "code": "cayenne",
+    "quantity": 1,
+    "unit": "Pinch"
+   },
+   {
+    "code": "chicken-stock-cube",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Dans une cocotte, mélangez les oignons et le céleri émincés avec la coriandre, le persil, les épices, du sel et du poivre.",
+   "Posez les cuisses de poulet dessus, arrosez d'huile d'olive, couvrez et laissez mijoter 40 minutes à feu doux.",
+   "Faites tremper les raisins 10 minutes dans de l'eau chaude, puis égouttez-les. Préchauffez le four à 200 °C.",
+   "Ajoutez dans la cocotte la patate douce et les carottes coupées en morceaux, ainsi que 25 cl de bouillon préparé avec le cube. Couvrez et enfournez 30 minutes.",
+   "Ajoutez les raisins et les pruneaux, poursuivez 5 minutes, puis servez avec de la semoule."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/53287"
+ },
+ {
+  "code": "sweet-sour-chicken",
+  "title": "Poulet aigre-doux à l'ananas",
+  "description": "Des morceaux de poulet saisis au wok dans une sauce aigre-douce maison aux poivrons et à l'ananas.",
+  "servings": 4,
+  "prepTimeMinutes": 25,
+  "cookTimeMinutes": 15,
+  "difficulty": 2,
+  "course": "Main",
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "chicken-thigh",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "egg",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "cornstarch",
+    "quantity": 2,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "pineapple",
+    "quantity": 280,
+    "unit": "Gram"
+   },
+   {
+    "code": "orange-juice",
+    "quantity": 6,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "cider-vinegar",
+    "quantity": 4,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "ketchup",
+    "quantity": 4,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "brown-sugar",
+    "quantity": 3,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "bell-pepper",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "ginger",
+    "quantity": 5,
+    "unit": "Gram"
+   },
+   {
+    "code": "vegetable-oil",
+    "quantity": 4,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "salt"
+   }
+  ],
+  "steps": [
+   "Désossez le poulet et coupez-le en morceaux. Mélangez-le avec le blanc d'œuf, la fécule et une pincée de sel, puis laissez reposer 15 minutes.",
+   "Préparez la sauce en mélangeant le jus, le vinaigre, le ketchup, la cassonade et une pincée de sel.",
+   "Faites chauffer un wok à feu vif avec 1 cuillère d'huile et saisissez le poulet 3 à 4 minutes de chaque côté. Réservez.",
+   "Faites sauter les poivrons en morceaux et le gingembre râpé 2 minutes dans le reste d'huile.",
+   "Versez la sauce, ajoutez l'ananas en morceaux et remettez le poulet. Laissez épaissir 2 minutes et servez avec du riz."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/53376"
+ },
+ {
+  "code": "chicken-chorizo-rice-pot",
+  "title": "Cocotte de poulet au chorizo et au riz",
+  "description": "Un plat familial en une seule cocotte, au poivron, au thym et au vin blanc.",
+  "servings": 6,
+  "prepTimeMinutes": 20,
+  "cookTimeMinutes": 60,
+  "difficulty": 1,
+  "course": "Main",
+  "utensils": [
+   "Hob",
+   "DutchOven"
+  ],
+  "ingredients": [
+   {
+    "code": "whole-chicken",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "onion",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "bell-pepper",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "garlic-clove",
+    "quantity": 3,
+    "unit": "Piece"
+   },
+   {
+    "code": "chorizo",
+    "quantity": 225,
+    "unit": "Gram"
+   },
+   {
+    "code": "tomato-paste",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "thyme",
+    "quantity": 1,
+    "unit": "Pinch"
+   },
+   {
+    "code": "white-wine",
+    "quantity": 15,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "chicken-stock-cube",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "rice",
+    "quantity": 400,
+    "unit": "Gram"
+   },
+   {
+    "code": "parsley",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "vegetable-oil",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Découpez le poulet et faites dorer les morceaux dans l'huile, en plusieurs fois. Réservez.",
+   "Faites fondre l'oignon et le poivron émincés 10 minutes à feu doux, puis ajoutez l'ail et le chorizo en rondelles pendant 2 minutes.",
+   "Ajoutez le concentré de tomate, remettez le poulet, puis le thym, le vin blanc et 80 cl de bouillon préparé avec les cubes.",
+   "Portez à ébullition, couvrez et laissez mijoter 30 minutes.",
+   "Ajoutez le riz, mélangez et poursuivez 20 minutes à couvert, jusqu'à ce qu'il ait absorbé le bouillon. Parsemez de persil avant de servir."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/53161"
+ },
+ {
+  "code": "thai-basil-chicken",
+  "title": "Poulet sauté au basilic et au piment",
+  "description": "Un sauté thaï rapide, très parfumé, à servir avec du riz.",
+  "servings": 4,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 20,
+  "difficulty": 1,
+  "course": "Main",
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "chicken",
+    "quantity": 450,
+    "unit": "Gram"
+   },
+   {
+    "code": "garlic-clove",
+    "quantity": 4,
+    "unit": "Piece"
+   },
+   {
+    "code": "shallot",
+    "quantity": 3,
+    "unit": "Piece"
+   },
+   {
+    "code": "chili-pepper",
+    "quantity": 3,
+    "unit": "Piece"
+   },
+   {
+    "code": "fish-sauce",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "soy-sauce",
+    "quantity": 2,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "sugar",
+    "quantity": 2,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "basil",
+    "quantity": 10,
+    "unit": "Gram"
+   },
+   {
+    "code": "vegetable-oil",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   }
+  ],
+  "steps": [
+   "Faites chauffer un wok avec 1 cuillère d'huile et saisissez le poulet coupé en lamelles 8 minutes à feu vif. Réservez.",
+   "Faites dorer l'ail et les échalotes hachés 3 minutes dans le reste d'huile.",
+   "Remettez le poulet, ajoutez les piments émincés, la sauce poisson, la sauce soja et le sucre, puis faites sauter 5 minutes.",
+   "Hors du feu, ajoutez les feuilles de basilic et servez aussitôt avec du riz."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/53201"
+ },
+ {
+  "code": "beef-stroganoff",
+  "title": "Bœuf Stroganoff",
+  "description": "Des lamelles de bœuf saisies dans une sauce à la crème, aux champignons et à la moutarde.",
+  "servings": 4,
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 30,
+  "difficulty": 2,
+  "course": "Main",
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "beef-steak",
+    "quantity": 500,
+    "unit": "Gram"
+   },
+   {
+    "code": "onion",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "garlic-clove",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "mushroom",
+    "quantity": 250,
+    "unit": "Gram"
+   },
+   {
+    "code": "flour",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "creme-fraiche",
+    "quantity": 150,
+    "unit": "Gram"
+   },
+   {
+    "code": "mustard",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "beef-stock-cube",
+    "quantity": 0.5,
+    "unit": "Piece"
+   },
+   {
+    "code": "butter",
+    "quantity": 15,
+    "unit": "Gram"
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "parsley",
+    "quantity": 1,
+    "unit": "Tablespoon",
+    "optional": true
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Faites fondre l'oignon émincé dans l'huile 15 minutes à feu moyen, puis ajoutez l'ail et le beurre.",
+   "Ajoutez les champignons émincés et laissez-les cuire 5 minutes. Réservez le tout dans une assiette.",
+   "Coupez le bœuf en fines lamelles, roulez-les dans la farine assaisonnée et saisissez-les 2 minutes à feu vif.",
+   "Remettez les légumes, ajoutez la crème fraîche, la moutarde et 10 cl de bouillon préparé avec le cube. Laissez épaissir 2 minutes.",
+   "Parsemez de persil et servez avec du riz ou des tagliatelles."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/52834"
+ },
+ {
+  "code": "beef-broccoli-stir-fry",
+  "title": "Bœuf sauté au brocoli",
+  "description": "Le classique des restaurants chinois : bœuf mariné et brocoli croquant dans une sauce brillante.",
+  "servings": 4,
+  "prepTimeMinutes": 20,
+  "cookTimeMinutes": 10,
+  "difficulty": 2,
+  "course": "Main",
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "beef-steak",
+    "quantity": 450,
+    "unit": "Gram"
+   },
+   {
+    "code": "broccoli",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "garlic-clove",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "soy-sauce",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "cornstarch",
+    "quantity": 2,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "sugar",
+    "quantity": 1,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "chicken-stock-cube",
+    "quantity": 0.5,
+    "unit": "Piece"
+   },
+   {
+    "code": "vegetable-oil",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Coupez le bœuf en fines lamelles et mélangez-le avec 1 cuillère à café de sauce soja, ½ cuillère à café de fécule et du poivre. Laissez mariner 10 minutes.",
+   "Préparez la sauce : mélangez le reste de sauce soja, le sucre et 6 cl de bouillon. Délayez le reste de fécule dans 1 cuillère d'eau.",
+   "Faites blanchir les fleurettes de brocoli 1 minute dans l'eau bouillante, puis égouttez-les.",
+   "Saisissez le bœuf à feu vif dans 1 cuillère d'huile, 1 minute de chaque côté, puis réservez.",
+   "Faites revenir l'ail dans le reste d'huile, ajoutez le brocoli, le bœuf et la sauce, puis la fécule délayée. Remuez jusqu'à ce que la sauce nappe et servez avec du riz."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/53366"
+ },
+ {
+  "code": "spaghetti-bolognese-mushrooms",
+  "title": "Spaghetti bolognaise aux champignons",
+  "description": "Une variante plus rapide de la bolognaise, avec des champignons et une pointe de sauce Worcestershire.",
+  "servings": 4,
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 40,
+  "difficulty": 1,
+  "course": "Main",
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "spaghetti",
+    "quantity": 350,
+    "unit": "Gram"
+   },
+   {
+    "code": "ground-beef",
+    "quantity": 500,
+    "unit": "Gram"
+   },
+   {
+    "code": "onion",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "garlic-clove",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "mushroom",
+    "quantity": 90,
+    "unit": "Gram"
+   },
+   {
+    "code": "oregano",
+    "quantity": 1,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "canned-tomatoes",
+    "quantity": 400,
+    "unit": "Gram"
+   },
+   {
+    "code": "beef-stock-cube",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "tomato-paste",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "worcestershire",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "parmesan",
+    "quantity": 40,
+    "unit": "Gram",
+    "optional": true
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Faites revenir les oignons hachés dans l'huile 3 à 4 minutes à feu vif.",
+   "Ajoutez l'ail et la viande hachée, et faites dorer en émiettant.",
+   "Ajoutez les champignons émincés et l'origan, puis laissez cuire 2 minutes.",
+   "Versez les tomates, 30 cl de bouillon chaud préparé avec le cube, le concentré et la sauce Worcestershire. Couvrez et laissez mijoter 30 minutes en remuant de temps en temps.",
+   "Faites cuire les spaghetti, égouttez-les et servez-les avec la sauce et du parmesan râpé."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/52770"
+ },
+ {
+  "code": "express-moussaka",
+  "title": "Moussaka express",
+  "description": "Une moussaka rapide, avec des pommes de terre et une couche de yaourt gratinée sous le gril.",
+  "servings": 4,
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 30,
+  "difficulty": 1,
+  "course": "Main",
+  "utensils": [
+   "Hob",
+   "Oven",
+   "Microwave"
+  ],
+  "ingredients": [
+   {
+    "code": "ground-beef",
+    "quantity": 500,
+    "unit": "Gram"
+   },
+   {
+    "code": "eggplant",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "canned-tomatoes",
+    "quantity": 400,
+    "unit": "Gram"
+   },
+   {
+    "code": "tomato-paste",
+    "quantity": 4,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "potato",
+    "quantity": 350,
+    "unit": "Gram"
+   },
+   {
+    "code": "greek-yogurt",
+    "quantity": 150,
+    "unit": "Gram"
+   },
+   {
+    "code": "egg",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "parmesan",
+    "quantity": 3,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Faites cuire les pommes de terre en dés 10 minutes dans l'eau salée, puis égouttez-les. Préchauffez le gril du four.",
+   "Faites dorer la viande 5 minutes à feu vif dans une sauteuse allant au four.",
+   "Pendant ce temps, piquez l'aubergine et passez-la 3 à 5 minutes au micro-ondes jusqu'à ce qu'elle soit tendre, puis coupez-la en tranches.",
+   "Mélangez le yaourt, l'œuf et le parmesan, et assaisonnez.",
+   "Ajoutez les tomates, le concentré et les pommes de terre à la viande, assaisonnez et réchauffez. Lissez, couvrez de tranches d'aubergine, puis de crème au yaourt.",
+   "Passez sous le gril 5 à 10 minutes jusqu'à ce que le dessus soit doré."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/53006"
+ },
+ {
+  "code": "croatian-goulash",
+  "title": "Goulasch croate",
+  "description": "Du bœuf mariné à la moutarde puis longuement mijoté au vin rouge avec carottes et oignons.",
+  "servings": 4,
+  "prepTimeMinutes": 20,
+  "cookTimeMinutes": 150,
+  "difficulty": 2,
+  "course": "Main",
+  "utensils": [
+   "Hob",
+   "DutchOven"
+  ],
+  "ingredients": [
+   {
+    "code": "stewing-beef",
+    "quantity": 500,
+    "unit": "Gram"
+   },
+   {
+    "code": "onion",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "carrot",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "garlic-clove",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "bay-leaf",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "red-wine",
+    "quantity": 20,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "mustard",
+    "quantity": 3,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "paprika",
+    "quantity": 0.5,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "vegetable-oil",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Coupez la viande en cubes de 3 cm, enrobez-les de moutarde, de paprika, de sel et de poivre, et laissez mariner 1 heure au frais.",
+   "Faites dorer la viande sur toutes les faces dans 1 cuillère d'huile, puis réservez.",
+   "Faites fondre les oignons hachés et les carottes râpées dans le reste d'huile, puis ajoutez l'ail.",
+   "Remettez la viande, ajoutez le laurier et le vin rouge, puis couvrez d'eau à hauteur.",
+   "Laissez mijoter 2 heures à couvert, à feu doux, en ajoutant un peu d'eau si besoin. Servez avec des pâtes, de la polenta ou des pommes de terre."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/53057"
+ },
+ {
+  "code": "thai-beef-basil",
+  "title": "Bœuf sauté thaï au basilic",
+  "description": "Un sauté minute de bœuf au piment et à la sauce soja, parfumé au basilic.",
+  "servings": 2,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 5,
+  "difficulty": 1,
+  "course": "Main",
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "beef-steak",
+    "quantity": 400,
+    "unit": "Gram"
+   },
+   {
+    "code": "chili-pepper",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "soy-sauce",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "brown-sugar",
+    "quantity": 1,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "basil",
+    "quantity": 10,
+    "unit": "Gram"
+   },
+   {
+    "code": "vegetable-oil",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   }
+  ],
+  "steps": [
+   "Coupez le bœuf en fines lamelles et le piment en rondelles. Mélangez la sauce soja et le sucre : cela remplace la sauce d'huître de la recette d'origine.",
+   "Faites chauffer un wok jusqu'à ce qu'il fume, ajoutez l'huile, puis le bœuf et le piment. Faites sauter 3 minutes en remuant sans arrêt.",
+   "Versez la sauce et laissez-la enrober la viande 1 minute.",
+   "Ajoutez les feuilles de basilic hors du feu et servez avec du riz."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/53199"
+ },
+ {
+  "code": "pate-chinois",
+  "title": "Pâté chinois",
+  "description": "Le hachis parmentier québécois : bœuf haché, maïs et purée gratinée.",
+  "servings": 4,
+  "prepTimeMinutes": 25,
+  "cookTimeMinutes": 40,
+  "difficulty": 1,
+  "course": "Main",
+  "utensils": [
+   "Hob",
+   "Oven"
+  ],
+  "ingredients": [
+   {
+    "code": "potato",
+    "quantity": 900,
+    "unit": "Gram"
+   },
+   {
+    "code": "butter",
+    "quantity": 60,
+    "unit": "Gram"
+   },
+   {
+    "code": "milk",
+    "quantity": 12,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "ground-beef",
+    "quantity": 450,
+    "unit": "Gram"
+   },
+   {
+    "code": "onion",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "corn",
+    "quantity": 500,
+    "unit": "Gram"
+   },
+   {
+    "code": "paprika",
+    "quantity": 1,
+    "unit": "Pinch"
+   },
+   {
+    "code": "parsley",
+    "quantity": 1,
+    "unit": "Tablespoon",
+    "optional": true
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Faites cuire les pommes de terre épluchées dans l'eau salée jusqu'à ce qu'elles soient très tendres. Écrasez-les avec 30 g de beurre et le lait. Salez, poivrez.",
+   "Préchauffez le four à 190 °C.",
+   "Faites dorer l'oignon haché dans le reste du beurre, ajoutez la viande et faites-la cuire en émiettant. Salez et poivrez.",
+   "Étalez la viande dans un plat, puis le maïs (en crème ou en grains mixés à moitié), puis la purée.",
+   "Saupoudrez de paprika et enfournez 30 minutes jusqu'à ce que le dessus soit doré. Parsemez de persil."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/52930"
+ },
+ {
+  "code": "lamb-apricot-tagine",
+  "title": "Tajine d'agneau aux abricots et à la butternut",
+  "description": "De l'agneau mijoté aux épices douces avec abricots secs, carottes et courge.",
+  "servings": 4,
+  "prepTimeMinutes": 20,
+  "cookTimeMinutes": 90,
+  "difficulty": 2,
+  "course": "Main",
+  "utensils": [
+   "Hob",
+   "DutchOven"
+  ],
+  "ingredients": [
+   {
+    "code": "lamb",
+    "quantity": 500,
+    "unit": "Gram"
+   },
+   {
+    "code": "onion",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "carrot",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "garlic-clove",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "cumin",
+    "quantity": 0.5,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "ground-ginger",
+    "quantity": 0.5,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "saffron",
+    "quantity": 1,
+    "unit": "Pinch",
+    "optional": true
+   },
+   {
+    "code": "cinnamon",
+    "quantity": 1,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "honey",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "dried-apricot",
+    "quantity": 100,
+    "unit": "Gram"
+   },
+   {
+    "code": "vegetable-stock-cube",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "butternut",
+    "quantity": 0.5,
+    "unit": "Piece"
+   },
+   {
+    "code": "couscous",
+    "quantity": 250,
+    "unit": "Gram"
+   },
+   {
+    "code": "parsley",
+    "quantity": 1,
+    "unit": "Tablespoon",
+    "optional": true
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Faites revenir l'oignon et les carottes émincés 3 à 4 minutes dans l'huile.",
+   "Ajoutez l'agneau coupé en cubes et faites-le dorer de tous côtés.",
+   "Ajoutez l'ail et les épices, et laissez cuire 2 minutes pour libérer les arômes.",
+   "Ajoutez le miel et les abricots, émiettez le cube et couvrez d'environ 50 cl d'eau bouillante. Laissez mijoter 1 heure à couvert.",
+   "Ajoutez la butternut épluchée en cubes et poursuivez 20 minutes sans couvercle, jusqu'à ce qu'elle soit tendre et que la sauce ait réduit.",
+   "Servez sur la semoule préparée selon le paquet, parsemée de persil."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/52843"
+ },
+ {
+  "code": "pork-cassoulet-quick",
+  "title": "Cassoulet au porc mijoté au four",
+  "description": "Une variante plus légère du cassoulet : porc, haricots blancs et carottes cuits doucement, couverts de chapelure dorée.",
+  "servings": 4,
+  "prepTimeMinutes": 20,
+  "cookTimeMinutes": 180,
+  "difficulty": 2,
+  "course": "Main",
+  "utensils": [
+   "Hob",
+   "Oven",
+   "DutchOven"
+  ],
+  "ingredients": [
+   {
+    "code": "pork-roast",
+    "quantity": 350,
+    "unit": "Gram"
+   },
+   {
+    "code": "onion",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "garlic-clove",
+    "quantity": 10,
+    "unit": "Piece"
+   },
+   {
+    "code": "carrot",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "wine-vinegar",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "vegetable-stock-cube",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "tomato-paste",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "rosemary",
+    "quantity": 1,
+    "unit": "Pinch"
+   },
+   {
+    "code": "parsley",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "white-beans",
+    "quantity": 400,
+    "unit": "Gram"
+   },
+   {
+    "code": "breadcrumbs",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "butter",
+    "quantity": 40,
+    "unit": "Gram"
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Préchauffez le four à 140 °C. Dans une cocotte allant au four, faites saisir la viande coupée en cubes dans le beurre à feu vif.",
+   "Baissez le feu, ajoutez l'oignon émincé, les gousses d'ail entières et la carotte en rondelles, puis laissez fondre quelques minutes.",
+   "Déglacez avec le vinaigre, puis ajoutez 60 cl de bouillon préparé avec le cube, le concentré de tomate et le romarin. Couvrez et enfournez 2 heures.",
+   "Ajoutez les haricots égouttés et la moitié du persil, puis remettez 30 minutes au four.",
+   "Mélangez la chapelure avec le reste de persil et l'huile, parsemez-en la cocotte et poursuivez 15 minutes sans couvercle jusqu'à ce que le dessus soit croustillant."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/52847"
+ },
+ {
+  "code": "chickpea-chorizo-spinach-stew",
+  "title": "Ragoût de pois chiches, chorizo et épinards",
+  "description": "Un ragoût espagnol rapide, parfumé au paprika et à la cannelle.",
+  "servings": 4,
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 25,
+  "difficulty": 1,
+  "course": "Main",
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "chickpeas",
+    "quantity": 800,
+    "unit": "Gram"
+   },
+   {
+    "code": "chorizo",
+    "quantity": 200,
+    "unit": "Gram"
+   },
+   {
+    "code": "spinach",
+    "quantity": 400,
+    "unit": "Gram"
+   },
+   {
+    "code": "onion",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "carrot",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "celery",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "garlic-clove",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "thyme",
+    "quantity": 1,
+    "unit": "Pinch"
+   },
+   {
+    "code": "bay-leaf",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "cinnamon",
+    "quantity": 1,
+    "unit": "Pinch"
+   },
+   {
+    "code": "paprika",
+    "quantity": 1,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "wine-vinegar",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 4,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Faites revenir l'oignon haché dans l'huile 3 à 4 minutes, puis ajoutez la carotte, le céleri en dés, le thym et le laurier. Laissez cuire 3 minutes.",
+   "Ajoutez l'ail, le chorizo en dés, la cannelle et le paprika, et faites revenir jusqu'à ce que le chorizo rende son huile.",
+   "Ajoutez les pois chiches égouttés, le vinaigre et 15 cl d'eau, et laissez frémir 2 minutes.",
+   "Ajoutez les épinards par poignées, en attendant qu'ils tombent avant d'en remettre. Assaisonnez et servez avec du pain."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/53166"
+ },
+ {
+  "code": "chorizo-chickpea-soup",
+  "title": "Soupe tomate, chorizo et pois chiches",
+  "description": "Une soupe complète prête en 10 minutes, avec du chou et une pointe de piment.",
+  "servings": 2,
+  "prepTimeMinutes": 5,
+  "cookTimeMinutes": 10,
+  "difficulty": 1,
+  "course": "Main",
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "canned-tomatoes",
+    "quantity": 400,
+    "unit": "Gram"
+   },
+   {
+    "code": "chorizo",
+    "quantity": 110,
+    "unit": "Gram"
+   },
+   {
+    "code": "cabbage",
+    "quantity": 140,
+    "unit": "Gram"
+   },
+   {
+    "code": "chickpeas",
+    "quantity": 400,
+    "unit": "Gram"
+   },
+   {
+    "code": "chicken-stock-cube",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "chili-flakes",
+    "quantity": 1,
+    "unit": "Pinch"
+   },
+   {
+    "code": "baguette",
+    "quantity": 0.5,
+    "unit": "Piece",
+    "optional": true
+   }
+  ],
+  "steps": [
+   "Versez les tomates dans une casserole avec le même volume d'eau et faites chauffer.",
+   "Pendant ce temps, coupez le chorizo en gros morceaux et émincez finement le chou.",
+   "Ajoutez le chorizo, le chou, le piment et les pois chiches égouttés, puis émiettez le cube.",
+   "Couvrez et laissez bouillir 6 minutes, jusqu'à ce que le chou soit juste tendre. Servez avec du pain."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/53168"
+ },
+ {
+  "code": "chorizo-potato-omelette",
+  "title": "Omelette chorizo, pomme de terre et cheddar",
+  "description": "Une omelette garnie, rapide et rassasiante.",
+  "servings": 1,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 15,
+  "difficulty": 1,
+  "course": "Main",
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "egg",
+    "quantity": 3,
+    "unit": "Piece"
+   },
+   {
+    "code": "potato",
+    "quantity": 150,
+    "unit": "Gram"
+   },
+   {
+    "code": "chorizo",
+    "quantity": 50,
+    "unit": "Gram"
+   },
+   {
+    "code": "cheddar",
+    "quantity": 25,
+    "unit": "Gram"
+   },
+   {
+    "code": "parsley",
+    "quantity": 1,
+    "unit": "Tablespoon",
+    "optional": true
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 1,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Faites cuire la pomme de terre en dés 8 à 10 minutes dans l'eau bouillante, puis égouttez-la.",
+   "Faites revenir le chorizo en dés 2 minutes dans l'huile, ajoutez la pomme de terre et laissez dorer 5 minutes. Réservez.",
+   "Essuyez la poêle et versez les œufs battus, salés et poivrés.",
+   "Quand l'omelette est presque prise, garnissez-la de chorizo, de pomme de terre, de persil et de cheddar râpé. Pliez-la et laissez cuire encore 1 minute."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/53159"
+ },
+ {
+  "code": "toad-in-the-hole",
+  "title": "Saucisses en pâte gonflée (toad in the hole)",
+  "description": "Le classique anglais : des saucisses cuites au four dans une pâte qui gonfle comme un gros Yorkshire pudding.",
+  "servings": 4,
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 40,
+  "difficulty": 2,
+  "course": "Main",
+  "utensils": [
+   "Hob",
+   "Oven"
+  ],
+  "ingredients": [
+   {
+    "code": "sausage",
+    "quantity": 8,
+    "unit": "Piece"
+   },
+   {
+    "code": "flour",
+    "quantity": 100,
+    "unit": "Gram"
+   },
+   {
+    "code": "egg",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "milk",
+    "quantity": 225,
+    "unit": "Milliliter"
+   },
+   {
+    "code": "cherry-tomato",
+    "quantity": 200,
+    "unit": "Gram"
+   },
+   {
+    "code": "mustard",
+    "quantity": 1,
+    "unit": "Tablespoon",
+    "optional": true
+   },
+   {
+    "code": "vegetable-oil",
+    "quantity": 3,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Préchauffez le four à 200 °C. Faites dorer les saucisses à la poêle.",
+   "Versez l'huile dans un plat à four d'environ 30 x 25 cm et faites-la chauffer 5 minutes au four.",
+   "Préparez la pâte : mettez la farine dans un saladier, ajoutez les œufs et la moutarde, puis versez le lait petit à petit en fouettant. Salez et poivrez.",
+   "Mettez les saucisses dans le plat brûlant, versez la pâte et ajoutez les tomates cerises.",
+   "Enfournez 30 minutes sans ouvrir la porte, jusqu'à ce que la pâte soit bien gonflée et dorée."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/52822"
+ },
+ {
+  "code": "apple-pork-chops-sweet-potatoes",
+  "title": "Côtes de porc aux pommes, patates douces et courgette rôties",
+  "description": "Un plat complet au four et à la poêle, avec une sauce aux pommes caramélisées.",
+  "servings": 2,
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 30,
+  "difficulty": 1,
+  "course": "Main",
+  "utensils": [
+   "Hob",
+   "Oven"
+  ],
+  "ingredients": [
+   {
+    "code": "pork-chop",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "sweet-potato",
+    "quantity": 400,
+    "unit": "Gram"
+   },
+   {
+    "code": "zucchini",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "apple",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "garlic-clove",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "lemon",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "chicken-stock-cube",
+    "quantity": 0.5,
+    "unit": "Piece"
+   },
+   {
+    "code": "sugar",
+    "quantity": 1.5,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "butter",
+    "quantity": 30,
+    "unit": "Gram"
+   },
+   {
+    "code": "vegetable-oil",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Préchauffez le four à 230 °C. Coupez les patates douces en dés, mélangez-les avec un filet d'huile, du sel et du poivre et enfournez 12 minutes.",
+   "Coupez la courgette en demi-rondelles, ajoutez-la sur la plaque et poursuivez 15 minutes.",
+   "Pendant ce temps, faites cuire les côtes de porc assaisonnées 4 à 5 minutes par face dans le reste d'huile, puis réservez-les.",
+   "Dans la même poêle, faites revenir la pomme en fines lamelles et l'ail haché avec le sucre 3 minutes. Ajoutez 10 cl de bouillon et laissez réduire, puis ajoutez le beurre et un trait de citron.",
+   "Servez les côtes nappées de sauce aux pommes avec les légumes rôtis."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/52994"
+ },
+ {
+  "code": "cider-pork-chops-stew",
+  "title": "Côtes de porc mijotées au cidre et au chou",
+  "description": "Une cocotte irlandaise toute simple, avec lardons, pommes de terre, carottes et navet.",
+  "servings": 2,
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 30,
+  "difficulty": 1,
+  "course": "Main",
+  "utensils": [
+   "Hob",
+   "DutchOven"
+  ],
+  "ingredients": [
+   {
+    "code": "pork-chop",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "bacon",
+    "quantity": 4,
+    "unit": "Piece"
+   },
+   {
+    "code": "potato",
+    "quantity": 300,
+    "unit": "Gram"
+   },
+   {
+    "code": "carrot",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "turnip",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "cabbage",
+    "quantity": 0.5,
+    "unit": "Piece"
+   },
+   {
+    "code": "bay-leaf",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "cider",
+    "quantity": 10,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "chicken-stock-cube",
+    "quantity": 0.5,
+    "unit": "Piece"
+   },
+   {
+    "code": "butter",
+    "quantity": 15,
+    "unit": "Gram"
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Faites dorer les côtes de porc 2 à 3 minutes par face dans le beurre, puis réservez.",
+   "Faites revenir le bacon en morceaux, les pommes de terre, la carotte et le navet coupés en dés jusqu'à ce qu'ils colorent légèrement.",
+   "Ajoutez le chou émincé, posez les côtes dessus avec le laurier, puis versez le cidre et 10 cl de bouillon.",
+   "Couvrez et laissez mijoter 20 minutes, jusqu'à ce que le porc soit cuit et les légumes tendres. Rectifiez l'assaisonnement."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/53037"
+ },
+ {
+  "code": "kale-stamppot",
+  "title": "Stamppot au chou kale et saucisses",
+  "description": "La purée néerlandaise mélangée au chou kale, servie avec des saucisses.",
+  "servings": 6,
+  "prepTimeMinutes": 20,
+  "cookTimeMinutes": 30,
+  "difficulty": 1,
+  "course": "Main",
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "potato",
+    "quantity": 1.5,
+    "unit": "Kilogram"
+   },
+   {
+    "code": "kale",
+    "quantity": 750,
+    "unit": "Gram"
+   },
+   {
+    "code": "sausage",
+    "quantity": 6,
+    "unit": "Piece"
+   },
+   {
+    "code": "shallot",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "milk",
+    "quantity": 25,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "butter",
+    "quantity": 45,
+    "unit": "Gram"
+   },
+   {
+    "code": "bay-leaf",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "nutmeg",
+    "quantity": 1,
+    "unit": "Pinch"
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Faites cuire les pommes de terre épluchées 20 minutes dans l'eau salée avec le laurier.",
+   "Pendant ce temps, retirez les côtes dures du chou kale et émincez-le finement. Faites cuire les saucisses à la poêle.",
+   "Faites fondre les échalotes hachées dans 1 cuillère de beurre, ajoutez le kale et laissez-le tomber 5 minutes à couvert.",
+   "Égouttez les pommes de terre, retirez le laurier et écrasez-les avec le reste du beurre et le lait chaud.",
+   "Incorporez le kale, assaisonnez de sel, de poivre et de muscade, et servez avec les saucisses."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/52980"
+ },
+ {
+  "code": "belgian-stoemp",
+  "title": "Stoemp au chou de Milan et saucisses",
+  "description": "La purée belge aux légumes, ici avec du chou, cuite à la bière et servie avec des saucisses.",
+  "servings": 2,
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 30,
+  "difficulty": 1,
+  "course": "Main",
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "potato",
+    "quantity": 450,
+    "unit": "Gram"
+   },
+   {
+    "code": "cabbage",
+    "quantity": 200,
+    "unit": "Gram"
+   },
+   {
+    "code": "sausage",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "onion",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "garlic-clove",
+    "quantity": 3,
+    "unit": "Piece"
+   },
+   {
+    "code": "beer",
+    "quantity": 25,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "milk",
+    "quantity": 6,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "butter",
+    "quantity": 40,
+    "unit": "Gram"
+   },
+   {
+    "code": "parsley",
+    "quantity": 1,
+    "unit": "Tablespoon",
+    "optional": true
+   },
+   {
+    "code": "nutmeg",
+    "quantity": 1,
+    "unit": "Pinch"
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Faites cuire les pommes de terre en morceaux avec l'ail dans l'eau salée jusqu'à ce qu'elles soient tendres.",
+   "Pendant ce temps, faites fondre le chou émincé 5 minutes dans 1 cuillère de beurre, puis réservez.",
+   "Faites dorer les saucisses dans la même poêle avec l'oignon haché, puis versez la bière et laissez mijoter 15 minutes.",
+   "Égouttez les pommes de terre et écrasez-les grossièrement avec le reste du beurre et le lait. Incorporez le chou et le persil, puis assaisonnez de sel, de poivre et de muscade.",
+   "Servez le stoemp avec les saucisses et un peu de jus de cuisson."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/53468"
+ },
+ {
+  "code": "baked-salmon-fennel",
+  "title": "Saumon au four, fenouil et tomates cerises",
+  "description": "Du saumon rôti sur un lit de fenouil fondant, au citron et au persil.",
+  "servings": 2,
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 30,
+  "difficulty": 1,
+  "course": "Main",
+  "utensils": [
+   "Hob",
+   "Oven"
+  ],
+  "ingredients": [
+   {
+    "code": "salmon-fillet",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "fennel",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "cherry-tomato",
+    "quantity": 175,
+    "unit": "Gram"
+   },
+   {
+    "code": "lemon",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "parsley",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "black-olives",
+    "quantity": 30,
+    "unit": "Gram",
+    "optional": true
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Préchauffez le four à 180 °C. Coupez les fenouils en quartiers et faites-les cuire 10 minutes dans l'eau salée, puis égouttez-les.",
+   "Hachez les pluches de fenouil avec le persil et le zeste de citron.",
+   "Disposez le fenouil dans un plat, arrosez d'huile et de jus de citron, et enfournez 10 minutes.",
+   "Ajoutez les tomates cerises et les pavés de saumon, assaisonnez et parsemez du mélange d'herbes. Enfournez 10 à 12 minutes.",
+   "Ajoutez quelques olives noires et servez."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/52959"
+ },
+ {
+  "code": "fish-pie",
+  "title": "Fish pie (gratin de poisson à la purée)",
+  "description": "La tourte sans pâte des Anglais : poisson et crevettes en sauce crémeuse sous une purée gratinée.",
+  "servings": 6,
+  "prepTimeMinutes": 30,
+  "cookTimeMinutes": 45,
+  "difficulty": 2,
+  "course": "Main",
+  "utensils": [
+   "Hob",
+   "Oven"
+  ],
+  "ingredients": [
+   {
+    "code": "potato",
+    "quantity": 900,
+    "unit": "Gram"
+   },
+   {
+    "code": "cod",
+    "quantity": 800,
+    "unit": "Gram"
+   },
+   {
+    "code": "shrimp",
+    "quantity": 200,
+    "unit": "Gram"
+   },
+   {
+    "code": "leek",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "milk",
+    "quantity": 60,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "flour",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "cream",
+    "quantity": 4,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "lemon",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "parsley",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "dill",
+    "quantity": 1,
+    "unit": "Tablespoon",
+    "optional": true
+   },
+   {
+    "code": "grated-gruyere",
+    "quantity": 25,
+    "unit": "Gram"
+   },
+   {
+    "code": "nutmeg",
+    "quantity": 1,
+    "unit": "Pinch"
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Faites cuire les pommes de terre épluchées 15 minutes dans l'eau salée, égouttez-les et écrasez-les avec 1 cuillère d'huile. Salez, poivrez.",
+   "Faites pocher le poisson 5 minutes dans le lait frémissant, puis retirez-le et gardez le lait.",
+   "Faites fondre le poireau émincé dans le reste d'huile, ajoutez la farine, puis versez le lait de cuisson en fouettant jusqu'à épaississement. Ajoutez la crème, la muscade et le jus de citron.",
+   "Préchauffez le four à 200 °C. Émiettez le poisson dans un plat, ajoutez les crevettes crues, le persil, l'aneth et le zeste de citron, puis nappez de sauce.",
+   "Couvrez de purée, parsemez de gruyère et enfournez 30 minutes jusqu'à ce que le dessus soit doré."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/52802"
+ },
+ {
+  "code": "honey-teriyaki-salmon",
+  "title": "Saumon teriyaki au miel",
+  "description": "Du saumon laqué à la poêle dans une sauce soja et miel, parsemé de sésame.",
+  "servings": 2,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 10,
+  "difficulty": 1,
+  "course": "Main",
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "salmon-fillet",
+    "quantity": 450,
+    "unit": "Gram"
+   },
+   {
+    "code": "soy-sauce",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "honey",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "sesame-seeds",
+    "quantity": 4,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   }
+  ],
+  "steps": [
+   "Mélangez la sauce soja et le miel, puis enrobez-en le saumon.",
+   "Faites chauffer l'huile à feu moyen-doux et faites cuire le saumon des deux côtés, en l'arrosant de sauce, jusqu'à ce qu'il soit cuit à cœur et que la sauce soit sirupeuse.",
+   "Parsemez de graines de sésame et servez avec du riz."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/52773"
+ },
+ {
+  "code": "garlic-prawns",
+  "title": "Crevettes à l'ail (gambas al ajillo)",
+  "description": "La tapa espagnole : des crevettes cuites dans l'huile d'olive à l'ail et au piment.",
+  "servings": 4,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 5,
+  "difficulty": 1,
+  "course": "Starter",
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "shrimp",
+    "quantity": 300,
+    "unit": "Gram"
+   },
+   {
+    "code": "garlic-clove",
+    "quantity": 3,
+    "unit": "Piece"
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 10,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "cayenne",
+    "quantity": 1,
+    "unit": "Pinch"
+   },
+   {
+    "code": "parsley",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "salt"
+   }
+  ],
+  "steps": [
+   "Décortiquez les crevettes en gardant la queue, retirez le boyau noir et salez-les légèrement.",
+   "Faites chauffer doucement l'huile avec l'ail émincé et le piment, jusqu'à ce que l'ail commence à blondir.",
+   "Ajoutez les crevettes et faites-les cuire 2 à 3 minutes en les retournant, jusqu'à ce qu'elles soient roses.",
+   "Parsemez de persil et servez bien chaud avec du pain pour saucer l'huile."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/53144"
+ },
+ {
+  "code": "prawns-feta-tomato",
+  "title": "Crevettes à la tomate et à la feta (garides saganaki)",
+  "description": "Un plat grec de crevettes dans une sauce tomate au vin blanc, gratinées à la feta.",
+  "servings": 4,
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 30,
+  "difficulty": 1,
+  "course": "Main",
+  "utensils": [
+   "Hob",
+   "Oven"
+  ],
+  "ingredients": [
+   {
+    "code": "shrimp",
+    "quantity": 500,
+    "unit": "Gram"
+   },
+   {
+    "code": "onion",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "garlic-clove",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "white-wine",
+    "quantity": 25,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "canned-tomatoes",
+    "quantity": 400,
+    "unit": "Gram"
+   },
+   {
+    "code": "feta",
+    "quantity": 200,
+    "unit": "Gram"
+   },
+   {
+    "code": "parsley",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 3,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Faites revenir l'oignon haché dans 2 cuillères d'huile jusqu'à ce qu'il soit tendre.",
+   "Ajoutez le persil, le vin, les tomates, l'ail et le reste d'huile. Laissez mijoter 15 minutes jusqu'à épaississement.",
+   "Préchauffez le four à 180 °C. Ajoutez les crevettes décortiquées à la sauce et versez le tout dans un plat.",
+   "Parsemez de feta en dés et enfournez 10 minutes, jusqu'à ce que les crevettes soient roses et la feta fondante."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/52764"
+ },
+ {
+  "code": "tuna-nicoise-warm",
+  "title": "Salade niçoise tiède au thon",
+  "description": "Une version tiède de la niçoise, avec pommes de terre rôties, œufs mollets et câpres.",
+  "servings": 4,
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 25,
+  "difficulty": 1,
+  "course": "Main",
+  "utensils": [
+   "Hob",
+   "Oven"
+  ],
+  "ingredients": [
+   {
+    "code": "potato",
+    "quantity": 450,
+    "unit": "Gram"
+   },
+   {
+    "code": "egg",
+    "quantity": 4,
+    "unit": "Piece"
+   },
+   {
+    "code": "canned-tuna",
+    "quantity": 300,
+    "unit": "Gram"
+   },
+   {
+    "code": "spinach",
+    "quantity": 100,
+    "unit": "Gram"
+   },
+   {
+    "code": "red-onion",
+    "quantity": 0.5,
+    "unit": "Piece"
+   },
+   {
+    "code": "capers",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "wine-vinegar",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 5,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Préchauffez le four à 200 °C. Coupez les pommes de terre en morceaux, mélangez-les avec 2 cuillères d'huile, du sel et du poivre, et rôtissez-les 20 minutes.",
+   "Faites cuire les œufs 8 minutes dans l'eau bouillante, passez-les sous l'eau froide, écalez-les et coupez-les en quartiers.",
+   "Préparez la vinaigrette avec le vinaigre, le reste d'huile et les câpres.",
+   "Mélangez les pommes de terre chaudes, les pousses d'épinards, l'oignon finement émincé et le thon émietté. Ajoutez les œufs et arrosez de vinaigrette."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/52852"
+ },
+ {
+  "code": "salmon-avocado-salad",
+  "title": "Salade de saumon, avocat et concombre",
+  "description": "Une salade fraîche à la menthe, avec du saumon poêlé et une vinaigrette citron vert-miel.",
+  "servings": 4,
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 10,
+  "difficulty": 1,
+  "course": "Main",
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "salmon-fillet",
+    "quantity": 400,
+    "unit": "Gram"
+   },
+   {
+    "code": "avocado",
+    "quantity": 3,
+    "unit": "Piece"
+   },
+   {
+    "code": "cucumber",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "spinach",
+    "quantity": 400,
+    "unit": "Gram"
+   },
+   {
+    "code": "mint",
+    "quantity": 4,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "lime",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "honey",
+    "quantity": 2,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 3,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Assaisonnez le saumon et frottez-le avec un peu d'huile.",
+   "Préparez la vinaigrette avec le zeste et le jus du citron vert, le miel, le reste d'huile et la menthe hachée.",
+   "Coupez les avocats en lamelles et le concombre en tranches, puis répartissez-les sur les pousses d'épinards. Arrosez de la moitié de la vinaigrette.",
+   "Faites cuire le saumon 3 à 4 minutes par face à la poêle, émiettez-le sur la salade et ajoutez le reste de vinaigrette."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/52960"
+ },
+ {
+  "code": "salmon-prawn-risotto",
+  "title": "Risotto au saumon, crevettes et asperges",
+  "description": "Un risotto au citron, garni de saumon, de crevettes et de pointes d'asperges.",
+  "servings": 3,
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 30,
+  "difficulty": 2,
+  "course": "Main",
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "arborio-rice",
+    "quantity": 150,
+    "unit": "Gram"
+   },
+   {
+    "code": "salmon-fillet",
+    "quantity": 150,
+    "unit": "Gram"
+   },
+   {
+    "code": "shrimp",
+    "quantity": 240,
+    "unit": "Gram"
+   },
+   {
+    "code": "asparagus",
+    "quantity": 6,
+    "unit": "Piece"
+   },
+   {
+    "code": "onion",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "white-wine",
+    "quantity": 12,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "vegetable-stock-cube",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "lemon",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "butter",
+    "quantity": 50,
+    "unit": "Gram"
+   },
+   {
+    "code": "parmesan",
+    "quantity": 50,
+    "unit": "Gram"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Préparez 1 L de bouillon chaud avec le cube. Faites blanchir les pointes d'asperges 2 minutes dans l'eau bouillante.",
+   "Faites fondre l'oignon haché dans le beurre sans le colorer, puis ajoutez le riz et remuez pour bien l'enrober.",
+   "Versez le vin et laissez-le s'absorber, puis ajoutez le bouillon louche par louche pendant environ 18 minutes.",
+   "5 minutes avant la fin, ajoutez le saumon en dés, les crevettes, les asperges, le zeste et le jus de citron.",
+   "Hors du feu, poivrez et ajoutez le parmesan en copeaux."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/52823"
+ },
+ {
+  "code": "sardine-puttanesca",
+  "title": "Spaghetti puttanesca aux sardines",
+  "description": "Une sauce express aux sardines en boîte, olives et piment.",
+  "servings": 4,
+  "prepTimeMinutes": 5,
+  "cookTimeMinutes": 15,
+  "difficulty": 1,
+  "course": "Main",
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "spaghetti",
+    "quantity": 300,
+    "unit": "Gram"
+   },
+   {
+    "code": "canned-sardines",
+    "quantity": 400,
+    "unit": "Gram"
+   },
+   {
+    "code": "onion",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "garlic-clove",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "chili-pepper",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "tomato-paste",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "black-olives",
+    "quantity": 70,
+    "unit": "Gram"
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "parmesan",
+    "quantity": 30,
+    "unit": "Gram",
+    "optional": true
+   }
+  ],
+  "steps": [
+   "Faites cuire les spaghetti selon le paquet.",
+   "Faites revenir l'oignon, l'ail et le piment hachés dans l'huile 3 à 4 minutes.",
+   "Ajoutez le concentré de tomate, laissez cuire 1 minute, puis les sardines avec leur sauce et un peu d'eau de cuisson. Émiettez-les à la spatule.",
+   "Ajoutez les olives et les pâtes égouttées, mélangez et servez avec du parmesan."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/52837"
+ },
+ {
+  "code": "chili-prawn-linguine",
+  "title": "Linguine aux crevettes et au piment",
+  "description": "Des pâtes vives aux crevettes, tomates cerises et petits pois, avec une sauce au citron vert.",
+  "servings": 4,
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 15,
+  "difficulty": 1,
+  "course": "Main",
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "linguine",
+    "quantity": 280,
+    "unit": "Gram"
+   },
+   {
+    "code": "shrimp",
+    "quantity": 300,
+    "unit": "Gram"
+   },
+   {
+    "code": "peas",
+    "quantity": 200,
+    "unit": "Gram"
+   },
+   {
+    "code": "cherry-tomato",
+    "quantity": 12,
+    "unit": "Piece"
+   },
+   {
+    "code": "garlic-clove",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "chili-pepper",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "basil",
+    "quantity": 10,
+    "unit": "Gram"
+   },
+   {
+    "code": "fromage-blanc",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "lime",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "sugar",
+    "quantity": 2,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Mélangez le fromage blanc, le zeste des citrons verts, le sucre, du sel et du poivre pour la sauce.",
+   "Faites cuire les pâtes, en ajoutant les petits pois pour la dernière minute, puis égouttez.",
+   "Faites revenir l'ail et le piment émincés dans l'huile, ajoutez les crevettes et faites-les cuire 3 minutes.",
+   "Ajoutez les tomates cerises coupées en deux, puis les pâtes et les petits pois. Mélangez avec la sauce, arrosez de jus de citron vert et parsemez de basilic."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/52839"
+ },
+ {
+  "code": "penne-arrabbiata",
+  "title": "Penne all'arrabbiata",
+  "description": "Des pâtes dans une sauce tomate relevée à l'ail et au piment.",
+  "servings": 4,
+  "prepTimeMinutes": 5,
+  "cookTimeMinutes": 15,
+  "difficulty": 1,
+  "course": "Main",
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "penne",
+    "quantity": 450,
+    "unit": "Gram"
+   },
+   {
+    "code": "canned-tomatoes",
+    "quantity": 400,
+    "unit": "Gram"
+   },
+   {
+    "code": "garlic-clove",
+    "quantity": 3,
+    "unit": "Piece"
+   },
+   {
+    "code": "chili-flakes",
+    "quantity": 0.5,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "oregano",
+    "quantity": 0.5,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "basil",
+    "quantity": 5,
+    "unit": "Gram"
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 6,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "parmesan",
+    "quantity": 30,
+    "unit": "Gram",
+    "optional": true
+   },
+   {
+    "code": "salt"
+   }
+  ],
+  "steps": [
+   "Faites cuire les penne dans une grande casserole d'eau bouillante salée.",
+   "Pendant ce temps, faites chauffer l'huile, ajoutez l'ail haché et faites-le dorer légèrement.",
+   "Ajoutez les tomates, le piment et l'origan, puis laissez mijoter 10 minutes.",
+   "Mélangez les pâtes égouttées à la sauce, ajoutez le basilic ciselé et servez avec du parmesan."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/52771"
+ },
+ {
+  "code": "pasta-carbonara-yolks",
+  "title": "Spaghetti carbonara aux jaunes d'œufs",
+  "description": "Une variante de la carbonara à l'italienne, liée uniquement aux jaunes d'œufs et au fromage, sans crème.",
+  "servings": 4,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 15,
+  "difficulty": 2,
+  "course": "Main",
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "spaghetti",
+    "quantity": 320,
+    "unit": "Gram"
+   },
+   {
+    "code": "egg",
+    "quantity": 6,
+    "unit": "Piece"
+   },
+   {
+    "code": "bacon-lardons",
+    "quantity": 150,
+    "unit": "Gram"
+   },
+   {
+    "code": "parmesan",
+    "quantity": 50,
+    "unit": "Gram"
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Portez une grande casserole d'eau salée à ébullition et faites cuire les spaghetti.",
+   "Séparez les jaunes des blancs (gardez les blancs pour une autre recette) et battez les jaunes avec le parmesan râpé et beaucoup de poivre.",
+   "Faites dorer les lardons sans matière grasse.",
+   "Égouttez les pâtes en gardant une louche d'eau de cuisson, versez-les dans la poêle hors du feu avec les lardons.",
+   "Ajoutez le mélange aux œufs et un peu d'eau de cuisson en remuant vivement : la chaleur des pâtes doit épaissir la sauce sans cuire les œufs. Servez aussitôt."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/52982"
+ },
+ {
+  "code": "lasagna-creme-fraiche",
+  "title": "Lasagnes à la crème fraîche et à la mozzarella",
+  "description": "Une variante des lasagnes bolognaises, avec une couche de crème fraîche à la place de la béchamel.",
+  "servings": 6,
+  "prepTimeMinutes": 30,
+  "cookTimeMinutes": 70,
+  "difficulty": 2,
+  "course": "Main",
+  "utensils": [
+   "Hob",
+   "Oven"
+  ],
+  "ingredients": [
+   {
+    "code": "lasagna-sheets",
+    "quantity": 500,
+    "unit": "Gram"
+   },
+   {
+    "code": "ground-beef",
+    "quantity": 500,
+    "unit": "Gram"
+   },
+   {
+    "code": "bacon",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "onion",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "celery",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "carrot",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "garlic-clove",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "tomato-paste",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "canned-tomatoes",
+    "quantity": 800,
+    "unit": "Gram"
+   },
+   {
+    "code": "honey",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "creme-fraiche",
+    "quantity": 400,
+    "unit": "Gram"
+   },
+   {
+    "code": "mozzarella",
+    "quantity": 125,
+    "unit": "Gram"
+   },
+   {
+    "code": "parmesan",
+    "quantity": 50,
+    "unit": "Gram"
+   },
+   {
+    "code": "basil",
+    "quantity": 5,
+    "unit": "Gram",
+    "optional": true
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Faites dorer le bacon en morceaux dans l'huile, puis ajoutez l'oignon, le céleri et la carotte hachés et laissez fondre 5 minutes.",
+   "Ajoutez l'ail et la viande, et faites-la dorer en émiettant. Ajoutez le concentré, les tomates et le miel, puis laissez mijoter 20 minutes.",
+   "Préchauffez le four à 180 °C. Mélangez la crème fraîche avec un peu de lait ou d'eau pour la détendre.",
+   "Dans un plat, alternez sauce à la viande, feuilles de lasagne et crème fraîche, en finissant par de la crème.",
+   "Couvrez de mozzarella en morceaux et de parmesan, puis enfournez 45 minutes jusqu'à ce que le dessus soit doré. Parsemez de basilic."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/52844"
+ },
+ {
+  "code": "fettuccine-alfredo",
+  "title": "Tagliatelles Alfredo",
+  "description": "Des pâtes nappées d'une sauce onctueuse au beurre, à la crème et au parmesan.",
+  "servings": 2,
+  "prepTimeMinutes": 5,
+  "cookTimeMinutes": 15,
+  "difficulty": 1,
+  "course": "Main",
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "tagliatelle",
+    "quantity": 250,
+    "unit": "Gram"
+   },
+   {
+    "code": "cream",
+    "quantity": 20,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "butter",
+    "quantity": 25,
+    "unit": "Gram"
+   },
+   {
+    "code": "cornstarch",
+    "quantity": 1,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "parmesan",
+    "quantity": 100,
+    "unit": "Gram"
+   },
+   {
+    "code": "nutmeg",
+    "quantity": 1,
+    "unit": "Pinch"
+   },
+   {
+    "code": "parsley",
+    "quantity": 1,
+    "unit": "Tablespoon",
+    "optional": true
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Faites chauffer doucement la crème, le beurre et la fécule jusqu'à léger frémissement, puis coupez le feu.",
+   "Mélangez le parmesan râpé avec la muscade et beaucoup de poivre.",
+   "Faites cuire les pâtes, égouttez-les en gardant un peu d'eau de cuisson, puis remettez-les dans la casserole.",
+   "Versez la sauce et le parmesan, mélangez en ajoutant un peu d'eau de cuisson si besoin. Parsemez de persil et servez aussitôt."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/52835"
+ },
+ {
+  "code": "butternut-sage-linguine",
+  "title": "Linguine à la crème de butternut et à la sauge",
+  "description": "La courge rôtie avec l'ail puis mixée en une sauce douce et onctueuse, sans crème.",
+  "servings": 4,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 40,
+  "difficulty": 1,
+  "course": "Main",
+  "utensils": [
+   "Hob",
+   "Oven",
+   "HandBlender"
+  ],
+  "ingredients": [
+   {
+    "code": "linguine",
+    "quantity": 350,
+    "unit": "Gram"
+   },
+   {
+    "code": "butternut",
+    "quantity": 350,
+    "unit": "Gram"
+   },
+   {
+    "code": "garlic-clove",
+    "quantity": 3,
+    "unit": "Piece"
+   },
+   {
+    "code": "sage",
+    "quantity": 1,
+    "unit": "Pinch"
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 3,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "parmesan",
+    "quantity": 30,
+    "unit": "Gram",
+    "optional": true
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Préchauffez le four à 200 °C. Mettez la butternut en cubes et les gousses d'ail dans un plat, arrosez d'huile et rôtissez 35 à 40 minutes.",
+   "Faites cuire les linguine, puis égouttez-les en gardant 40 cl d'eau de cuisson.",
+   "Mixez la courge et l'ail pelé avec l'eau de cuisson jusqu'à obtenir une sauce lisse, puis assaisonnez.",
+   "Mélangez les pâtes à la sauce et servez avec la sauge (frite quelques secondes dans l'huile si vous voulez) et du parmesan."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/52866"
+ },
+ {
+  "code": "spinach-ricotta-cannelloni",
+  "title": "Cannellonis épinards et ricotta",
+  "description": "Des feuilles de lasagne roulées autour d'une farce épinards-ricotta, cuites dans la sauce tomate.",
+  "servings": 6,
+  "prepTimeMinutes": 40,
+  "cookTimeMinutes": 45,
+  "difficulty": 2,
+  "course": "Main",
+  "utensils": [
+   "Hob",
+   "Oven"
+  ],
+  "ingredients": [
+   {
+    "code": "lasagna-sheets",
+    "quantity": 300,
+    "unit": "Gram"
+   },
+   {
+    "code": "spinach",
+    "quantity": 800,
+    "unit": "Gram"
+   },
+   {
+    "code": "ricotta",
+    "quantity": 500,
+    "unit": "Gram"
+   },
+   {
+    "code": "parmesan",
+    "quantity": 100,
+    "unit": "Gram"
+   },
+   {
+    "code": "nutmeg",
+    "quantity": 1,
+    "unit": "Pinch"
+   },
+   {
+    "code": "canned-tomatoes",
+    "quantity": 1200,
+    "unit": "Gram"
+   },
+   {
+    "code": "garlic-clove",
+    "quantity": 4,
+    "unit": "Piece"
+   },
+   {
+    "code": "sugar",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "wine-vinegar",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "basil",
+    "quantity": 10,
+    "unit": "Gram"
+   },
+   {
+    "code": "mascarpone",
+    "quantity": 250,
+    "unit": "Gram"
+   },
+   {
+    "code": "milk",
+    "quantity": 3,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "mozzarella",
+    "quantity": 125,
+    "unit": "Gram"
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 3,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Faites revenir l'ail dans l'huile 1 minute, ajoutez le sucre, le vinaigre et les tomates, puis laissez mijoter 20 minutes. Ajoutez le basilic et versez la sauce dans un grand plat.",
+   "Faites tomber les épinards dans une poêle, pressez-les pour retirer l'eau et hachez-les. Mélangez-les avec la ricotta, la moitié du parmesan, la muscade, du sel et du poivre.",
+   "Faites ramollir les feuilles de lasagne 2 minutes dans l'eau bouillante, garnissez-les de farce et roulez-les. Rangez-les sur la sauce.",
+   "Préchauffez le four à 200 °C. Mélangez le mascarpone avec le lait et nappez-en les cannellonis.",
+   "Ajoutez la mozzarella en tranches et le reste du parmesan, puis enfournez 30 minutes."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/52849"
+ },
+ {
+  "code": "ratatouille-separate-cooking",
+  "title": "Ratatouille, légumes cuits séparément",
+  "description": "Une variante de la ratatouille où chaque légume est poêlé à part avant d'être réuni, pour garder des morceaux bien distincts.",
+  "servings": 6,
+  "prepTimeMinutes": 30,
+  "cookTimeMinutes": 60,
+  "difficulty": 2,
+  "course": "Main",
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "eggplant",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "zucchini",
+    "quantity": 4,
+    "unit": "Piece"
+   },
+   {
+    "code": "bell-pepper",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "tomato",
+    "quantity": 4,
+    "unit": "Piece"
+   },
+   {
+    "code": "onion",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "garlic-clove",
+    "quantity": 3,
+    "unit": "Piece"
+   },
+   {
+    "code": "basil",
+    "quantity": 15,
+    "unit": "Gram"
+   },
+   {
+    "code": "wine-vinegar",
+    "quantity": 1,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "sugar",
+    "quantity": 1,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 5,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Coupez les aubergines, les courgettes et les poivrons en morceaux de 2 cm. Pelez les tomates et coupez-les en dés.",
+   "Faites dorer séparément les aubergines, puis les courgettes, puis les poivrons dans un peu d'huile, et réservez-les à chaque fois.",
+   "Faites fondre l'oignon émincé dans la même cocotte, ajoutez l'ail, puis les tomates, le vinaigre et le sucre. Laissez compoter 10 minutes.",
+   "Remettez les légumes, ajoutez la moitié du basilic, couvrez et laissez mijoter 30 minutes à feu doux.",
+   "Assaisonnez et ajoutez le reste du basilic avant de servir, chaud ou froid."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/52908"
+ },
+ {
+  "code": "shakshuka-cherry-feta",
+  "title": "Chakchouka aux tomates cerises et à la feta",
+  "description": "Une variante de la chakchouka avec des tomates cerises, de la coriandre et de la feta émiettée.",
+  "servings": 4,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 20,
+  "difficulty": 1,
+  "course": "Main",
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "egg",
+    "quantity": 4,
+    "unit": "Piece"
+   },
+   {
+    "code": "cherry-tomato",
+    "quantity": 800,
+    "unit": "Gram"
+   },
+   {
+    "code": "red-onion",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "chili-pepper",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "garlic-clove",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "coriander",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "sugar",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "feta",
+    "quantity": 50,
+    "unit": "Gram"
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Faites fondre les oignons, le piment, l'ail et les tiges de coriandre hachés 5 minutes dans l'huile.",
+   "Ajoutez les tomates cerises coupées en deux et le sucre, puis laissez réduire 8 à 10 minutes jusqu'à ce que la sauce épaississe.",
+   "Creusez 4 puits avec le dos d'une cuillère et cassez-y les œufs.",
+   "Couvrez et laissez cuire 6 à 8 minutes, jusqu'à ce que les blancs soient pris. Parsemez de feta et de feuilles de coriandre."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/52963"
+ },
+ {
+  "code": "chickpea-fajitas",
+  "title": "Fajitas aux pois chiches rôtis",
+  "description": "Des wraps végétariens avec pois chiches croustillants au paprika, salsa et avocat.",
+  "servings": 4,
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 25,
+  "difficulty": 1,
+  "course": "Main",
+  "utensils": [
+   "Oven"
+  ],
+  "ingredients": [
+   {
+    "code": "chickpeas",
+    "quantity": 400,
+    "unit": "Gram"
+   },
+   {
+    "code": "tortilla",
+    "quantity": 4,
+    "unit": "Piece"
+   },
+   {
+    "code": "tomato",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "red-onion",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "avocado",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "lime",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "creme-fraiche",
+    "quantity": 100,
+    "unit": "Gram"
+   },
+   {
+    "code": "harissa",
+    "quantity": 2,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "paprika",
+    "quantity": 1,
+    "unit": "Pinch"
+   },
+   {
+    "code": "wine-vinegar",
+    "quantity": 2,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "coriander",
+    "quantity": 1,
+    "unit": "Tablespoon",
+    "optional": true
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "salt"
+   }
+  ],
+  "steps": [
+   "Préchauffez le four à 200 °C. Égouttez et séchez les pois chiches, mélangez-les avec l'huile et le paprika, et rôtissez-les 20 à 25 minutes en secouant à mi-cuisson.",
+   "Mélangez les tomates en dés, l'oignon émincé et le vinaigre pour la salsa. Salez.",
+   "Écrasez l'avocat avec le jus du citron vert. Mélangez la crème fraîche avec l'harissa.",
+   "Réchauffez les tortillas et garnissez-les de pois chiches, de salsa, d'avocat et de crème à l'harissa. Parsemez de coriandre."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/52870"
+ },
+ {
+  "code": "kidney-bean-curry",
+  "title": "Curry de haricots rouges",
+  "description": "Un curry végétarien simple et économique, à servir avec du riz basmati.",
+  "servings": 4,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 30,
+  "difficulty": 1,
+  "course": "Main",
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "kidney-beans",
+    "quantity": 400,
+    "unit": "Gram"
+   },
+   {
+    "code": "canned-tomatoes",
+    "quantity": 400,
+    "unit": "Gram"
+   },
+   {
+    "code": "onion",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "garlic-clove",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "ginger",
+    "quantity": 10,
+    "unit": "Gram"
+   },
+   {
+    "code": "coriander",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "cumin",
+    "quantity": 1,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "paprika",
+    "quantity": 1,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "curry",
+    "quantity": 2,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "basmati-rice",
+    "quantity": 250,
+    "unit": "Gram",
+    "optional": true
+   },
+   {
+    "code": "vegetable-oil",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "salt"
+   }
+  ],
+  "steps": [
+   "Faites fondre l'oignon haché dans l'huile à feu doux avec une pincée de sel, jusqu'à ce qu'il commence à colorer.",
+   "Ajoutez l'ail, le gingembre râpé et les tiges de coriandre hachées, puis laissez cuire 2 minutes.",
+   "Ajoutez les épices et laissez-les griller 1 minute, puis les tomates. Laissez mijoter 10 minutes.",
+   "Ajoutez les haricots égouttés et poursuivez 10 minutes. Parsemez de feuilles de coriandre et servez avec le riz."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/52868"
+ },
+ {
+  "code": "ribollita",
+  "title": "Ribollita",
+  "description": "La soupe toscane épaisse aux haricots blancs, au chou kale et au pain.",
+  "servings": 6,
+  "prepTimeMinutes": 20,
+  "cookTimeMinutes": 50,
+  "difficulty": 1,
+  "course": "Main",
+  "utensils": [
+   "Hob",
+   "Oven"
+  ],
+  "ingredients": [
+   {
+    "code": "white-beans",
+    "quantity": 400,
+    "unit": "Gram"
+   },
+   {
+    "code": "kale",
+    "quantity": 450,
+    "unit": "Gram"
+   },
+   {
+    "code": "canned-tomatoes",
+    "quantity": 400,
+    "unit": "Gram"
+   },
+   {
+    "code": "onion",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "red-onion",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "carrot",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "celery",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "garlic-clove",
+    "quantity": 3,
+    "unit": "Piece"
+   },
+   {
+    "code": "rosemary",
+    "quantity": 1,
+    "unit": "Pinch"
+   },
+   {
+    "code": "thyme",
+    "quantity": 1,
+    "unit": "Pinch"
+   },
+   {
+    "code": "wholemeal-bread",
+    "quantity": 150,
+    "unit": "Gram"
+   },
+   {
+    "code": "parmesan",
+    "quantity": 50,
+    "unit": "Gram"
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 5,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Faites revenir l'oignon, la carotte, le céleri et l'ail hachés dans 2 cuillères d'huile 5 à 10 minutes.",
+   "Ajoutez les haricots égouttés, les tomates, 1 L d'eau, le romarin et le thym. Portez à ébullition puis laissez frémir 15 minutes.",
+   "Ajoutez le kale émincé et poursuivez 15 minutes, jusqu'à ce qu'il soit tendre.",
+   "Préchauffez le four à 240 °C. Versez la soupe dans un plat allant au four, couvrez de tranches de pain complet, d'oignon rouge émincé et de parmesan, puis arrosez du reste d'huile.",
+   "Enfournez 10 minutes jusqu'à ce que le dessus soit croustillant."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/52811"
+ },
+ {
+  "code": "pisto-eggs",
+  "title": "Pisto aux œufs",
+  "description": "La ratatouille espagnole aux poivrons, servie avec des œufs cuits directement dedans.",
+  "servings": 4,
+  "prepTimeMinutes": 20,
+  "cookTimeMinutes": 60,
+  "difficulty": 1,
+  "course": "Main",
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "onion",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "garlic-clove",
+    "quantity": 4,
+    "unit": "Piece"
+   },
+   {
+    "code": "bell-pepper",
+    "quantity": 4,
+    "unit": "Piece"
+   },
+   {
+    "code": "zucchini",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "eggplant",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "tomato",
+    "quantity": 4,
+    "unit": "Piece"
+   },
+   {
+    "code": "egg",
+    "quantity": 4,
+    "unit": "Piece"
+   },
+   {
+    "code": "oregano",
+    "quantity": 1,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "thyme",
+    "quantity": 1,
+    "unit": "Pinch"
+   },
+   {
+    "code": "bay-leaf",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "parsley",
+    "quantity": 1,
+    "unit": "Tablespoon",
+    "optional": true
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Faites fondre les oignons émincés dans l'huile 15 minutes à couvert, à feu doux, puis ajoutez l'ail.",
+   "Ajoutez les poivrons, l'origan, le thym et le laurier, et laissez cuire 15 minutes.",
+   "Ajoutez les courgettes et l'aubergine en dés, puis les tomates râpées. Laissez mijoter 25 minutes en remuant de temps en temps. Assaisonnez.",
+   "Creusez 4 puits, cassez-y les œufs, couvrez et laissez cuire 5 minutes jusqu'à ce que les blancs soient pris. Parsemez de persil."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/53160"
+ },
+ {
+  "code": "baked-falafel",
+  "title": "Galettes de falafel",
+  "description": "Des falafels faciles à base de pois chiches en conserve, poêlés plutôt que frits.",
+  "servings": 4,
+  "prepTimeMinutes": 20,
+  "cookTimeMinutes": 10,
+  "difficulty": 1,
+  "course": "Main",
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "chickpeas",
+    "quantity": 400,
+    "unit": "Gram"
+   },
+   {
+    "code": "onion",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "garlic-clove",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "cumin",
+    "quantity": 1,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "coriander",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "parsley",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "egg",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "vegetable-oil",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "salt"
+   }
+  ],
+  "steps": [
+   "Faites revenir l'oignon et l'ail hachés dans 1 cuillère d'huile 5 minutes.",
+   "Mettez-les dans un saladier avec les pois chiches égouttés et le cumin, puis écrasez le tout jusqu'à ce que les pois chiches soient bien broyés.",
+   "Ajoutez les herbes hachées et l'œuf battu, salez, puis formez de petites galettes.",
+   "Faites-les dorer 3 minutes par face dans le reste d'huile. Servez dans du pain pita avec du tzatziki et des crudités."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/53266"
+ },
+ {
+  "code": "french-herb-omelette",
+  "title": "Omelette baveuse aux fines herbes et au gruyère",
+  "description": "La vraie omelette roulée, à peine prise, parfumée à l'estragon et à la ciboulette.",
+  "servings": 1,
+  "prepTimeMinutes": 5,
+  "cookTimeMinutes": 5,
+  "difficulty": 2,
+  "course": "Main",
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "egg",
+    "quantity": 3,
+    "unit": "Piece"
+   },
+   {
+    "code": "butter",
+    "quantity": 15,
+    "unit": "Gram"
+   },
+   {
+    "code": "grated-gruyere",
+    "quantity": 25,
+    "unit": "Gram"
+   },
+   {
+    "code": "parmesan",
+    "quantity": 1,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "tarragon",
+    "quantity": 1,
+    "unit": "Pinch"
+   },
+   {
+    "code": "parsley",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "chives",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Préparez tout avant de commencer : l'omelette cuit en moins de 2 minutes.",
+   "Battez les œufs à la fourchette sans trop insister, salez et poivrez.",
+   "Faites mousser la moitié du beurre dans une poêle de 20 cm à feu moyen-vif, versez les œufs et remuez rapidement en secouant la poêle.",
+   "Quand le dessus est encore crémeux, parsemez d'herbes et de fromages, puis roulez l'omelette sur elle-même.",
+   "Glissez-la dans l'assiette et badigeonnez-la du reste de beurre fondu."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/52915"
+ },
+ {
+  "code": "breakfast-potatoes",
+  "title": "Pommes de terre sautées au bacon et au sirop d'érable",
+  "description": "Des dés de pommes de terre croustillants, salés-sucrés, pour un brunch ou un accompagnement.",
+  "servings": 2,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 25,
+  "difficulty": 1,
+  "course": "Main",
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "potato",
+    "quantity": 450,
+    "unit": "Gram"
+   },
+   {
+    "code": "bacon",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "garlic-clove",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "maple-syrup",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "parsley",
+    "quantity": 1,
+    "unit": "Tablespoon",
+    "optional": true
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Coupez les pommes de terre en dés et faites-les tremper dans l'eau froide quelques minutes, puis séchez-les.",
+   "Faites-les dorer dans l'huile 15 minutes à feu moyen en remuant régulièrement.",
+   "Ajoutez le bacon en morceaux et l'ail haché, et poursuivez 5 minutes.",
+   "Arrosez de sirop d'érable, mélangez 1 minute pour caraméliser, puis assaisonnez et parsemez de persil."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/52965"
+ },
+ {
+  "code": "creamy-tomato-soup",
+  "title": "Velouté de tomates",
+  "description": "Une grande marmite de soupe de tomates douce et crémeuse, qui se congèle très bien.",
+  "servings": 8,
+  "prepTimeMinutes": 20,
+  "cookTimeMinutes": 40,
+  "difficulty": 1,
+  "course": "Starter",
+  "utensils": [
+   "Hob",
+   "HandBlender"
+  ],
+  "ingredients": [
+   {
+    "code": "canned-tomatoes",
+    "quantity": 1.5,
+    "unit": "Kilogram"
+   },
+   {
+    "code": "tomato-sauce",
+    "quantity": 500,
+    "unit": "Gram"
+   },
+   {
+    "code": "onion",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "celery",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "carrot",
+    "quantity": 300,
+    "unit": "Gram"
+   },
+   {
+    "code": "potato",
+    "quantity": 500,
+    "unit": "Gram"
+   },
+   {
+    "code": "bay-leaf",
+    "quantity": 4,
+    "unit": "Piece"
+   },
+   {
+    "code": "tomato-paste",
+    "quantity": 5,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "sugar",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "wine-vinegar",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "vegetable-stock-cube",
+    "quantity": 3,
+    "unit": "Piece"
+   },
+   {
+    "code": "milk",
+    "quantity": 40,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 3,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Faites revenir les oignons, le céleri, les carottes et les pommes de terre en morceaux avec le laurier dans l'huile, 10 à 15 minutes à feu doux.",
+   "Ajoutez le concentré, le sucre, le vinaigre, les tomates et le coulis, puis émiettez les cubes et versez 1,5 L d'eau bouillante.",
+   "Laissez mijoter 15 à 20 minutes jusqu'à ce que les légumes soient tendres.",
+   "Retirez le laurier, mixez finement, puis ajoutez le lait. Réchauffez sans faire bouillir et assaisonnez."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/52841"
+ },
+ {
+  "code": "broccoli-blue-cheese-soup",
+  "title": "Velouté de brocoli au bleu",
+  "description": "Une soupe de brocoli onctueuse, relevée par un fromage bleu fondu.",
+  "servings": 4,
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 30,
+  "difficulty": 1,
+  "course": "Starter",
+  "utensils": [
+   "Hob",
+   "HandBlender"
+  ],
+  "ingredients": [
+   {
+    "code": "broccoli",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "roquefort",
+    "quantity": 140,
+    "unit": "Gram"
+   },
+   {
+    "code": "onion",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "celery",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "leek",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "potato",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "vegetable-stock-cube",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "butter",
+    "quantity": 15,
+    "unit": "Gram"
+   },
+   {
+    "code": "vegetable-oil",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Faites fondre l'oignon haché dans l'huile à feu moyen.",
+   "Ajoutez le céleri, le poireau, la pomme de terre en dés et le beurre. Couvrez et laissez suer 5 minutes.",
+   "Versez 1 L de bouillon préparé avec le cube et laissez cuire 10 minutes.",
+   "Ajoutez le brocoli en fleurettes et poursuivez 5 minutes, puis mixez.",
+   "Hors du feu, ajoutez le fromage émietté et mélangez jusqu'à ce qu'il fonde. Poivrez, le fromage sale déjà."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/52842"
+ },
+ {
+  "code": "french-onion-soup-white-wine",
+  "title": "Soupe à l'oignon au vin blanc et au gruyère",
+  "description": "Une variante de la soupe à l'oignon, plus riche en vin blanc, avec des oignons caramélisés au sucre.",
+  "servings": 4,
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 60,
+  "difficulty": 2,
+  "course": "Starter",
+  "utensils": [
+   "Hob",
+   "Oven"
+  ],
+  "ingredients": [
+   {
+    "code": "onion",
+    "quantity": 1,
+    "unit": "Kilogram"
+   },
+   {
+    "code": "garlic-clove",
+    "quantity": 4,
+    "unit": "Piece"
+   },
+   {
+    "code": "butter",
+    "quantity": 50,
+    "unit": "Gram"
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "sugar",
+    "quantity": 1,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "flour",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "white-wine",
+    "quantity": 25,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "beef-stock-cube",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "baguette",
+    "quantity": 0.5,
+    "unit": "Piece"
+   },
+   {
+    "code": "grated-gruyere",
+    "quantity": 140,
+    "unit": "Gram"
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Faites fondre le beurre avec l'huile, ajoutez les oignons émincés et laissez-les ramollir 10 minutes à couvert.",
+   "Ajoutez le sucre et poursuivez 20 minutes en remuant souvent, jusqu'à ce que les oignons soient bien caramélisés. Ajoutez l'ail les 5 dernières minutes.",
+   "Saupoudrez de farine et remuez 2 minutes, puis versez le vin blanc et 1 L de bouillon préparé avec les cubes. Laissez frémir 20 minutes.",
+   "Versez la soupe dans des bols allant au four, posez dessus des tranches de baguette grillées et couvrez de gruyère.",
+   "Passez sous le gril jusqu'à ce que le fromage soit doré et bouillonnant."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/52903"
+ },
+ {
+  "code": "quick-gazpacho",
+  "title": "Gazpacho express",
+  "description": "Un gazpacho mixé en 5 minutes à partir de coulis de tomate et de poivron.",
+  "servings": 2,
+  "prepTimeMinutes": 5,
+  "cookTimeMinutes": 0,
+  "difficulty": 1,
+  "course": "Starter",
+  "utensils": [
+   "Blender"
+  ],
+  "ingredients": [
+   {
+    "code": "tomato-sauce",
+    "quantity": 250,
+    "unit": "Gram"
+   },
+   {
+    "code": "bell-pepper",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "chili-pepper",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "garlic-clove",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "wine-vinegar",
+    "quantity": 1,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "lime",
+    "quantity": 0.5,
+    "unit": "Piece"
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Mixez le coulis, le poivron et le piment épépinés, l'ail, le vinaigre et le jus de citron vert jusqu'à obtenir une soupe lisse.",
+   "Assaisonnez, puis servez très frais avec quelques glaçons et un filet d'huile d'olive."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/53173"
+ },
+ {
+  "code": "apple-berry-crumble",
+  "title": "Crumble pommes et fruits rouges",
+  "description": "Une variante du crumble aux pommes, avec des fruits rouges et une pâte cuite à part pour qu'elle reste bien croustillante.",
+  "servings": 4,
+  "prepTimeMinutes": 20,
+  "cookTimeMinutes": 40,
+  "difficulty": 1,
+  "course": "Dessert",
+  "utensils": [
+   "Hob",
+   "Oven"
+  ],
+  "ingredients": [
+   {
+    "code": "apple",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "frozen-berries",
+    "quantity": 120,
+    "unit": "Gram"
+   },
+   {
+    "code": "flour",
+    "quantity": 120,
+    "unit": "Gram"
+   },
+   {
+    "code": "sugar",
+    "quantity": 60,
+    "unit": "Gram"
+   },
+   {
+    "code": "brown-sugar",
+    "quantity": 30,
+    "unit": "Gram"
+   },
+   {
+    "code": "butter",
+    "quantity": 90,
+    "unit": "Gram"
+   },
+   {
+    "code": "cinnamon",
+    "quantity": 1,
+    "unit": "Pinch"
+   },
+   {
+    "code": "ice-cream",
+    "quantity": 50,
+    "unit": "Centiliter",
+    "optional": true
+   }
+  ],
+  "steps": [
+   "Préchauffez le four à 190 °C. Mélangez la farine et le sucre, ajoutez 60 g de beurre en dés et sablez du bout des doigts sans trop travailler.",
+   "Étalez ce sable sur une plaque et faites-le cuire 15 minutes jusqu'à ce qu'il soit doré.",
+   "Pendant ce temps, faites fondre le reste du beurre avec la cassonade, ajoutez les pommes en dés et laissez-les compoter 3 minutes. Ajoutez les fruits rouges et la cannelle, puis poursuivez 3 minutes.",
+   "Versez les fruits dans un plat, couvrez du crumble cuit et remettez 5 à 10 minutes au four. Servez tiède, avec de la glace si vous voulez."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/52893"
+ },
+ {
+  "code": "raspberry-brownies",
+  "title": "Brownies au chocolat et aux framboises",
+  "description": "Des brownies fondants aux deux chocolats, piqués de framboises.",
+  "servings": 16,
+  "prepTimeMinutes": 20,
+  "cookTimeMinutes": 30,
+  "difficulty": 1,
+  "course": "Dessert",
+  "utensils": [
+   "Hob",
+   "Oven"
+  ],
+  "ingredients": [
+   {
+    "code": "dark-chocolate",
+    "quantity": 200,
+    "unit": "Gram"
+   },
+   {
+    "code": "milk-chocolate",
+    "quantity": 100,
+    "unit": "Gram"
+   },
+   {
+    "code": "salted-butter",
+    "quantity": 250,
+    "unit": "Gram"
+   },
+   {
+    "code": "brown-sugar",
+    "quantity": 400,
+    "unit": "Gram"
+   },
+   {
+    "code": "egg",
+    "quantity": 4,
+    "unit": "Piece"
+   },
+   {
+    "code": "flour",
+    "quantity": 140,
+    "unit": "Gram"
+   },
+   {
+    "code": "cocoa",
+    "quantity": 50,
+    "unit": "Gram"
+   },
+   {
+    "code": "raspberry",
+    "quantity": 200,
+    "unit": "Gram"
+   }
+  ],
+  "steps": [
+   "Préchauffez le four à 180 °C et chemisez un moule de 20 x 30 cm de papier cuisson.",
+   "Faites fondre doucement les chocolats, le beurre et la cassonade en remuant, puis retirez du feu.",
+   "Incorporez les œufs un par un, puis la farine et le cacao tamisés.",
+   "Versez dans le moule, répartissez les framboises dessus et enfournez 30 minutes : le centre doit rester légèrement tremblotant.",
+   "Laissez refroidir complètement avant de couper en carrés."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/52860"
+ },
+ {
+  "code": "new-york-cheesecake",
+  "title": "Cheesecake new-yorkais",
+  "description": "Le gâteau au fromage dense et crémeux, sur une base de biscuits, recouvert de crème aigre.",
+  "servings": 12,
+  "prepTimeMinutes": 30,
+  "cookTimeMinutes": 60,
+  "difficulty": 3,
+  "course": "Dessert",
+  "utensils": [
+   "Hob",
+   "Oven"
+  ],
+  "ingredients": [
+   {
+    "code": "plain-biscuits",
+    "quantity": 140,
+    "unit": "Gram"
+   },
+   {
+    "code": "butter",
+    "quantity": 85,
+    "unit": "Gram"
+   },
+   {
+    "code": "cream-cheese",
+    "quantity": 900,
+    "unit": "Gram"
+   },
+   {
+    "code": "sugar",
+    "quantity": 270,
+    "unit": "Gram"
+   },
+   {
+    "code": "flour",
+    "quantity": 3,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "lemon",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "vanilla-extract",
+    "quantity": 1,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "egg",
+    "quantity": 3,
+    "unit": "Piece"
+   },
+   {
+    "code": "creme-fraiche",
+    "quantity": 400,
+    "unit": "Gram"
+   }
+  ],
+  "steps": [
+   "Préchauffez le four à 180 °C. Mélangez les biscuits écrasés, le beurre fondu et 1 cuillère de sucre, tassez dans un moule à charnière de 23 cm et faites cuire 10 minutes.",
+   "Montez le four à 220 °C. Battez le fromage à tartiner avec 250 g de sucre, la farine, la vanille et 1 cuillère de jus de citron, puis ajoutez les œufs un par un et 250 g de crème fraîche, sans trop fouetter.",
+   "Versez sur la base et enfournez 10 minutes, puis baissez à 110 °C et poursuivez 25 minutes. Éteignez le four et laissez le gâteau dedans 2 heures, porte entrouverte.",
+   "Mélangez le reste de crème fraîche, le reste de sucre et 2 cuillères à café de jus de citron, étalez sur le gâteau refroidi.",
+   "Réfrigérez au moins une nuit avant de démouler."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/52858"
+ },
+ {
+  "code": "tarte-tatin",
+  "title": "Tarte Tatin",
+  "description": "La tarte renversée aux pommes caramélisées dans le beurre, sous une pâte feuilletée.",
+  "servings": 6,
+  "prepTimeMinutes": 25,
+  "cookTimeMinutes": 45,
+  "difficulty": 2,
+  "course": "Dessert",
+  "utensils": [
+   "Hob",
+   "Oven"
+  ],
+  "ingredients": [
+   {
+    "code": "apple",
+    "quantity": 6,
+    "unit": "Piece"
+   },
+   {
+    "code": "puff-pastry",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "sugar",
+    "quantity": 100,
+    "unit": "Gram"
+   },
+   {
+    "code": "butter",
+    "quantity": 85,
+    "unit": "Gram"
+   },
+   {
+    "code": "creme-fraiche",
+    "quantity": 150,
+    "unit": "Gram",
+    "optional": true
+   }
+  ],
+  "steps": [
+   "Découpez un disque de pâte de 24 cm, piquez-le et gardez-le au frais. Préchauffez le four à 180 °C.",
+   "Pelez les pommes, coupez-les en quartiers et retirez le cœur.",
+   "Dans une poêle de 20 cm allant au four, faites fondre le sucre avec 2 cuillères d'eau jusqu'à obtenir un caramel ambré, puis ajoutez le beurre hors du feu.",
+   "Rangez les quartiers de pommes serrés dans le caramel, faites-les cuire 10 minutes à feu doux, puis posez la pâte dessus en rentrant les bords.",
+   "Enfournez 25 à 30 minutes jusqu'à ce que la pâte soit dorée. Laissez tiédir 10 minutes, puis retournez sur un plat. Servez avec de la crème fraîche."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/52909"
+ },
+ {
+  "code": "pear-tarte-tatin",
+  "title": "Tarte Tatin aux poires et à la cannelle",
+  "description": "Une variante de la tarte Tatin, avec des poires caramélisées et parfumées aux épices.",
+  "servings": 6,
+  "prepTimeMinutes": 25,
+  "cookTimeMinutes": 40,
+  "difficulty": 2,
+  "course": "Dessert",
+  "utensils": [
+   "Hob",
+   "Oven"
+  ],
+  "ingredients": [
+   {
+    "code": "pear",
+    "quantity": 6,
+    "unit": "Piece"
+   },
+   {
+    "code": "puff-pastry",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "sugar",
+    "quantity": 100,
+    "unit": "Gram"
+   },
+   {
+    "code": "butter",
+    "quantity": 100,
+    "unit": "Gram"
+   },
+   {
+    "code": "cinnamon",
+    "quantity": 1,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "four-spice",
+    "quantity": 1,
+    "unit": "Pinch",
+    "optional": true
+   }
+  ],
+  "steps": [
+   "Épluchez les poires, coupez-les en deux et retirez le cœur. Préchauffez le four à 200 °C.",
+   "Dans une poêle de 20 cm allant au four, faites chauffer le sucre, le beurre et les épices jusqu'à obtenir un caramel blond.",
+   "Rangez les demi-poires côté bombé vers le bas, serrées, et laissez-les cuire 10 à 15 minutes dans le caramel.",
+   "Couvrez d'un disque de pâte feuilletée en rentrant les bords et enfournez 25 minutes.",
+   "Laissez reposer 5 minutes puis retournez la tarte sur un plat."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/52916"
+ },
+ {
+  "code": "caramel-flan",
+  "title": "Flan au caramel à la vanille",
+  "description": "Le flan aux œufs et au lait, cuit au bain-marie dans un caramel blond.",
+  "servings": 4,
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 45,
+  "difficulty": 2,
+  "course": "Dessert",
+  "utensils": [
+   "Hob",
+   "Oven"
+  ],
+  "ingredients": [
+   {
+    "code": "milk",
+    "quantity": 350,
+    "unit": "Milliliter"
+   },
+   {
+    "code": "sugar",
+    "quantity": 145,
+    "unit": "Gram"
+   },
+   {
+    "code": "egg",
+    "quantity": 6,
+    "unit": "Piece"
+   },
+   {
+    "code": "vanilla-pod",
+    "quantity": 1,
+    "unit": "Piece"
+   }
+  ],
+  "steps": [
+   "Faites fondre 100 g de sucre à sec dans une poêle en la faisant tourner, sans remuer, jusqu'à obtenir un caramel ambré. Versez-le au fond de 4 ramequins.",
+   "Faites chauffer le lait avec la gousse de vanille fendue et grattée, puis laissez infuser 10 minutes.",
+   "Fouettez 2 œufs entiers et 4 jaunes avec le reste du sucre, puis versez le lait chaud dessus en remuant.",
+   "Préchauffez le four à 160 °C. Répartissez la crème dans les ramequins et faites cuire 40 minutes au bain-marie.",
+   "Laissez refroidir puis réfrigérez au moins 3 heures. Démoulez en passant une lame autour."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/53322"
+ },
+ {
+  "code": "white-chocolate-creme-brulee",
+  "title": "Crème brûlée au chocolat blanc",
+  "description": "Une crème brûlée plus gourmande, avec du chocolat blanc fondu dans la crème.",
+  "servings": 6,
+  "prepTimeMinutes": 20,
+  "cookTimeMinutes": 35,
+  "difficulty": 2,
+  "course": "Dessert",
+  "utensils": [
+   "Hob",
+   "Oven"
+  ],
+  "ingredients": [
+   {
+    "code": "cream",
+    "quantity": 57,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "white-chocolate",
+    "quantity": 100,
+    "unit": "Gram"
+   },
+   {
+    "code": "vanilla-pod",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "egg",
+    "quantity": 6,
+    "unit": "Piece"
+   },
+   {
+    "code": "sugar",
+    "quantity": 60,
+    "unit": "Gram"
+   }
+  ],
+  "steps": [
+   "Faites chauffer la crème avec le chocolat et la gousse de vanille fendue jusqu'à ce que le chocolat fonde, puis laissez infuser 10 minutes hors du feu.",
+   "Préchauffez le four à 160 °C. Fouettez les jaunes d'œufs avec 2 cuillères de sucre jusqu'à ce qu'ils blanchissent.",
+   "Versez la crème chaude sur les jaunes en remuant, puis répartissez dans 6 ramequins.",
+   "Faites cuire 25 à 30 minutes au bain-marie : les crèmes doivent rester légèrement tremblotantes. Laissez refroidir et réfrigérez.",
+   "Au moment de servir, saupoudrez du reste de sucre et caramélisez sous le gril ou au chalumeau."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/52917"
+ },
+ {
+  "code": "carrot-cake",
+  "title": "Carrot cake",
+  "description": "Le gâteau moelleux aux carottes et aux noix, recouvert d'un glaçage au fromage frais.",
+  "servings": 12,
+  "prepTimeMinutes": 30,
+  "cookTimeMinutes": 60,
+  "difficulty": 2,
+  "course": "Dessert",
+  "utensils": [
+   "Oven",
+   "StandMixer"
+  ],
+  "ingredients": [
+   {
+    "code": "carrot",
+    "quantity": 500,
+    "unit": "Gram"
+   },
+   {
+    "code": "flour",
+    "quantity": 400,
+    "unit": "Gram"
+   },
+   {
+    "code": "sugar",
+    "quantity": 450,
+    "unit": "Gram"
+   },
+   {
+    "code": "vegetable-oil",
+    "quantity": 45,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "egg",
+    "quantity": 5,
+    "unit": "Piece"
+   },
+   {
+    "code": "baking-powder",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "cinnamon",
+    "quantity": 2,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "walnuts",
+    "quantity": 150,
+    "unit": "Gram"
+   },
+   {
+    "code": "cream-cheese",
+    "quantity": 200,
+    "unit": "Gram"
+   },
+   {
+    "code": "butter",
+    "quantity": 100,
+    "unit": "Gram"
+   },
+   {
+    "code": "icing-sugar",
+    "quantity": 150,
+    "unit": "Gram"
+   },
+   {
+    "code": "salt",
+    "quantity": 0.5,
+    "unit": "Teaspoon"
+   }
+  ],
+  "steps": [
+   "Préchauffez le four à 160 °C et chemisez un moule à charnière de 26 cm.",
+   "Mélangez la farine, le sucre, l'huile, les œufs, la levure, la cannelle et le sel jusqu'à obtenir une pâte homogène.",
+   "Incorporez les carottes râpées et les noix concassées, versez dans le moule et enfournez environ 1 heure : une lame doit ressortir sèche.",
+   "Laissez refroidir complètement.",
+   "Pour le glaçage, fouettez le beurre mou avec le sucre glace, puis ajoutez le fromage frais. Étalez sur le gâteau."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/52897"
+ },
+ {
+  "code": "bread-butter-pudding",
+  "title": "Pudding au pain et au beurre",
+  "description": "Le dessert anglais aux tranches de pain beurrées, raisins secs et crème à la cannelle.",
+  "servings": 4,
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 40,
+  "difficulty": 1,
+  "course": "Dessert",
+  "utensils": [
+   "Oven"
+  ],
+  "ingredients": [
+   {
+    "code": "sandwich-bread",
+    "quantity": 8,
+    "unit": "Piece"
+   },
+   {
+    "code": "butter",
+    "quantity": 25,
+    "unit": "Gram"
+   },
+   {
+    "code": "raisins",
+    "quantity": 50,
+    "unit": "Gram"
+   },
+   {
+    "code": "cinnamon",
+    "quantity": 2,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "milk",
+    "quantity": 35,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "cream",
+    "quantity": 5,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "egg",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "sugar",
+    "quantity": 25,
+    "unit": "Gram"
+   },
+   {
+    "code": "nutmeg",
+    "quantity": 1,
+    "unit": "Pinch"
+   }
+  ],
+  "steps": [
+   "Beurrez un plat d'environ 1 L. Retirez la croûte du pain, beurrez les tranches d'un côté et coupez-les en triangles.",
+   "Alternez couches de pain, côté beurré vers le haut, raisins secs et cannelle, en finissant par du pain.",
+   "Faites tiédir le lait et la crème. Fouettez les œufs avec les trois quarts du sucre, puis versez le lait chaud dessus.",
+   "Versez sur le pain, saupoudrez de muscade et du reste de sucre, puis laissez imbiber 30 minutes.",
+   "Préchauffez le four à 180 °C et enfournez 30 à 40 minutes jusqu'à ce que le dessus soit doré."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/52792"
+ },
+ {
+  "code": "crema-catalana",
+  "title": "Crème catalane",
+  "description": "La cousine espagnole de la crème brûlée, parfumée aux agrumes et à la cannelle.",
+  "servings": 6,
+  "prepTimeMinutes": 20,
+  "cookTimeMinutes": 15,
+  "difficulty": 2,
+  "course": "Dessert",
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "milk",
+    "quantity": 40,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "cream",
+    "quantity": 15,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "cinnamon",
+    "quantity": 0.5,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "orange",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "lemon",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "egg",
+    "quantity": 7,
+    "unit": "Piece"
+   },
+   {
+    "code": "sugar",
+    "quantity": 175,
+    "unit": "Gram"
+   },
+   {
+    "code": "cornstarch",
+    "quantity": 45,
+    "unit": "Gram"
+   }
+  ],
+  "steps": [
+   "Faites chauffer le lait et la crème avec la cannelle et les zestes d'orange et de citron, sans bouillir, puis laissez infuser 30 minutes à couvert.",
+   "Fouettez les jaunes d'œufs avec 100 g de sucre et la fécule.",
+   "Filtrez le lait, reversez-le sur les jaunes en fouettant, puis remettez sur feu doux en remuant jusqu'à ce que la crème épaississe.",
+   "Répartissez dans des ramequins et réfrigérez au moins 4 heures.",
+   "Au moment de servir, saupoudrez du reste de sucre et caramélisez au chalumeau ou sous le gril."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/53148"
+ },
+ {
+  "code": "banana-pancakes",
+  "title": "Pancakes à la banane",
+  "description": "Des pancakes sans farine, juste banane et œufs, servis avec des framboises.",
+  "servings": 2,
+  "prepTimeMinutes": 5,
+  "cookTimeMinutes": 10,
+  "difficulty": 1,
+  "course": "Dessert",
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "banana",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "egg",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "baking-powder",
+    "quantity": 1,
+    "unit": "Gram"
+   },
+   {
+    "code": "vanilla-extract",
+    "quantity": 1,
+    "unit": "Teaspoon",
+    "optional": true
+   },
+   {
+    "code": "raspberry",
+    "quantity": 125,
+    "unit": "Gram"
+   },
+   {
+    "code": "walnuts",
+    "quantity": 25,
+    "unit": "Gram",
+    "optional": true
+   },
+   {
+    "code": "vegetable-oil",
+    "quantity": 1,
+    "unit": "Teaspoon"
+   }
+  ],
+  "steps": [
+   "Écrasez la banane à la fourchette jusqu'à obtenir une purée épaisse, puis ajoutez les œufs, une pincée de levure et la vanille.",
+   "Faites chauffer une poêle antiadhésive huilée à feu moyen et versez de petites louches de pâte.",
+   "Faites cuire 1 à 2 minutes par face, délicatement : ces pancakes sont plus fragiles que les classiques.",
+   "Servez avec les framboises et les noix concassées."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/52855"
+ },
+ {
+  "code": "peanut-butter-cookies",
+  "title": "Cookies au beurre de cacahuète",
+  "description": "Des cookies à trois ingrédients, prêts en un quart d'heure.",
+  "servings": 12,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 10,
+  "difficulty": 1,
+  "course": "Dessert",
+  "utensils": [
+   "Oven"
+  ],
+  "ingredients": [
+   {
+    "code": "peanut-butter",
+    "quantity": 250,
+    "unit": "Gram"
+   },
+   {
+    "code": "sugar",
+    "quantity": 100,
+    "unit": "Gram"
+   },
+   {
+    "code": "egg",
+    "quantity": 1,
+    "unit": "Piece"
+   }
+  ],
+  "steps": [
+   "Préchauffez le four à 180 °C.",
+   "Mélangez le beurre de cacahuète, le sucre et l'œuf.",
+   "Formez des boules de la taille d'une noix, posez-les sur une plaque et aplatissez-les avec le dos d'une fourchette pour dessiner un quadrillage.",
+   "Enfournez 8 à 10 minutes et laissez refroidir sur la plaque : ils durcissent en refroidissant."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/52958"
+ },
+ {
+  "code": "dutch-apple-cake",
+  "title": "Gâteau aux pommes à la cannelle",
+  "description": "Un gâteau néerlandais léger et aérien, garni de lamelles de pommes à la cannelle.",
+  "servings": 8,
+  "prepTimeMinutes": 20,
+  "cookTimeMinutes": 45,
+  "difficulty": 1,
+  "course": "Dessert",
+  "utensils": [
+   "Oven",
+   "HandMixer"
+  ],
+  "ingredients": [
+   {
+    "code": "egg",
+    "quantity": 4,
+    "unit": "Piece"
+   },
+   {
+    "code": "sugar",
+    "quantity": 200,
+    "unit": "Gram"
+   },
+   {
+    "code": "flour",
+    "quantity": 200,
+    "unit": "Gram"
+   },
+   {
+    "code": "baking-powder",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "butter",
+    "quantity": 200,
+    "unit": "Gram"
+   },
+   {
+    "code": "vanilla-extract",
+    "quantity": 1,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "cinnamon",
+    "quantity": 1,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "apple",
+    "quantity": 3,
+    "unit": "Piece"
+   },
+   {
+    "code": "icing-sugar",
+    "quantity": 1,
+    "unit": "Tablespoon",
+    "optional": true
+   },
+   {
+    "code": "salt",
+    "quantity": 1,
+    "unit": "Pinch"
+   }
+  ],
+  "steps": [
+   "Préchauffez le four à 180 °C et chemisez un moule à manqué.",
+   "Fouettez les œufs avec le sucre jusqu'à ce que le mélange triple de volume.",
+   "Incorporez délicatement la farine tamisée avec la levure et le sel, puis le beurre fondu tiédi et la vanille.",
+   "Versez dans le moule et couvrez de lamelles de pommes mélangées à la cannelle.",
+   "Enfournez 45 minutes, laissez refroidir et saupoudrez de sucre glace."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/53380"
+ },
+ {
+  "code": "strawberries-romanoff",
+  "title": "Fraises Romanoff",
+  "description": "Des fraises macérées au jus d'orange et au sucre, sous une crème fouettée.",
+  "servings": 4,
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 0,
+  "difficulty": 1,
+  "course": "Dessert",
+  "utensils": [
+   "HandMixer"
+  ],
+  "ingredients": [
+   {
+    "code": "strawberry",
+    "quantity": 500,
+    "unit": "Gram"
+   },
+   {
+    "code": "sugar",
+    "quantity": 4,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "orange-juice",
+    "quantity": 6,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "cream",
+    "quantity": 25,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "creme-fraiche",
+    "quantity": 60,
+    "unit": "Gram"
+   },
+   {
+    "code": "icing-sugar",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   }
+  ],
+  "steps": [
+   "Coupez les fraises en quartiers, mélangez-les avec le sucre et le jus d'orange (ou une liqueur d'orange), puis laissez macérer 1 à 2 heures au frais.",
+   "Fouettez la crème bien froide avec le sucre glace jusqu'à ce qu'elle soit ferme, puis incorporez la crème fraîche.",
+   "Répartissez les fraises dans des coupes et couvrez de crème."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/53082"
+ },
+ {
+  "code": "lemon-madeira-cake",
+  "title": "Cake au citron (madeira cake)",
+  "description": "Le quatre-quarts anglais au citron, dense et moelleux.",
+  "servings": 8,
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 50,
+  "difficulty": 1,
+  "course": "Dessert",
+  "utensils": [
+   "Oven",
+   "HandMixer"
+  ],
+  "ingredients": [
+   {
+    "code": "butter",
+    "quantity": 175,
+    "unit": "Gram"
+   },
+   {
+    "code": "sugar",
+    "quantity": 175,
+    "unit": "Gram"
+   },
+   {
+    "code": "egg",
+    "quantity": 3,
+    "unit": "Piece"
+   },
+   {
+    "code": "flour",
+    "quantity": 250,
+    "unit": "Gram"
+   },
+   {
+    "code": "baking-powder",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "milk",
+    "quantity": 3,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "lemon",
+    "quantity": 1,
+    "unit": "Piece"
+   }
+  ],
+  "steps": [
+   "Préchauffez le four à 180 °C et beurrez un moule rond de 18 cm.",
+   "Fouettez le beurre mou et le sucre jusqu'à ce que le mélange soit pâle et mousseux.",
+   "Ajoutez les œufs un par un en ajoutant une cuillère de farine avec chacun pour éviter que la pâte tranche.",
+   "Incorporez le reste de farine mélangée à la levure, le zeste de citron et le lait.",
+   "Enfournez 45 à 50 minutes, jusqu'à ce qu'une lame ressorte sèche."
+  ],
+  "source": "Adaptée de TheMealDB",
+  "sourceUrl": "https://www.themealdb.com/meal/52900"
  }
 ]
