@@ -640,6 +640,10 @@ namespace RecipeApp.Api.Data.Migrations
                     b.Property<DateTime>("AddedAt")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<string>("DisplayUnit")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
                     b.Property<DateOnly?>("ExpiryDate")
                         .HasColumnType("date");
 
