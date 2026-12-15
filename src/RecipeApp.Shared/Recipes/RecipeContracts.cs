@@ -23,7 +23,9 @@ public record RecipeDetailsDto(
 	bool IsShipped,
 	List<string> Utensils,
 	List<RecipeIngredientDto> Ingredients,
-	List<string> Steps);
+	List<string> Steps,
+	string? Source = null,
+	string? SourceUrl = null);
 
 // Quantity null or 0 means "to taste" (salt, pepper...)
 public record SaveRecipeIngredient(int IngredientId, decimal? Quantity, InputUnit? Unit, bool IsOptional);
@@ -39,4 +41,6 @@ public record SaveRecipeRequest(
 	List<SaveRecipeIngredient> Ingredients,
 	List<string> Steps,
 	List<string>? Utensils,
-	string? Course = null);
+	string? Course = null,
+	string? Source = null,
+	string? SourceUrl = null);

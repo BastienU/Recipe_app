@@ -18,6 +18,8 @@ public static class RecipeWriter
 	private const int MaxSteps = 50;
 	private const int MaxServings = 50;
 	private const int MaxMinutes = 2880;
+	private const int MaxSourceLength = 200;
+	private const int MaxSourceUrlLength = 500;
 
 	/// <summary>
 	/// Checks the request and copies it into the recipe, replacing its ingredients, steps and utensils.
@@ -44,6 +46,12 @@ public static class RecipeWriter
 		var course = recipe.Course;
 		if (request.Course is not null && !(Enum.TryParse(request.Course, out course) && Enum.IsDefined(course)))
 			errors["Course"] = ["Course must be Starter, Main or Dessert."];
+		var source = string.IsNullOrWhiteSpace(request.Source) ? null : request.Source.Trim();
+		var sourceUrl = string.IsNullOrWhiteSpace(request.SourceUrl) ? null : request.SourceUrl.Trim();
+		if (source?.Length > MaxSourceLength)
+			errors["Source"] = [$"The source is at most {MaxSourceLength} characters."];
+		if (sourceUrl is not null && (sourceUrl.Length > MaxSourceUrlLength || !Uri.TryCreate(sourceUrl, UriKind.Absolute, out var link) || link.Scheme is not ("http" or "https")))
+			errors["SourceUrl"] = ["The source link must be a web address (http or https)."];
 		if (steps.Count == 0 || steps.Count > MaxSteps || steps.Any(s => s.Length > MaxStepLength))
 			errors["Steps"] = [$"A recipe needs 1 to {MaxSteps} steps of at most {MaxStepLength} characters."];
 		if (requestedIngredients.Count == 0)
@@ -106,6 +114,8 @@ public static class RecipeWriter
 		recipe.CookTimeMinutes = request.CookTimeMinutes;
 		recipe.Difficulty = (Difficulty)request.Difficulty;
 		recipe.Course = course;
+		recipe.Source = source;
+		recipe.SourceUrl = sourceUrl;
 		ReplaceIngredients(recipe, recipeIngredients);
 		ReplaceSteps(recipe, steps);
 		ReplaceUtensils(recipe, utensils.Distinct().ToList());

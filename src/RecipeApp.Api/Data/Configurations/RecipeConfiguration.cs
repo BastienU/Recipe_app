@@ -14,6 +14,8 @@ public class RecipeConfiguration : IEntityTypeConfiguration<Recipe>
 		builder.Property(r => r.Title).HasMaxLength(150);
 		builder.Property(r => r.Description).HasMaxLength(2000);
 		builder.Property(r => r.Language).HasMaxLength(5);
+		builder.Property(r => r.Source).HasMaxLength(200);
+		builder.Property(r => r.SourceUrl).HasMaxLength(500);
 		// Recipes written before courses existed become main dishes
 		builder.Property(r => r.Course).HasConversion<string>().HasMaxLength(20).HasDefaultValue(Course.Main);
 		builder.ToTable(t =>

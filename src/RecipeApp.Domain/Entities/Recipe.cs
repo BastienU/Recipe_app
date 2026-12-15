@@ -22,6 +22,10 @@ public class Recipe
 	public Difficulty Difficulty { get; set; }
 	public Course Course { get; set; } = Course.Main;
 
+	// Where the recipe comes from ("Adaptée de TheMealDB", "Simplissime, p. 42"), shown under the steps
+	public string? Source { get; set; }
+	public string? SourceUrl { get; set; }
+
 	// Null for shipped recipes, and if the author deleted their account: the recipe stays available
 	public int? AuthorId { get; set; }
 	public DateTime CreatedAt { get; set; } = DateTime.UtcNow;

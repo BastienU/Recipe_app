@@ -157,6 +157,20 @@ else
 					<li>@step</li>
 				}
 			</ol>
+			@if (recipe.Source is not null || recipe.SourceUrl is not null)
+			{
+				<p class="recipe-source">
+					Source :
+					@if (recipe.SourceUrl is not null)
+					{
+						<a href="@recipe.SourceUrl" target="_blank" rel="noopener noreferrer">@(recipe.Source ?? recipe.SourceUrl)</a>
+					}
+					else
+					{
+						@recipe.Source
+					}
+				</p>
+			}
 		</div>
 	</div>
 }

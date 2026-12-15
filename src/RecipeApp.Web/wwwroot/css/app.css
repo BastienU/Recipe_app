@@ -519,3 +519,11 @@ code {
 		opacity: 1;
 	}
 }
+
+/* Where a recipe comes from, under its steps */
+.recipe-source {
+	margin-top: 1rem;
+	font-size: 0.875rem;
+	color: var(--ink-soft);
+	overflow-wrap: anywhere;
+}

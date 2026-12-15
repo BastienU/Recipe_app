@@ -114,6 +114,16 @@ else
 		}
 		<button class="btn btn-sm btn-outline-primary mb-4" @onclick="() => steps.Add(new StepLine())">+ Ajouter une étape</button>
 
+		<h2 class="h5">Source <small class="text-muted">(facultatif)</small></h2>
+		<div class="row g-2 mb-4">
+			<div class="col-md-6">
+				<input class="form-control" maxlength="200" placeholder="ex. : Simplissime, p. 42" @bind="source" />
+			</div>
+			<div class="col-md-6">
+				<input type="url" class="form-control" maxlength="500" placeholder="Lien, si elle vient d'un site" @bind="sourceUrl" />
+			</div>
+		</div>
+
 		@if (saveError is not null)
 		{
 			<div class="alert alert-danger">@saveError</div>
@@ -137,6 +147,8 @@ else
 	private int cookTime;
 	private int difficulty = 1;
 	private string course = "Main";
+	private string? source;
+	private string? sourceUrl;
 	private List<IngredientLine> ingredients = [];
 	private List<StepLine> steps = [new()];
 	private HashSet<string> utensils = ["Hob"];
@@ -169,6 +181,8 @@ else
 		cookTime = recipe.CookTimeMinutes;
 		difficulty = recipe.Difficulty;
 		course = recipe.Course;
+		source = recipe.Source;
+		sourceUrl = recipe.SourceUrl;
 		ingredients = recipe.Ingredients.Select(IngredientLine.From).ToList();
 		steps = recipe.Steps.Select(text => new StepLine { Text = text }).ToList();
 		utensils = recipe.Utensils.ToHashSet();
@@ -220,7 +234,9 @@ else
 			ingredients.Select(line => new SaveRecipeIngredient(line.Ingredient.Id, line.Quantity, line.Quantity is null or 0 ? null : line.Unit, line.IsOptional)).ToList(),
 			stepTexts,
 			utensils.ToList(),
-			course);
+			course,
+			source,
+			sourceUrl);
 
 		busy = true;
 		var outcome = await RecipeApi.SaveAsync(RecipeId, request);

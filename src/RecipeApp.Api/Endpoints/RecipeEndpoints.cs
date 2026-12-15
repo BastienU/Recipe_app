@@ -162,6 +162,8 @@ public static class RecipeEndpoints
 			recipe.Code is not null,
 			recipe.Utensils.Select(u => u.Utensil.ToString()).OrderBy(u => u).ToList(),
 			ingredients,
-			recipe.Steps.OrderBy(s => s.Position).Select(s => s.Text).ToList());
+			recipe.Steps.OrderBy(s => s.Position).Select(s => s.Text).ToList(),
+			recipe.Source,
+			recipe.SourceUrl);
 	}
 }
