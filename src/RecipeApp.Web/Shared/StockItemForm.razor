@@ -105,14 +105,23 @@
 		initializedFor = Ingredient.Id;
 
 		allowedUnits = UnitConverter.AllowedUnits(Ingredient.BaseUnit, Ingredient.UnitWeightGrams);
-		unit = UnitConverter.DefaultUnit(Ingredient.BaseUnit);
-		quantity = Item is null ? (Ingredient.BaseUnit == "Piece" ? 1 : null) : UnitConverter.Trim(Item.Quantity);
+		// A batch typed in kg is edited in kg; older batches, without a saved unit, in the base unit
+		unit = Enum.TryParse<InputUnit>(Item?.DisplayUnit, out var typed) && allowedUnits.Contains(typed) ? typed : UnitConverter.DefaultUnit(Ingredient.BaseUnit);
+		quantity = Item is null ? (Ingredient.BaseUnit == "Piece" ? 1 : null) : InUnit(Item.Quantity);
 		byPackage = Item?.PackageSize is not null;
-		packageSize = Item?.PackageSize is decimal size ? UnitConverter.Trim(size) : null;
+		packageSize = Item?.PackageSize is decimal size ? InUnit(size) : null;
 		packageCount = Item?.PackageSize is > 0 ? UnitConverter.Trim(Math.Round(Item.Quantity / Item.PackageSize.Value, 2)) : 1;
 		expiryDate = Item?.ExpiryDate;
 		variant = Item?.Variant;
 		location = Item?.Location ?? StockDefaults.DefaultLocation(Ingredient.Category);
+	}
+
+	/// <summary>
+	/// Converts an amount stored in base unit into the unit shown in the form, without useless zeros.
+	/// </summary>
+	private decimal InUnit(decimal baseAmount)
+	{
+		return UnitConverter.Trim(Math.Round(UnitConverter.FromBase(baseAmount, unit, Ingredient.BaseUnit, Ingredient.UnitWeightGrams), 2));
 	}
 
 	/// <summary>

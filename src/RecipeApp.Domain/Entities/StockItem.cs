@@ -24,6 +24,9 @@ public class StockItem
 	// Size of one package (pot, pack...) in the same unit, when the batch was entered as "3 × 100 g"
 	public decimal? PackageSize { get; set; }
 
+	// Unit the batch was typed in ("Kilogram"), shown again when it's edited; null for batches added before it existed
+	public string? DisplayUnit { get; set; }
+
 	public DateOnly? ExpiryDate { get; set; }
 	public StorageLocation Location { get; set; }
 	public DateTime AddedAt { get; set; } = DateTime.UtcNow;

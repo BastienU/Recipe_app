@@ -74,7 +74,8 @@ public static class StockEndpoints
 			PackageSize = packageSize,
 			ExpiryDate = request.ExpiryDate,
 			Location = location,
-			Variant = VariantExtractor.Clean(request.Variant)
+			Variant = VariantExtractor.Clean(request.Variant),
+			DisplayUnit = request.Unit.ToString()
 		};
 		db.StockItems.Add(item);
 		await db.SaveChangesAsync();
@@ -119,7 +120,8 @@ public static class StockEndpoints
 				PackageSize = packageSize,
 				ExpiryDate = item.ExpiryDate,
 				Location = location,
-				Variant = VariantExtractor.Clean(item.Variant)
+				Variant = VariantExtractor.Clean(item.Variant),
+				DisplayUnit = item.Unit.ToString()
 			});
 		}
 		if (errors.Count > 0)
@@ -156,6 +158,7 @@ public static class StockEndpoints
 		item.ExpiryDate = request.ExpiryDate;
 		item.Location = location;
 		item.Variant = VariantExtractor.Clean(request.Variant);
+		item.DisplayUnit = request.Unit.ToString();
 		await db.SaveChangesAsync();
 
 		return Results.Ok(ToDto(item, IngredientCatalog.NormalizeCulture(culture)));
@@ -260,6 +263,7 @@ public static class StockEndpoints
 			item.ExpiryDate,
 			item.Location.ToString(),
 			item.AddedAt,
-			item.Variant);
+			item.Variant,
+			item.DisplayUnit);
 	}
 }
