@@ -15,6 +15,27 @@ public static class StockLabels
 	];
 
 	/// <summary>
+	/// "Frigo", "Placard" or "Congélateur", or the raw key if unknown.
+	/// </summary>
+	public static string Location(string key)
+	{
+		return Locations.FirstOrDefault(l => l.Key == key).Label ?? key;
+	}
+
+	/// <summary>
+	/// Small picture in front of each place of the stock.
+	/// </summary>
+	public static string LocationIcon(string key)
+	{
+		return key switch
+		{
+			"Fridge" => "🧊",
+			"Freezer" => "❄️",
+			_ => "🥫"
+		};
+	}
+
+	/// <summary>
 	/// Short label of a unit for a quantity field.
 	/// </summary>
 	public static string Unit(InputUnit unit)

@@ -37,24 +37,15 @@
 
 	private string query = "";
 	private List<IngredientSuggestionDto>? suggestions;
-	private CancellationTokenSource? searchCancellation;
+	private readonly Debouncer debouncer = new();
 
 	/// <summary>
-	/// Searches 250 ms after the last keystroke, cancelling the previous search.
+	/// Searches 250 ms after the last keystroke.
 	/// </summary>
 	private async Task OnQueryChanged()
 	{
-		searchCancellation?.Cancel();
-		searchCancellation = new CancellationTokenSource();
-		var token = searchCancellation.Token;
-		try
-		{
-			await Task.Delay(250, token);
-			suggestions = string.IsNullOrWhiteSpace(query) ? null : await IngredientApi.SearchAsync(query, token);
-		}
-		catch (OperationCanceledException)
-		{
-		}
+		await debouncer.RunAsync(250, async token =>
+			suggestions = string.IsNullOrWhiteSpace(query) ? null : await IngredientApi.SearchAsync(query, token));
 	}
 
 	/// <summary>
@@ -69,6 +60,6 @@
 
 	public void Dispose()
 	{
-		searchCancellation?.Cancel();
+		debouncer.Dispose();
 	}
 }

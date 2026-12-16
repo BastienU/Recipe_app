@@ -1,7 +1,5 @@
 @page "/households/{HouseholdId:int}/shopping"
 @attribute [Authorize]
-@using RecipeApp.Shared.Shopping
-@using RecipeApp.Shared.Units
 @inject HouseholdApi HouseholdApi
 @inject ShoppingApi ShoppingApi
 @inject IngredientApi IngredientApi
@@ -16,7 +14,7 @@
 	<div class="card-body">
 		<div class="d-flex gap-2 align-items-start ingredient-search">
 			<div>
-				<input type="number" class="form-control quantity-small" min="1" max="99" title="Combien ?" @bind="addQuantity" />
+				<input type="number" class="form-control quantity-small" min="1" max="@ShoppingLimits.MaxQuantity" title="Combien ?" @bind="addQuantity" />
 			</div>
 			<div class="flex-grow-1">
 				<IngredientPicker Placeholder="Ajouter un produit… (ex. : banane)" OnSelected="AddIngredientAsync" />
@@ -64,7 +62,7 @@ else
 					{
 						<span class="d-flex align-items-center gap-1">
 							<button class="btn btn-sm btn-outline-secondary" title="Un de moins" disabled="@(item.Quantity <= 1)" @onclick="() => ChangeQuantityAsync(item, -1)">−</button>
-							<button class="btn btn-sm btn-outline-secondary" title="Un de plus" disabled="@(item.Quantity >= 99)" @onclick="() => ChangeQuantityAsync(item, 1)">+</button>
+							<button class="btn btn-sm btn-outline-secondary" title="Un de plus" disabled="@(item.Quantity >= ShoppingLimits.MaxQuantity)" @onclick="() => ChangeQuantityAsync(item, 1)">+</button>
 						</span>
 					}
 					@if (item.Category is not null)
@@ -124,13 +122,16 @@ else
 	private ShoppingItemDto? linking;
 	private List<IngredientDto> linkSuggestions = [];
 
+	// The typed number, kept within the allowed range
+	private int AddQuantity => Math.Clamp(addQuantity, 1, ShoppingLimits.MaxQuantity);
+
 	/// <summary>
 	/// Shows the household in the header and loads its list.
 	/// </summary>
 	protected override async Task OnParametersSetAsync()
 	{
 		var household = await HouseholdApi.GetAsync(HouseholdId);
-		CurrentHousehold.Set(household?.Id, household?.Name);
+		CurrentHousehold.Show(household);
 		await ReloadAsync();
 	}
 
@@ -152,15 +153,12 @@ else
 		await ReloadAsync();
 	}
 
-	// The typed number, kept between 1 and 99
-	private int AddQuantity => Math.Clamp(addQuantity, 1, 99);
-
 	/// <summary>
 	/// Buys one more or one less of a line.
 	/// </summary>
 	private async Task ChangeQuantityAsync(ShoppingItemDto item, int delta)
 	{
-		await ShoppingApi.SetQuantityAsync(HouseholdId, item.Id, Math.Clamp(item.Quantity + delta, 1, 99));
+		await ShoppingApi.SetQuantityAsync(HouseholdId, item.Id, Math.Clamp(item.Quantity + delta, 1, ShoppingLimits.MaxQuantity));
 		await ReloadAsync();
 	}
 
@@ -221,7 +219,7 @@ else
 		var added = result.AddedToStock;
 		message = added is null
 			? null
-			: $"« {added.Ingredient.Name}{(added.Variant is null ? "" : " " + added.Variant)} » ajouté au stock ({StockPlace(added.Location)}, {UnitConverter.Format(added.Quantity, added.Ingredient.BaseUnit, AppCulture.Current)}). Corrigez la quantité depuis le stock si besoin.";
+			: $"« {added.Ingredient.Name}{(added.Variant is null ? "" : " " + added.Variant)} » ajouté au stock ({StockLabels.Location(added.Location).ToLowerInvariant()}, {UnitConverter.Format(added.Quantity, added.Ingredient.BaseUnit, AppCulture.Current)}). Corrigez la quantité depuis le stock si besoin.";
 		await ReloadAsync();
 	}
 
@@ -260,14 +258,6 @@ else
 			found.AddRange((await IngredientApi.SearchAsync(word)).Select(s => s.Ingredient));
 		}
 		return found.DistinctBy(i => i.Id).Take(6).ToList();
-	}
-
-	/// <summary>
-	/// "frigo", "placard" or "congélateur".
-	/// </summary>
-	private static string StockPlace(string location)
-	{
-		return StockLabels.Locations.FirstOrDefault(l => l.Key == location).Label?.ToLowerInvariant() ?? location;
 	}
 
 	/// <summary>

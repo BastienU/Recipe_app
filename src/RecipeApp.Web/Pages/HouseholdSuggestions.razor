@@ -1,7 +1,6 @@
 @page "/households/{HouseholdId:int}/suggestions"
 @attribute [Authorize]
 @implements IDisposable
-@using RecipeApp.Shared.Suggestions
 @inject HouseholdApi HouseholdApi
 @inject SuggestionApi SuggestionApi
 @inject CurrentHousehold CurrentHousehold
@@ -19,7 +18,7 @@
 	<div class="card-body d-flex gap-3 flex-wrap align-items-end">
 		<div>
 			<label class="form-label small mb-0">Personnes</label>
-			<input type="number" class="form-control quantity-input" min="1" max="50" placeholder="selon recette"
+			<input type="number" class="form-control quantity-input" min="1" max="@RecipeLimits.MaxServings" placeholder="selon recette"
 				   @bind="servings" @bind:after="SearchAsync" />
 		</div>
 		<div>
@@ -172,7 +171,7 @@ else
 		scrollToRestore = ScrollMemory.Take(ScrollKey);
 
 		var household = await HouseholdApi.GetAsync(HouseholdId);
-		CurrentHousehold.Set(household?.Id, household?.Name);
+		CurrentHousehold.Show(household);
 		await SearchAsync();
 	}
 
@@ -205,7 +204,7 @@ else
 			ToInt(maxCook),
 			ToInt(maxTotal),
 			ToInt(maxDifficulty),
-			servings is >= 1 and <= 50 ? servings : null,
+			RecipeLimits.ValidServings(servings),
 			maxMissing,
 			course);
 		suggestions = await SuggestionApi.GetAsync(HouseholdId, query);

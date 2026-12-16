@@ -1,8 +1,5 @@
 @page "/recipes/{RecipeId:int}"
 @attribute [Authorize]
-@using RecipeApp.Shared.Recipes
-@using RecipeApp.Shared.Stock
-@using RecipeApp.Shared.Units
 @inject RecipeApi RecipeApi
 @inject StockApi StockApi
 @inject ShoppingApi ShoppingApi
@@ -85,7 +82,7 @@ else
 			<div class="d-flex align-items-center gap-2 mb-2">
 				<button class="btn btn-sm btn-outline-secondary" disabled="@(servings <= 1)" @onclick="() => ChangeServingsAsync(-1)">−</button>
 				<span>@servings personne@(servings > 1 ? "s" : "")</span>
-				<button class="btn btn-sm btn-outline-secondary" disabled="@(servings >= 50)" @onclick="() => ChangeServingsAsync(1)">+</button>
+				<button class="btn btn-sm btn-outline-secondary" disabled="@(servings >= RecipeLimits.MaxServings)" @onclick="() => ChangeServingsAsync(1)">+</button>
 			</div>
 			<ul class="list-group">
 				@foreach (var ingredient in recipe.Ingredients)
@@ -130,10 +127,10 @@ else
 									<input class="form-check-input mt-0" type="checkbox" id="cook-@item.Line.Ingredient.Id" @bind="item.Selected" />
 									<label class="flex-grow-1" for="cook-@item.Line.Ingredient.Id">
 										@item.Line.Ingredient.Name
-										<small class="text-muted">(en stock : @FormatBase(item.Line.InStock, item.Line.Ingredient.BaseUnit))</small>
+										<small class="text-muted">(en stock : @UnitConverter.Format(item.Line.InStock, item.Line.Ingredient.BaseUnit, AppCulture.Current))</small>
 									</label>
 									<input type="number" class="form-control form-control-sm quantity-input" min="0" step="@(item.Line.Ingredient.BaseUnit == "Piece" ? "1" : "any")" @bind="item.Quantity" disabled="@(!item.Selected)" />
-									<span class="text-muted small">@BaseUnitLabel(item.Line.Ingredient.BaseUnit)</span>
+									<span class="text-muted small">@StockLabels.Unit(UnitConverter.DefaultUnit(item.Line.Ingredient.BaseUnit))</span>
 								</div>
 							}
 							<div class="d-flex gap-2 mt-3">
@@ -215,7 +212,7 @@ else
 	{
 		recipe = await RecipeApi.GetAsync(RecipeId);
 		notFound = recipe is null;
-		servings = Servings is >= 1 and <= 50 ? Servings.Value : recipe?.Servings ?? 1;
+		servings = RecipeLimits.ValidServings(Servings) ?? recipe?.Servings ?? 1;
 		confirmDelete = false;
 		cookItems = null;
 		cookMessage = null;
@@ -237,7 +234,7 @@ else
 	/// </summary>
 	private async Task ChangeServingsAsync(int delta)
 	{
-		servings = Math.Clamp(servings + delta, 1, 50);
+		servings = Math.Clamp(servings + delta, 1, RecipeLimits.MaxServings);
 		cookItems = null;
 		await LoadCookLinesAsync();
 	}
@@ -305,24 +302,12 @@ else
 	}
 
 	/// <summary>
-	/// "250 g", "1 L", "3".
+	/// Deletes the recipe and goes back to the list.
 	/// </summary>
-	private static string FormatBase(decimal quantity, string baseUnit)
+	private async Task DeleteAsync()
 	{
-		return RecipeApp.Shared.Units.UnitConverter.Format(quantity, baseUnit, AppCulture.Current);
-	}
-
-	/// <summary>
-	/// Unit of the quantity fields, which are in the ingredient's base unit.
-	/// </summary>
-	private static string BaseUnitLabel(string baseUnit)
-	{
-		return baseUnit switch
-		{
-			"Gram" => "g",
-			"Milliliter" => "ml",
-			_ => "pièce(s)"
-		};
+		await RecipeApi.DeleteAsync(RecipeId);
+		Navigation.NavigateTo("recipes");
 	}
 
 	private class CookItem
@@ -330,14 +315,5 @@ else
 		public CookLineDto Line { get; set; } = null!;
 		public bool Selected { get; set; }
 		public decimal? Quantity { get; set; }
-	}
-
-	/// <summary>
-	/// Deletes the recipe and goes back to the list.
-	/// </summary>
-	private async Task DeleteAsync()
-	{
-		await RecipeApi.DeleteAsync(RecipeId);
-		Navigation.NavigateTo("recipes");
 	}
 }

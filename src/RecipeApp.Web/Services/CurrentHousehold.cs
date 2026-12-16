@@ -1,3 +1,5 @@
+using RecipeApp.Shared.Households;
+
 namespace RecipeApp.Web.Services;
 
 /// <summary>
@@ -11,12 +13,20 @@ public class CurrentHousehold
 	public event Action? Changed;
 
 	/// <summary>
-	/// Switches the displayed household (null to clear it, e.g. on logout).
+	/// Shows this household in the header; null (not found, not a member) hides it.
 	/// </summary>
-	public void Set(int? id, string? name)
+	public void Show(HouseholdDetailsDto? household)
 	{
-		Id = id;
-		Name = name;
+		Id = household?.Id;
+		Name = household?.Name;
 		Changed?.Invoke();
+	}
+
+	/// <summary>
+	/// Hides the household from the header (logout, household left).
+	/// </summary>
+	public void Clear()
+	{
+		Show(null);
 	}
 }

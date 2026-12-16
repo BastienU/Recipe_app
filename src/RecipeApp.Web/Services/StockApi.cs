@@ -1,3 +1,4 @@
+using System.Net;
 using System.Net.Http.Json;
 using RecipeApp.Shared.Stock;
 
@@ -32,7 +33,7 @@ public class StockApi(HttpClient http)
 	public async Task<bool> AddBatchAsync(int householdId, List<SaveStockItemRequest> items)
 	{
 		var response = await http.PostAsJsonAsync($"api/households/{householdId}/stock/batch?culture={AppCulture.Current}", new AddStockItemsRequest(items));
-		if (response.StatusCode == System.Net.HttpStatusCode.BadRequest)
+		if (response.StatusCode == HttpStatusCode.BadRequest)
 			return false;
 		response.EnsureSuccessStatusCode();
 		return true;
@@ -80,7 +81,7 @@ public class StockApi(HttpClient http)
 	/// </summary>
 	private static async Task<SaveStockOutcome> ReadOutcomeAsync(HttpResponseMessage response)
 	{
-		if (response.StatusCode == System.Net.HttpStatusCode.BadRequest)
+		if (response.StatusCode == HttpStatusCode.BadRequest)
 			return new SaveStockOutcome(null, InvalidRequest);
 		response.EnsureSuccessStatusCode();
 		return new SaveStockOutcome(await response.Content.ReadFromJsonAsync<StockItemDto>(), null);

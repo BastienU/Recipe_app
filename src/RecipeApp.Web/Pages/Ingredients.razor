@@ -128,15 +128,16 @@ else
 	private string newParentId = "";
 	private string? message;
 	private bool busy;
-	private CancellationTokenSource? searchCancellation;
+	private readonly Debouncer debouncer = new();
 
 	private bool HasExactMatch => suggestions?.Any(s => s.Score >= 1) == true;
+
 	// General ingredients of the chosen category, that the new one could be a kind of
 	private List<IngredientDto> PossibleParents => ingredients?
 		.Where(i => i.Category == newCategory && i.ParentId is null)
 		.ToList() ?? [];
 
-	private string IngredientPreview => RecipeApp.Shared.Text.IngredientNameFormatter.Capitalize(query);
+	private string IngredientPreview => IngredientNameFormatter.Capitalize(query);
 
 	/// <summary>
 	/// Loads the whole reference for the list by category.
@@ -147,22 +148,13 @@ else
 	}
 
 	/// <summary>
-	/// Searches 250 ms after the last keystroke, cancelling the previous search.
+	/// Searches 250 ms after the last keystroke.
 	/// </summary>
 	private async Task OnQueryChanged()
 	{
 		message = null;
-		searchCancellation?.Cancel();
-		searchCancellation = new CancellationTokenSource();
-		var token = searchCancellation.Token;
-		try
-		{
-			await Task.Delay(250, token);
-			suggestions = string.IsNullOrWhiteSpace(query) ? null : await IngredientApi.SearchAsync(query, token);
-		}
-		catch (OperationCanceledException)
-		{
-		}
+		await debouncer.RunAsync(250, async token =>
+			suggestions = string.IsNullOrWhiteSpace(query) ? null : await IngredientApi.SearchAsync(query, token));
 	}
 
 	/// <summary>
@@ -195,6 +187,6 @@ else
 
 	public void Dispose()
 	{
-		searchCancellation?.Cancel();
+		debouncer.Dispose();
 	}
 }

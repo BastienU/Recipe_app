@@ -1,7 +1,6 @@
 @page "/recipes"
 @attribute [Authorize]
 @implements IDisposable
-@using RecipeApp.Shared.Recipes
 @inject RecipeApi RecipeApi
 
 <PageTitle>Recettes</PageTitle>
@@ -57,7 +56,7 @@ else
 	private List<RecipeSummaryDto>? recipes;
 	private string search = "";
 	private string course = "";
-	private CancellationTokenSource? searchCancellation;
+	private readonly Debouncer debouncer = new();
 
 	/// <summary>
 	/// Loads every recipe.
@@ -68,21 +67,11 @@ else
 	}
 
 	/// <summary>
-	/// Filters 300 ms after the last keystroke, cancelling the previous search.
+	/// Filters 300 ms after the last keystroke.
 	/// </summary>
 	private async Task OnSearchChanged()
 	{
-		searchCancellation?.Cancel();
-		searchCancellation = new CancellationTokenSource();
-		var token = searchCancellation.Token;
-		try
-		{
-			await Task.Delay(300, token);
-			recipes = await RecipeApi.GetAllAsync(search, course, token);
-		}
-		catch (OperationCanceledException)
-		{
-		}
+		await debouncer.RunAsync(300, async token => recipes = await RecipeApi.GetAllAsync(search, course, token));
 	}
 
 	/// <summary>
@@ -91,13 +80,13 @@ else
 	private async Task FilterAsync(string value)
 	{
 		course = value;
-		searchCancellation?.Cancel();
+		debouncer.Cancel();
 		recipes = null;
 		recipes = await RecipeApi.GetAllAsync(search, course);
 	}
 
 	public void Dispose()
 	{
-		searchCancellation?.Cancel();
+		debouncer.Dispose();
 	}
 }

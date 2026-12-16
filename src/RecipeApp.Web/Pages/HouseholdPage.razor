@@ -1,8 +1,5 @@
 @page "/households/{HouseholdId:int}"
 @attribute [Authorize]
-@using RecipeApp.Shared.Stock
-@using RecipeApp.Shared.Text
-@using RecipeApp.Shared.Units
 @inject HouseholdApi HouseholdApi
 @inject StockApi StockApi
 @inject CurrentHousehold CurrentHousehold
@@ -64,7 +61,7 @@ else
 	@foreach (var (key, label) in StockLabels.Locations)
 	{
 		var items = stock.Where(item => item.Location == key).ToList();
-		<h2 class="h5 place-heading">@PlaceIcon(key) @label <span class="count">@items.Count</span></h2>
+		<h2 class="h5 place-heading">@StockLabels.LocationIcon(key) @label <span class="count">@items.Count</span></h2>
 		@if (items.Count == 0)
 		{
 			<p class="text-muted">Rien pour l'instant.</p>
@@ -109,8 +106,6 @@ else
 }
 
 @code {
-	private const int SoonDays = 3;
-
 	[Parameter]
 	public int HouseholdId { get; set; }
 
@@ -126,7 +121,7 @@ else
 
 	// Expired or expiring within a few days
 	private List<StockItemDto> ExpiringSoon => stock!
-		.Where(item => item.ExpiryDate is not null && item.ExpiryDate.Value.DayNumber - Today.DayNumber <= SoonDays)
+		.Where(item => item.ExpiryDate is not null && item.ExpiryDate.Value.DayNumber - Today.DayNumber <= SuggestionEngine.SoonDays)
 		.ToList();
 
 	/// <summary>
@@ -145,11 +140,11 @@ else
 		if (household is null)
 		{
 			notFound = true;
-			CurrentHousehold.Set(null, null);
+			CurrentHousehold.Clear();
 			return;
 		}
 
-		CurrentHousehold.Set(household.Id, household.Name);
+		CurrentHousehold.Show(household);
 		stock = await StockApi.GetAsync(HouseholdId);
 		await HouseholdApi.SetLastHouseholdAsync(household.Id);
 	}
@@ -201,19 +196,6 @@ else
 	}
 
 	/// <summary>
-	/// Small picture in front of each place of the stock.
-	/// </summary>
-	private static string PlaceIcon(string location)
-	{
-		return location switch
-		{
-			"Fridge" => "🧊",
-			"Freezer" => "❄️",
-			_ => "🥫"
-		};
-	}
-
-	/// <summary>
 	/// Ingredient name, in the plural for 2 pieces or more ("6 œufs").
 	/// </summary>
 	private static string DisplayName(StockItemDto item)
@@ -234,7 +216,7 @@ else
 			return "Périmé";
 		if (days == 0)
 			return "Aujourd'hui";
-		if (days <= SoonDays)
+		if (days <= SuggestionEngine.SoonDays)
 			return $"Dans {days} j";
 		return expiry.ToString("dd/MM/yyyy");
 	}
@@ -247,7 +229,7 @@ else
 		var days = expiry.DayNumber - Today.DayNumber;
 		if (days < 0)
 			return "bg-danger";
-		if (days <= SoonDays)
+		if (days <= SuggestionEngine.SoonDays)
 			return "bg-warning text-dark";
 		return "bg-light text-muted border";
 	}

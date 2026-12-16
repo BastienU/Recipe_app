@@ -97,11 +97,11 @@ else
 		if (household is null)
 		{
 			notFound = true;
-			CurrentHousehold.Set(null, null);
+			CurrentHousehold.Clear();
 			return;
 		}
 
-		CurrentHousehold.Set(household.Id, household.Name);
+		CurrentHousehold.Show(household);
 		utensils = household.Utensils.ToHashSet();
 		utensilsSaved = false;
 	}
@@ -140,7 +140,7 @@ else
 	private async Task LeaveAsync()
 	{
 		await HouseholdApi.LeaveAsync(HouseholdId);
-		CurrentHousehold.Set(null, null);
+		CurrentHousehold.Clear();
 		Navigation.NavigateTo("households");
 	}
 }

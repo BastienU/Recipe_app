@@ -1,8 +1,6 @@
 @page "/recipes/new"
 @page "/recipes/{RecipeId:int}/edit"
 @attribute [Authorize]
-@using RecipeApp.Shared.Recipes
-@using RecipeApp.Shared.Units
 @inject RecipeApi RecipeApi
 @inject NavigationManager Navigation
 
@@ -34,7 +32,7 @@ else
 		<div class="d-flex gap-3 flex-wrap mb-4">
 			<div>
 				<label class="form-label">Personnes</label>
-				<input type="number" class="form-control quantity-input" min="1" max="50" @bind="servings" />
+				<input type="number" class="form-control quantity-input" min="1" max="@RecipeLimits.MaxServings" @bind="servings" />
 			</div>
 			<div>
 				<label class="form-label">Préparation (min)</label>
