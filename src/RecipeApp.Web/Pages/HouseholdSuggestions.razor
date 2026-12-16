@@ -1,10 +1,14 @@
 @page "/households/{HouseholdId:int}/suggestions"
 @attribute [Authorize]
+@implements IDisposable
 @using RecipeApp.Shared.Suggestions
 @inject HouseholdApi HouseholdApi
 @inject SuggestionApi SuggestionApi
 @inject CurrentHousehold CurrentHousehold
 @inject SuggestionFilterState FilterState
+@inject ScrollMemory ScrollMemory
+@inject NavigationManager Navigation
+@inject IJSRuntime JS
 
 <PageTitle>Qu'est-ce qu'on mange ?</PageTitle>
 
@@ -144,6 +148,18 @@ else
 	private string maxDifficulty = "";
 	private int maxMissing = 2;
 	private string course = "";
+	private double? scrollToRestore;
+	private IDisposable? leavingHandler;
+
+	private string ScrollKey => $"suggestions/{HouseholdId}";
+
+	/// <summary>
+	/// Watches navigation to remember the scroll position when a recipe is opened.
+	/// </summary>
+	protected override void OnInitialized()
+	{
+		leavingHandler = Navigation.RegisterLocationChangingHandler(OnLeavingAsync);
+	}
 
 	/// <summary>
 	/// Shows the household in the header and searches with the filters last used for it, if any.
@@ -153,6 +169,7 @@ else
 		var saved = FilterState.Get(HouseholdId);
 		if (saved is not null)
 			(servings, maxTotal, maxPrep, maxCook, maxDifficulty, maxMissing, course) = saved;
+		scrollToRestore = ScrollMemory.Take(ScrollKey);
 
 		var household = await HouseholdApi.GetAsync(HouseholdId);
 		CurrentHousehold.Set(household?.Id, household?.Name);
@@ -160,7 +177,24 @@ else
 	}
 
 	/// <summary>
-	/// Asks the API again with the current filters.
+	/// Once the list is displayed, puts the page back where it was when the recipe was opened.
+	/// </summary>
+	protected override async Task OnAfterRenderAsync(bool firstRender)
+	{
+		if (suggestions is null || scrollToRestore is not { } position)
+			return;
+		scrollToRestore = null;
+		await JS.InvokeVoidAsync("scrollMemory.restore", position);
+	}
+
+	/// <summary>
+	/// Keeps the scroll position when the user opens a recipe from the list.
+	/// </summary>
+	private async ValueTask OnLeavingAsync(LocationChangingContext context)
+	{
+		if (context.TargetLocation.Contains("/recipes/"))
+			ScrollMemory.Save(ScrollKey, await JS.InvokeAsync<double>("scrollMemory.get"));
+	}
 	/// </summary>
 	private async Task SearchAsync()
 	{
@@ -191,5 +225,10 @@ else
 	private static string Names(List<IngredientDto> ingredients)
 	{
 		return string.Join(", ", ingredients.Select(i => i.Name));
+	}
+
+	public void Dispose()
+	{
+		leavingHandler?.Dispose();
 	}
 }
