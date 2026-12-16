@@ -22,7 +22,7 @@ public class StockConsumer(AppDbContext db, IngredientCatalog catalog)
 	/// </summary>
 	public async Task<List<CookLineDto>> PreviewAsync(int householdId, Recipe recipe, int servings, string culture)
 	{
-		var ingredients = (await catalog.GetAllAsync(culture)).ToDictionary(i => i.Id);
+		var ingredients = await catalog.GetByIdAsync(culture);
 		var lots = await db.StockItems.Where(s => s.HouseholdId == householdId).ToListAsync();
 		var factor = (decimal)servings / recipe.Servings;
 
@@ -56,7 +56,7 @@ public class StockConsumer(AppDbContext db, IngredientCatalog catalog)
 	/// </summary>
 	public async Task<ConsumeResultDto> ConsumeAsync(int householdId, IEnumerable<ConsumeItem> items)
 	{
-		var ingredients = (await catalog.GetAllAsync("fr")).ToDictionary(i => i.Id);
+		var ingredients = await catalog.GetByIdAsync(IngredientCatalog.DefaultCulture);
 		var lots = await db.StockItems
 			.Where(s => s.HouseholdId == householdId)
 			.OrderBy(s => s.ExpiryDate == null)
@@ -114,7 +114,7 @@ public class StockConsumer(AppDbContext db, IngredientCatalog catalog)
 	/// <summary>
 	/// True when the stock ingredient is the wanted one or one of its kinds.
 	/// </summary>
-	private static bool IsKindOf(int stockIngredientId, int wantedId, Dictionary<int, IngredientDto> ingredients)
+	private static bool IsKindOf(int stockIngredientId, int wantedId, IReadOnlyDictionary<int, IngredientDto> ingredients)
 	{
 		return stockIngredientId == wantedId
 			|| (ingredients.TryGetValue(stockIngredientId, out var stockIngredient) && stockIngredient.ParentId == wantedId);

@@ -2,9 +2,10 @@ using Microsoft.EntityFrameworkCore;
 using RecipeApp.Api.Data;
 using RecipeApp.Api.Filters;
 using RecipeApp.Api.Services;
+using RecipeApp.Api.Validation;
 using RecipeApp.Domain.Entities;
-using RecipeApp.Shared.Ingredients;
 using RecipeApp.Domain.Enums;
+using RecipeApp.Shared.Ingredients;
 using RecipeApp.Shared.Shopping;
 using RecipeApp.Shared.Stock;
 using RecipeApp.Shared.Text;
@@ -14,7 +15,6 @@ namespace RecipeApp.Api.Endpoints;
 public static class ShoppingEndpoints
 {
 	private const int MaxLabelLength = 100;
-	private const int MaxQuantity = 99;
 	private const int SuggestionDays = 30;
 	private const int MaxSuggestions = 15;
 
@@ -42,7 +42,7 @@ public static class ShoppingEndpoints
 	/// </summary>
 	private static async Task<IResult> GetList(int householdId, string? culture, AppDbContext db, IngredientCatalog catalog)
 	{
-		var ingredients = (await catalog.GetAllAsync(IngredientCatalog.NormalizeCulture(culture))).ToDictionary(i => i.Id);
+		var ingredients = await catalog.GetByIdAsync(IngredientCatalog.NormalizeCulture(culture));
 		var items = await db.ShoppingItems.Where(s => s.HouseholdId == householdId).ToListAsync();
 		var itemDtos = items
 			.Select(s => ToDto(s, ingredients))
@@ -86,13 +86,13 @@ public static class ShoppingEndpoints
 	/// </summary>
 	private static async Task<IResult> AddItem(int householdId, AddShoppingItemRequest request, string? culture, AppDbContext db, IngredientCatalog catalog)
 	{
-		var ingredients = (await catalog.GetAllAsync(IngredientCatalog.NormalizeCulture(culture))).ToDictionary(i => i.Id);
-		var quantity = Math.Clamp(request.Quantity, 1, MaxQuantity);
+		var ingredients = await catalog.GetByIdAsync(IngredientCatalog.NormalizeCulture(culture));
+		var quantity = Math.Clamp(request.Quantity, 1, ShoppingLimits.MaxQuantity);
 		ShoppingItem item;
 		if (request.IngredientId is not null)
 		{
 			if (!ingredients.TryGetValue(request.IngredientId.Value, out var ingredient))
-				return Results.ValidationProblem(new Dictionary<string, string[]> { ["IngredientId"] = ["Unknown ingredient."] });
+				return RequestChecks.Invalid("IngredientId", "Unknown ingredient.");
 
 			var label = string.IsNullOrWhiteSpace(request.Label) ? ingredient.Name : request.Label.Trim();
 			if (label.Length > MaxLabelLength)
@@ -104,7 +104,7 @@ public static class ShoppingEndpoints
 			var existing = sameIngredient.FirstOrDefault(s => SameVariant(VariantExtractor.Extract(s.Label, ingredient.Name), variant));
 			if (existing is not null)
 			{
-				existing.Quantity = Math.Min(existing.Quantity + quantity, MaxQuantity);
+				existing.Quantity = Math.Min(existing.Quantity + quantity, ShoppingLimits.MaxQuantity);
 				await db.SaveChangesAsync();
 				return Results.Ok(ToDto(existing, ingredients));
 			}
@@ -114,7 +114,7 @@ public static class ShoppingEndpoints
 		{
 			var label = request.Label?.Trim() ?? "";
 			if (label.Length == 0 || label.Length > MaxLabelLength)
-				return Results.ValidationProblem(new Dictionary<string, string[]> { ["Label"] = [$"The label must be 1 to {MaxLabelLength} characters long."] });
+				return RequestChecks.Invalid("Label", $"The label must be 1 to {MaxLabelLength} characters long.");
 			item = new ShoppingItem { HouseholdId = householdId, Label = label, Quantity = quantity };
 		}
 
@@ -129,7 +129,7 @@ public static class ShoppingEndpoints
 	/// </summary>
 	private static async Task<IResult> AddItems(int householdId, AddShoppingItemsRequest request, string? culture, AppDbContext db, IngredientCatalog catalog)
 	{
-		var ingredients = (await catalog.GetAllAsync(IngredientCatalog.NormalizeCulture(culture))).ToDictionary(i => i.Id);
+		var ingredients = await catalog.GetByIdAsync(IngredientCatalog.NormalizeCulture(culture));
 		var alreadyListed = (await db.ShoppingItems
 			.Where(s => s.HouseholdId == householdId && !s.IsChecked && s.IngredientId != null)
 			.Select(s => s.IngredientId!.Value)
@@ -166,7 +166,7 @@ public static class ShoppingEndpoints
 		StockItemDto? added = null;
 		if (request.IsChecked && item.IngredientId is not null && item.AddedStockItemId is null)
 		{
-			var ingredients = (await catalog.GetAllAsync(IngredientCatalog.NormalizeCulture(culture))).ToDictionary(i => i.Id);
+			var ingredients = await catalog.GetByIdAsync(IngredientCatalog.NormalizeCulture(culture));
 			if (ingredients.TryGetValue(item.IngredientId.Value, out var ingredient))
 			{
 				var packSize = StockDefaults.DefaultQuantity(ingredient.BaseUnit, ingredient.UnitWeightGrams);
@@ -205,7 +205,7 @@ public static class ShoppingEndpoints
 		if (item is null)
 			return Results.NotFound();
 		if (!await db.Ingredients.AnyAsync(i => i.Id == request.IngredientId))
-			return Results.ValidationProblem(new Dictionary<string, string[]> { ["IngredientId"] = ["Unknown ingredient."] });
+			return RequestChecks.Invalid("IngredientId", "Unknown ingredient.");
 
 		item.IngredientId = request.IngredientId;
 		await db.SaveChangesAsync();
@@ -217,8 +217,8 @@ public static class ShoppingEndpoints
 	/// </summary>
 	private static async Task<IResult> SetQuantity(int householdId, int itemId, SetShoppingItemQuantityRequest request, AppDbContext db)
 	{
-		if (request.Quantity < 1 || request.Quantity > MaxQuantity)
-			return Results.ValidationProblem(new Dictionary<string, string[]> { ["Quantity"] = [$"The quantity must be between 1 and {MaxQuantity}."] });
+		if (request.Quantity < 1 || request.Quantity > ShoppingLimits.MaxQuantity)
+			return RequestChecks.Invalid("Quantity", $"The quantity must be between 1 and {ShoppingLimits.MaxQuantity}.");
 
 		var item = await db.ShoppingItems.FirstOrDefaultAsync(s => s.Id == itemId && s.HouseholdId == householdId);
 		if (item is null)
@@ -259,7 +259,7 @@ public static class ShoppingEndpoints
 	/// Builds the DTO. The label stays as written, so that a precision typed by the user
 	/// ("la laitière") isn't lost when the line is tied to an ingredient.
 	/// </summary>
-	private static ShoppingItemDto ToDto(ShoppingItem item, Dictionary<int, IngredientDto> ingredients)
+	private static ShoppingItemDto ToDto(ShoppingItem item, IReadOnlyDictionary<int, IngredientDto> ingredients)
 	{
 		IngredientDto? ingredient = null;
 		if (item.IngredientId is not null)

@@ -4,6 +4,7 @@ using RecipeApp.Api.Auth;
 using RecipeApp.Api.Data;
 using RecipeApp.Api.Filters;
 using RecipeApp.Api.Services;
+using RecipeApp.Api.Validation;
 using RecipeApp.Domain.Enums;
 using RecipeApp.Shared.Recipes;
 using RecipeApp.Shared.Suggestions;
@@ -45,7 +46,7 @@ public static class SuggestionEndpoints
 		IngredientCatalog catalog)
 	{
 		var language = IngredientCatalog.NormalizeCulture(culture);
-		var ingredientDtos = (await catalog.GetAllAsync(language)).ToDictionary(i => i.Id);
+		var ingredientDtos = await catalog.GetByIdAsync(language);
 		var ingredients = ingredientDtos.Values.ToDictionary(
 			i => i.Id,
 			i => new IngredientInfo(i.Id, i.ParentId, i.BaseUnit, i.UnitWeightGrams, i.IsPantryStaple, i.WholeOnly));
@@ -61,7 +62,7 @@ public static class SuggestionEndpoints
 			.Select(u => u.ToString())
 			.ToList();
 		var recipeQuery = db.Recipes.AsNoTracking();
-		if (Enum.TryParse<Course>(course, true, out var wanted))
+		if (RequestChecks.TryParseEnum<Course>(course, out var wanted, ignoreCase: true))
 			recipeQuery = recipeQuery.Where(r => r.Course == wanted);
 		var recipes = await recipeQuery
 			.Include(r => r.Ingredients)
@@ -82,39 +83,23 @@ public static class SuggestionEndpoints
 			maxCookMinutes,
 			maxTotalMinutes,
 			maxDifficulty,
-			servings is >= 1 and <= 50 ? servings : null,
+			RecipeLimits.ValidServings(servings),
 			Math.Clamp(maxMissing ?? DefaultMaxMissing, 0, 10),
 			utensils.Count == 0 ? null : utensils);
 
 		var date = today ?? DateOnly.FromDateTime(DateTime.UtcNow);
 		var results = SuggestionEngine.Suggest(candidates, stock, ingredients, filters, date).Take(MaxResults);
 
-		var userId = user.GetUserId();
+		var toSummary = RecipeEndpoints.ToSummary(user.GetUserId()).Compile();
 		var recipesById = recipes.ToDictionary(r => r.Id);
-		var dtos = results.Select(result =>
-		{
-			var recipe = recipesById[result.RecipeId];
-			var summary = new RecipeSummaryDto(
-				recipe.Id,
-				recipe.Title,
-				recipe.Servings,
-				recipe.PrepTimeMinutes,
-				recipe.CookTimeMinutes,
-				(int)recipe.Difficulty,
-				recipe.Course.ToString(),
-				recipe.Ingredients.Count,
-				recipe.AuthorId == userId,
-				recipe.Code is not null,
-				recipe.Utensils.Select(u => u.Utensil.ToString()).ToList());
-			return new RecipeSuggestionDto(
-				summary,
-				result.Servings,
-				result.RequiredCount,
-				result.AvailableCount,
-				result.MissingIds.Select(id => ingredientDtos[id]).ToList(),
-				result.NotEnoughIds.Select(id => ingredientDtos[id]).ToList(),
-				result.SoonExpiringIds.Select(id => ingredientDtos[id]).ToList());
-		}).ToList();
+		var dtos = results.Select(result => new RecipeSuggestionDto(
+			toSummary(recipesById[result.RecipeId]),
+			result.Servings,
+			result.RequiredCount,
+			result.AvailableCount,
+			result.MissingIds.Select(id => ingredientDtos[id]).ToList(),
+			result.NotEnoughIds.Select(id => ingredientDtos[id]).ToList(),
+			result.SoonExpiringIds.Select(id => ingredientDtos[id]).ToList())).ToList();
 		return Results.Ok(dtos);
 	}
 }

@@ -3,6 +3,20 @@ using RecipeApp.Shared.Units;
 
 namespace RecipeApp.Shared.Recipes;
 
+// Limits shared by the API checks and the form fields
+public static class RecipeLimits
+{
+	public const int MaxServings = 50;
+
+	/// <summary>
+	/// The asked number of people when it is a valid one, otherwise null.
+	/// </summary>
+	public static int? ValidServings(int? servings)
+	{
+		return servings is >= 1 and <= MaxServings ? servings : null;
+	}
+}
+
 // Difficulty: 1 easy, 2 medium, 3 hard; Course: "Starter", "Main" or "Dessert"; IsShipped: recipe provided with the app; Utensils: enum names ("Oven")
 public record RecipeSummaryDto(int Id, string Title, int Servings, int PrepTimeMinutes, int CookTimeMinutes, int Difficulty, string Course, int IngredientCount, bool IsMine, bool IsShipped, List<string> Utensils);
 

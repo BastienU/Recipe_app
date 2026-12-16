@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using RecipeApp.Api.Data;
+using RecipeApp.Api.Validation;
 using RecipeApp.Domain.Entities;
 using RecipeApp.Domain.Enums;
 using RecipeApp.Shared.Recipes;
@@ -16,7 +17,6 @@ public static class RecipeWriter
 	private const int MaxDescriptionLength = 2000;
 	private const int MaxStepLength = 1000;
 	private const int MaxSteps = 50;
-	private const int MaxServings = 50;
 	private const int MaxMinutes = 2880;
 	private const int MaxSourceLength = 200;
 	private const int MaxSourceUrlLength = 500;
@@ -37,14 +37,14 @@ public static class RecipeWriter
 			errors["Title"] = [$"The title must be 1 to {MaxTitleLength} characters long."];
 		if (description?.Length > MaxDescriptionLength)
 			errors["Description"] = [$"The description must be at most {MaxDescriptionLength} characters long."];
-		if (request.Servings < 1 || request.Servings > MaxServings)
-			errors["Servings"] = [$"Servings must be between 1 and {MaxServings}."];
+		if (request.Servings < 1 || request.Servings > RecipeLimits.MaxServings)
+			errors["Servings"] = [$"Servings must be between 1 and {RecipeLimits.MaxServings}."];
 		if (request.PrepTimeMinutes < 0 || request.PrepTimeMinutes > MaxMinutes || request.CookTimeMinutes < 0 || request.CookTimeMinutes > MaxMinutes)
 			errors["Times"] = [$"Times must be between 0 and {MaxMinutes} minutes."];
 		if (!Enum.IsDefined((Difficulty)request.Difficulty))
 			errors["Difficulty"] = ["Difficulty must be 1, 2 or 3."];
 		var course = recipe.Course;
-		if (request.Course is not null && !(Enum.TryParse(request.Course, out course) && Enum.IsDefined(course)))
+		if (request.Course is not null && !RequestChecks.TryParseEnum(request.Course, out course))
 			errors["Course"] = ["Course must be Starter, Main or Dessert."];
 		var source = string.IsNullOrWhiteSpace(request.Source) ? null : request.Source.Trim();
 		var sourceUrl = string.IsNullOrWhiteSpace(request.SourceUrl) ? null : request.SourceUrl.Trim();
@@ -62,7 +62,7 @@ public static class RecipeWriter
 		var utensils = new List<Utensil>();
 		foreach (var name in request.Utensils ?? [])
 		{
-			if (Enum.TryParse<Utensil>(name, out var utensil) && Enum.IsDefined(utensil))
+			if (RequestChecks.TryParseEnum<Utensil>(name, out var utensil))
 				utensils.Add(utensil);
 			else
 				errors["Utensils"] = ["Unknown utensil."];

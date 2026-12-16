@@ -2,8 +2,10 @@ using Microsoft.EntityFrameworkCore;
 using RecipeApp.Api.Data;
 using RecipeApp.Api.Filters;
 using RecipeApp.Api.Services;
+using RecipeApp.Api.Validation;
 using RecipeApp.Domain.Entities;
 using RecipeApp.Domain.Enums;
+using RecipeApp.Shared.Recipes;
 using RecipeApp.Shared.Stock;
 using RecipeApp.Shared.Text;
 using RecipeApp.Shared.Units;
@@ -14,6 +16,9 @@ public static class StockEndpoints
 {
 	private const decimal MaxQuantity = 1_000_000;
 	private const int MaxBatchItems = 100;
+
+	// A request once checked, its amounts converted to the ingredient's base unit
+	private record CheckedStockItem(Ingredient Ingredient, decimal Quantity, decimal? PackageSize, StorageLocation Location);
 
 	/// <summary>
 	/// Maps the stock routes of a household, restricted to its members.
@@ -61,22 +66,12 @@ public static class StockEndpoints
 	/// </summary>
 	private static async Task<IResult> AddItem(int householdId, SaveStockItemRequest request, string? culture, AppDbContext db)
 	{
-		var (errors, ingredient, quantity, packageSize, location) = await ValidateAsync(request, db);
-		if (errors.Count > 0)
+		var (errors, values) = await ValidateAsync(request, db);
+		if (values is null)
 			return Results.ValidationProblem(errors);
 
-		var item = new StockItem
-		{
-			HouseholdId = householdId,
-			IngredientId = ingredient!.Id,
-			Ingredient = ingredient,
-			Quantity = quantity,
-			PackageSize = packageSize,
-			ExpiryDate = request.ExpiryDate,
-			Location = location,
-			Variant = VariantExtractor.Clean(request.Variant),
-			DisplayUnit = request.Unit.ToString()
-		};
+		var item = new StockItem { HouseholdId = householdId };
+		Apply(item, request, values);
 		db.StockItems.Add(item);
 		await db.SaveChangesAsync();
 
@@ -92,7 +87,7 @@ public static class StockEndpoints
 	{
 		var requests = request.Items ?? [];
 		if (requests.Count == 0 || requests.Count > MaxBatchItems)
-			return Results.ValidationProblem(new Dictionary<string, string[]> { ["Items"] = [$"Send 1 to {MaxBatchItems} items."] });
+			return RequestChecks.Invalid("Items", $"Send 1 to {MaxBatchItems} items.");
 
 		var ids = requests.Select(r => r.IngredientId).Distinct().ToList();
 		var ingredients = await db.Ingredients
@@ -104,25 +99,16 @@ public static class StockEndpoints
 		var items = new List<StockItem>();
 		for (var index = 0; index < requests.Count; index++)
 		{
-			var item = requests[index];
-			var (itemErrors, ingredient, quantity, packageSize, location) = Validate(item, ingredients.GetValueOrDefault(item.IngredientId));
+			var itemRequest = requests[index];
+			var (itemErrors, values) = Validate(itemRequest, ingredients.GetValueOrDefault(itemRequest.IngredientId));
 			foreach (var (field, messages) in itemErrors)
 				errors[$"{index}.{field}"] = messages;
-			if (itemErrors.Count > 0)
+			if (values is null)
 				continue;
 
-			items.Add(new StockItem
-			{
-				HouseholdId = householdId,
-				IngredientId = ingredient!.Id,
-				Ingredient = ingredient,
-				Quantity = quantity,
-				PackageSize = packageSize,
-				ExpiryDate = item.ExpiryDate,
-				Location = location,
-				Variant = VariantExtractor.Clean(item.Variant),
-				DisplayUnit = item.Unit.ToString()
-			});
+			var item = new StockItem { HouseholdId = householdId };
+			Apply(item, itemRequest, values);
+			items.Add(item);
 		}
 		if (errors.Count > 0)
 			return Results.ValidationProblem(errors);
@@ -143,22 +129,15 @@ public static class StockEndpoints
 		if (item is null)
 			return Results.NotFound();
 
-		var (errors, ingredient, quantity, packageSize, location) = await ValidateAsync(request, db);
-		if (errors.Count > 0)
+		var (errors, values) = await ValidateAsync(request, db);
+		if (values is null)
 			return Results.ValidationProblem(errors);
 
 		// A smaller quantity of the same ingredient means some was used
-		if (item.IngredientId == ingredient!.Id && quantity < item.Quantity)
-			consumer.Log(householdId, item.IngredientId, item.Quantity - quantity, item.Variant);
+		if (item.IngredientId == values.Ingredient.Id && values.Quantity < item.Quantity)
+			consumer.Log(householdId, item.IngredientId, item.Quantity - values.Quantity, item.Variant);
 
-		item.IngredientId = ingredient.Id;
-		item.Ingredient = ingredient;
-		item.Quantity = quantity;
-		item.PackageSize = packageSize;
-		item.ExpiryDate = request.ExpiryDate;
-		item.Location = location;
-		item.Variant = VariantExtractor.Clean(request.Variant);
-		item.DisplayUnit = request.Unit.ToString();
+		Apply(item, request, values);
 		await db.SaveChangesAsync();
 
 		return Results.Ok(ToDto(item, IngredientCatalog.NormalizeCulture(culture)));
@@ -196,15 +175,14 @@ public static class StockEndpoints
 		if (recipe is null)
 			return Results.NotFound();
 
-		var people = servings is >= 1 and <= 50 ? servings.Value : recipe.Servings;
+		var people = RecipeLimits.ValidServings(servings) ?? recipe.Servings;
 		return Results.Ok(await consumer.PreviewAsync(householdId, recipe, people, IngredientCatalog.NormalizeCulture(culture)));
 	}
 
 	/// <summary>
 	/// Checks the request and converts the typed quantity (or package size) to the ingredient's base unit.
 	/// </summary>
-	private static async Task<(Dictionary<string, string[]> Errors, Ingredient? Ingredient, decimal Quantity, decimal? PackageSize, StorageLocation Location)> ValidateAsync(
-		SaveStockItemRequest request, AppDbContext db)
+	private static async Task<(Dictionary<string, string[]> Errors, CheckedStockItem? Values)> ValidateAsync(SaveStockItemRequest request, AppDbContext db)
 	{
 		var ingredient = await db.Ingredients
 			.Include(i => i.Translations)
@@ -214,15 +192,15 @@ public static class StockEndpoints
 
 	/// <summary>
 	/// Checks the request against its already loaded ingredient (null when unknown) and converts the amounts.
+	/// Values is null when there are errors.
 	/// </summary>
-	private static (Dictionary<string, string[]> Errors, Ingredient? Ingredient, decimal Quantity, decimal? PackageSize, StorageLocation Location) Validate(
-		SaveStockItemRequest request, Ingredient? ingredient)
+	private static (Dictionary<string, string[]> Errors, CheckedStockItem? Values) Validate(SaveStockItemRequest request, Ingredient? ingredient)
 	{
 		var errors = new Dictionary<string, string[]>();
 		if (ingredient is null)
 			errors["IngredientId"] = ["Unknown ingredient."];
 
-		if (!Enum.TryParse<StorageLocation>(request.Location, out var location) || !Enum.IsDefined(location))
+		if (!RequestChecks.TryParseEnum<StorageLocation>(request.Location, out var location))
 			errors["Location"] = ["Unknown location."];
 
 		decimal quantity = 0;
@@ -247,7 +225,22 @@ public static class StockEndpoints
 			}
 		}
 
-		return (errors, ingredient, quantity, packageSize, location);
+		return (errors, errors.Count == 0 ? new CheckedStockItem(ingredient!, quantity, packageSize, location) : null);
+	}
+
+	/// <summary>
+	/// Copies the checked values, and the request's other fields, into the batch.
+	/// </summary>
+	private static void Apply(StockItem item, SaveStockItemRequest request, CheckedStockItem values)
+	{
+		item.IngredientId = values.Ingredient.Id;
+		item.Ingredient = values.Ingredient;
+		item.Quantity = values.Quantity;
+		item.PackageSize = values.PackageSize;
+		item.ExpiryDate = request.ExpiryDate;
+		item.Location = values.Location;
+		item.Variant = VariantExtractor.Clean(request.Variant);
+		item.DisplayUnit = request.Unit.ToString();
 	}
 
 	/// <summary>

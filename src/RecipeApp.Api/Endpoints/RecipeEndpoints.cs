@@ -1,10 +1,12 @@
+using System.Linq.Expressions;
 using System.Security.Claims;
 using Microsoft.EntityFrameworkCore;
 using RecipeApp.Api.Auth;
 using RecipeApp.Api.Data;
 using RecipeApp.Api.Services;
-using RecipeApp.Domain.Enums;
+using RecipeApp.Api.Validation;
 using RecipeApp.Domain.Entities;
+using RecipeApp.Domain.Enums;
 using RecipeApp.Shared.Recipes;
 using RecipeApp.Shared.Units;
 
@@ -32,25 +34,14 @@ public static class RecipeEndpoints
 	{
 		var userId = user.GetUserId();
 		var query = db.Recipes.AsNoTracking();
-		if (Enum.TryParse<Course>(course, true, out var wanted))
+		if (RequestChecks.TryParseEnum<Course>(course, out var wanted, ignoreCase: true))
 			query = query.Where(r => r.Course == wanted);
 		if (!string.IsNullOrWhiteSpace(search))
 			query = query.Where(r => EF.Functions.ILike(r.Title, $"%{search.Trim()}%"));
 
 		var recipes = await query
 			.OrderBy(r => r.Title)
-			.Select(r => new RecipeSummaryDto(
-				r.Id,
-				r.Title,
-				r.Servings,
-				r.PrepTimeMinutes,
-				r.CookTimeMinutes,
-				(int)r.Difficulty,
-				r.Course.ToString(),
-				r.Ingredients.Count,
-				r.AuthorId == userId,
-				r.Code != null,
-				r.Utensils.Select(u => u.Utensil.ToString()).ToList()))
+			.Select(ToSummary(userId))
 			.ToListAsync();
 		return Results.Ok(recipes);
 	}
@@ -71,7 +62,7 @@ public static class RecipeEndpoints
 	/// </summary>
 	private static async Task<IResult> CreateRecipe(SaveRecipeRequest request, string? culture, ClaimsPrincipal user, AppDbContext db)
 	{
-		var recipe = new Recipe { Title = "", Language = "fr", AuthorId = user.GetUserId() };
+		var recipe = new Recipe { Title = "", Language = IngredientCatalog.DefaultCulture, AuthorId = user.GetUserId() };
 		var errors = await RecipeWriter.ApplyAsync(recipe, request, db);
 		if (errors.Count > 0)
 			return Results.ValidationProblem(errors);
@@ -131,6 +122,26 @@ public static class RecipeEndpoints
 			.Include(r => r.Ingredients).ThenInclude(ri => ri.Ingredient).ThenInclude(i => i.Translations)
 			.AsSplitQuery()
 			.FirstOrDefaultAsync(r => r.Id == recipeId);
+	}
+
+	/// <summary>
+	/// Turns a recipe into its summary, in a database query or, once compiled, on loaded recipes
+	/// (ingredients and utensils included). IsMine compares the author with the given user.
+	/// </summary>
+	public static Expression<Func<Recipe, RecipeSummaryDto>> ToSummary(int userId)
+	{
+		return r => new RecipeSummaryDto(
+			r.Id,
+			r.Title,
+			r.Servings,
+			r.PrepTimeMinutes,
+			r.CookTimeMinutes,
+			(int)r.Difficulty,
+			r.Course.ToString(),
+			r.Ingredients.Count,
+			r.AuthorId == userId,
+			r.Code != null,
+			r.Utensils.Select(u => u.Utensil.ToString()).ToList());
 	}
 
 	/// <summary>

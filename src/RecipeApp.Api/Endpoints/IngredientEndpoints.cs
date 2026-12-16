@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using RecipeApp.Api.Data;
 using RecipeApp.Api.Services;
+using RecipeApp.Api.Validation;
 using RecipeApp.Domain.Entities;
 using RecipeApp.Domain.Enums;
 using RecipeApp.Shared.Ingredients;
@@ -52,7 +53,7 @@ public static class IngredientEndpoints
 	{
 		var names = request.Names ?? [];
 		if (names.Count > StockLineParser.MaxLines || names.Any(n => string.IsNullOrWhiteSpace(n) || n.Length > StockLineParser.MaxNameLength))
-			return Results.ValidationProblem(new Dictionary<string, string[]> { ["Names"] = [$"Up to {StockLineParser.MaxLines} names of 1 to {StockLineParser.MaxNameLength} characters."] });
+			return RequestChecks.Invalid("Names", $"Up to {StockLineParser.MaxLines} names of 1 to {StockLineParser.MaxNameLength} characters.");
 
 		var culture = IngredientCatalog.NormalizeCulture(request.Culture);
 		var matches = new List<IngredientMatchDto>();
@@ -71,9 +72,9 @@ public static class IngredientEndpoints
 		var errors = new Dictionary<string, string[]>();
 		if (name.Length == 0 || name.Length > MaxNameLength)
 			errors["Name"] = [$"The name must be 1 to {MaxNameLength} characters long."];
-		if (!Enum.TryParse<IngredientCategory>(request.Category, out var category) || !Enum.IsDefined(category))
+		if (!RequestChecks.TryParseEnum<IngredientCategory>(request.Category, out var category))
 			errors["Category"] = ["Unknown category."];
-		if (!Enum.TryParse<BaseUnit>(request.BaseUnit, out var baseUnit) || !Enum.IsDefined(baseUnit))
+		if (!RequestChecks.TryParseEnum<BaseUnit>(request.BaseUnit, out var baseUnit))
 			errors["BaseUnit"] = ["Unknown unit."];
 		if (request.ParentId is not null)
 		{

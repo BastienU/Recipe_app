@@ -59,12 +59,12 @@ using (var scope = app.Services.CreateScope())
 	await scope.ServiceProvider.GetRequiredService<RecipeSeeder>().SeedAsync();
 }
 
-if (app.Environment.IsDevelopment())
-	app.MapOpenApi();
-
 // In production, Render handles HTTPS in front of the API and forwards plain HTTP
 if (app.Environment.IsDevelopment())
+{
+	app.MapOpenApi();
 	app.UseHttpsRedirection();
+}
 app.UseCors();
 app.UseAuthentication();
 app.UseAuthorization();

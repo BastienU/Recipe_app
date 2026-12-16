@@ -29,7 +29,7 @@ public record RecipeSeedEntry(
 public class RecipeSeeder(AppDbContext db, ILogger<RecipeSeeder> logger)
 {
 	private const string ResourceName = "RecipeApp.Api.Seed.recipes.json";
-	private const string Language = "fr";
+	private const string Language = IngredientCatalog.DefaultCulture;
 	private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web)
 	{
 		Converters = { new JsonStringEnumConverter() }

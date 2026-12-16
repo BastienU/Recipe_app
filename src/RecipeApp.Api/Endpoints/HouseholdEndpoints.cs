@@ -4,6 +4,7 @@ using RecipeApp.Api.Auth;
 using RecipeApp.Api.Data;
 using RecipeApp.Api.Filters;
 using RecipeApp.Api.Services;
+using RecipeApp.Api.Validation;
 using RecipeApp.Domain.Entities;
 using RecipeApp.Domain.Enums;
 using RecipeApp.Shared.Households;
@@ -52,7 +53,7 @@ public static class HouseholdEndpoints
 	{
 		var name = request.Name?.Trim();
 		if (string.IsNullOrEmpty(name) || name.Length > MaxNameLength)
-			return Results.ValidationProblem(new Dictionary<string, string[]> { ["Name"] = [$"The name must be 1 to {MaxNameLength} characters long."] });
+			return RequestChecks.Invalid("Name", $"The name must be 1 to {MaxNameLength} characters long.");
 
 		var userId = user.GetUserId();
 		var household = new Household { Name = name, InviteCode = await codes.GenerateUniqueAsync() };
@@ -163,8 +164,8 @@ public static class HouseholdEndpoints
 		var wanted = new List<Utensil>();
 		foreach (var name in request.Utensils ?? [])
 		{
-			if (!Enum.TryParse<Utensil>(name, out var utensil) || !Enum.IsDefined(utensil))
-				return Results.ValidationProblem(new Dictionary<string, string[]> { ["Utensils"] = [$"Unknown utensil {name}."] });
+			if (!RequestChecks.TryParseEnum<Utensil>(name, out var utensil))
+				return RequestChecks.Invalid("Utensils", $"Unknown utensil {name}.");
 			wanted.Add(utensil);
 		}
 

@@ -12,14 +12,15 @@ namespace RecipeApp.Api.Services;
 /// </summary>
 public class IngredientCatalog(IServiceScopeFactory scopes)
 {
-	public static readonly string[] Cultures = ["fr", "en"];
+	public const string DefaultCulture = "fr";
+	public static readonly string[] Cultures = [DefaultCulture, "en"];
 	private const double MinScore = 0.6;
 	private const double MatchScore = 0.8;
 	private const double WordPenalty = 0.95;
 	private const int MaxAlternatives = 4;
 
 	private record Entry(IngredientDto Ingredient, string NormalizedText, string? Alias);
-	private record Snapshot(Dictionary<string, List<IngredientDto>> Ingredients, Dictionary<string, List<Entry>> Entries);
+	private record Snapshot(Dictionary<string, List<IngredientDto>> Ingredients, Dictionary<string, IReadOnlyDictionary<int, IngredientDto>> ById, Dictionary<string, List<Entry>> Entries);
 
 	private readonly SemaphoreSlim loadLock = new(1, 1);
 	private volatile Snapshot? snapshot;
@@ -29,7 +30,7 @@ public class IngredientCatalog(IServiceScopeFactory scopes)
 	/// </summary>
 	public static string NormalizeCulture(string? culture)
 	{
-		return culture == "en" ? "en" : "fr";
+		return culture == "en" ? "en" : DefaultCulture;
 	}
 
 	/// <summary>
@@ -39,6 +40,15 @@ public class IngredientCatalog(IServiceScopeFactory scopes)
 	{
 		var data = await GetSnapshotAsync();
 		return data.Ingredients[culture];
+	}
+
+	/// <summary>
+	/// Returns every ingredient named in the given language, by id.
+	/// </summary>
+	public async Task<IReadOnlyDictionary<int, IngredientDto>> GetByIdAsync(string culture)
+	{
+		var data = await GetSnapshotAsync();
+		return data.ById[culture];
 	}
 
 	/// <summary>
@@ -131,6 +141,7 @@ public class IngredientCatalog(IServiceScopeFactory scopes)
 			.ToListAsync();
 
 		var byCulture = new Dictionary<string, List<IngredientDto>>();
+		var byId = new Dictionary<string, IReadOnlyDictionary<int, IngredientDto>>();
 		var entries = new Dictionary<string, List<Entry>>();
 		foreach (var culture in Cultures)
 		{
@@ -148,9 +159,10 @@ public class IngredientCatalog(IServiceScopeFactory scopes)
 					cultureEntries.Add(new Entry(dto, TextNormalizer.Normalize(alias.Alias), alias.Alias));
 			}
 			byCulture[culture] = dtos.OrderBy(d => d.Name, StringComparer.Create(new System.Globalization.CultureInfo(culture), true)).ToList();
+			byId[culture] = dtos.ToDictionary(d => d.Id);
 			entries[culture] = cultureEntries;
 		}
-		return new Snapshot(byCulture, entries);
+		return new Snapshot(byCulture, byId, entries);
 	}
 
 	/// <summary>
