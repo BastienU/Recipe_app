@@ -1967,6 +1967,23 @@
   }
  },
  {
+  "code": "quenelle",
+  "category": "Starch",
+  "unit": "Piece",
+  "unitWeightGrams": 40,
+  "fr": {
+   "name": "Quenelle",
+   "aliases": [
+    "quenelle nature",
+    "quenelle de brochet",
+    "quenelle de volaille"
+   ]
+  },
+  "en": {
+   "name": "Quenelle"
+  }
+ },
+ {
   "code": "puff-pastry",
   "category": "Starch",
   "unit": "Piece",
