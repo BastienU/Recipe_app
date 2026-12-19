@@ -15,6 +15,7 @@ public static class SuggestionEndpoints
 {
 	private const int MaxResults = 30;
 	private const int DefaultMaxMissing = 2;
+	private const int MaxWantedIngredients = 10;
 
 	/// <summary>
 	/// Maps the "what do we eat?" route of a household, restricted to its members.
@@ -27,8 +28,8 @@ public static class SuggestionEndpoints
 	}
 
 	/// <summary>
-	/// Returns the recipes the household can cook with its stock and utensils, best first, optionally of one course.
-	/// The client sends its own date (today), so that "expires soon" follows the user's time zone.
+	/// Returns the recipes the household can cook with its stock and utensils, best first, optionally of one course
+	/// and using all the given ingredients (ingredients repeated in the query). The client sends its own date (today), so that "expires soon" follows the user's time zone.
 	/// </summary>
 	private static async Task<IResult> GetSuggestions(
 		int householdId,
@@ -39,6 +40,7 @@ public static class SuggestionEndpoints
 		string? course,
 		int? servings,
 		int? maxMissing,
+		int[]? ingredients,
 		DateOnly? today,
 		string? culture,
 		ClaimsPrincipal user,
@@ -47,7 +49,7 @@ public static class SuggestionEndpoints
 	{
 		var language = IngredientCatalog.NormalizeCulture(culture);
 		var ingredientDtos = await catalog.GetByIdAsync(language);
-		var ingredients = ingredientDtos.Values.ToDictionary(
+		var ingredientInfos = ingredientDtos.Values.ToDictionary(
 			i => i.Id,
 			i => new IngredientInfo(i.Id, i.ParentId, i.BaseUnit, i.UnitWeightGrams, i.IsPantryStaple, i.WholeOnly));
 
@@ -85,10 +87,11 @@ public static class SuggestionEndpoints
 			maxDifficulty,
 			RecipeLimits.ValidServings(servings),
 			Math.Clamp(maxMissing ?? DefaultMaxMissing, 0, 10),
-			utensils.Count == 0 ? null : utensils);
+			utensils.Count == 0 ? null : utensils,
+			ingredients?.Distinct().Take(MaxWantedIngredients).ToList());
 
 		var date = today ?? DateOnly.FromDateTime(DateTime.UtcNow);
-		var results = SuggestionEngine.Suggest(candidates, stock, ingredients, filters, date).Take(MaxResults);
+		var results = SuggestionEngine.Suggest(candidates, stock, ingredientInfos, filters, date).Take(MaxResults);
 
 		var toSummary = RecipeEndpoints.ToSummary(user.GetUserId()).Compile();
 		var recipesById = recipes.ToDictionary(r => r.Id);

@@ -19,6 +19,7 @@ public record RecipeCandidate(
 	IReadOnlyList<RecipeNeed> Ingredients);
 
 // Null filters are ignored. Utensils null means the household hasn't filled its list: no utensil filter then.
+// WantedIngredients keeps only the recipes using all of them (or a kind of them, or what they are a kind of).
 public record SuggestionFilters(
 	int? MaxPrepMinutes,
 	int? MaxCookMinutes,
@@ -26,7 +27,8 @@ public record SuggestionFilters(
 	int? MaxDifficulty,
 	int? Servings,
 	int MaxMissing,
-	IReadOnlyCollection<string>? Utensils);
+	IReadOnlyCollection<string>? Utensils,
+	IReadOnlyCollection<int>? WantedIngredients = null);
 
 public record SuggestionResult(
 	int RecipeId,
@@ -71,7 +73,7 @@ public static class SuggestionEngine
 
 		var recipeList = recipes.ToList();
 		var results = new List<SuggestionResult>();
-		foreach (var recipe in recipeList.Where(r => PassesFilters(r, filters)))
+		foreach (var recipe in recipeList.Where(r => PassesFilters(r, filters) && UsesWanted(r, filters.WantedIngredients, ingredients)))
 		{
 			var servings = filters.Servings ?? recipe.Servings;
 			var factor = (decimal)servings / recipe.Servings;
@@ -129,6 +131,33 @@ public static class SuggestionEngine
 		if (recipe.PrepTimeMinutes + recipe.CookTimeMinutes > filters.MaxTotalMinutes || recipe.Difficulty > filters.MaxDifficulty)
 			return false;
 		return filters.Utensils is null || recipe.Utensils.All(filters.Utensils.Contains);
+	}
+
+	/// <summary>
+	/// Whether the recipe uses every wanted ingredient. Kinds count both ways: wanting pasta keeps
+	/// a recipe with spaghetti, and wanting spaghetti keeps a recipe asking for pasta.
+	/// </summary>
+	private static bool UsesWanted(RecipeCandidate recipe, IReadOnlyCollection<int>? wanted, IReadOnlyDictionary<int, IngredientInfo> ingredients)
+	{
+		if (wanted is null || wanted.Count == 0)
+			return true;
+		return wanted.All(id => recipe.Ingredients.Any(need => IsSameOrKindOf(need.IngredientId, id, ingredients) || IsSameOrKindOf(id, need.IngredientId, ingredients)));
+	}
+
+	/// <summary>
+	/// Whether an ingredient is the other one, or a kind of it at any depth.
+	/// </summary>
+	private static bool IsSameOrKindOf(int ingredientId, int otherId, IReadOnlyDictionary<int, IngredientInfo> ingredients)
+	{
+		int? current = ingredientId;
+		var steps = 0;
+		while (current is not null && steps++ < 10)
+		{
+			if (current == otherId)
+				return true;
+			current = ingredients.TryGetValue(current.Value, out var info) ? info.ParentId : null;
+		}
+		return false;
 	}
 
 	/// <summary>

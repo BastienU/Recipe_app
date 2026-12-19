@@ -4,7 +4,8 @@ using RecipeApp.Shared.Suggestions;
 namespace RecipeApp.Web.Services;
 
 // Null values are not sent: no limit on that criterion
-public record SuggestionQuery(int? MaxPrepMinutes, int? MaxCookMinutes, int? MaxTotalMinutes, int? MaxDifficulty, int? Servings, int MaxMissing, string? Course = null);
+// Ingredients: ids that every suggested recipe must use
+public record SuggestionQuery(int? MaxPrepMinutes, int? MaxCookMinutes, int? MaxTotalMinutes, int? MaxDifficulty, int? Servings, int MaxMissing, string? Course = null, IReadOnlyCollection<int>? Ingredients = null);
 
 public class SuggestionApi(HttpClient http)
 {
@@ -31,6 +32,8 @@ public class SuggestionApi(HttpClient http)
 			parameters.Add($"course={query.Course}");
 		if (query.Servings is not null)
 			parameters.Add($"servings={query.Servings}");
+		foreach (var id in query.Ingredients ?? [])
+			parameters.Add($"ingredients={id}");
 
 		var url = $"api/households/{householdId}/suggestions?{string.Join('&', parameters)}";
 		return await http.GetFromJsonAsync<List<RecipeSuggestionDto>>(url) ?? [];

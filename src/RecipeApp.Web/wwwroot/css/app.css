@@ -538,3 +538,37 @@ code {
 .stock-sort .form-select {
 	width: auto;
 }
+
+/* Suggestion filters: two per row on a phone, more on wider screens */
+.filters-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+	gap: 0.75rem;
+}
+
+.wanted-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+	margin: 0.25rem 0 0.5rem;
+}
+
+.wanted-chip {
+	border: 1px solid var(--basil);
+	border-radius: 999px;
+	background: #e8f0e6;
+	color: var(--basil);
+	padding: 0.15rem 0.7rem;
+	font-size: 0.95rem;
+}
+
+.wanted-chip:hover,
+.wanted-chip:focus-visible {
+	background: var(--basil);
+	color: #fff;
+}
+
+.time-filters summary {
+	cursor: pointer;
+	color: var(--ink-soft);
+}

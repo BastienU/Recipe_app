@@ -127,4 +127,31 @@ public class SuggestionEngineTests
 
 		Assert.Equal(new[] { 1 }, results.Select(r => r.RecipeId));
 	}
+
+	[Fact]
+	public void Suggest_KeepsOnlyRecipesUsingAllWantedIngredients()
+	{
+		var withBoth = Recipe(1, new RecipeNeed(3, 2, false), new RecipeNeed(5, 100, false));
+		var withEggOnly = Recipe(2, new RecipeNeed(3, 2, false), new RecipeNeed(6, 200, false));
+		var filters = NoFilter with { WantedIngredients = [3, 5] };
+		var stock = new[] { new StockLot(3, 6, null), new StockLot(5, 200, null), new StockLot(6, 300, null) };
+
+		var results = SuggestionEngine.Suggest([withBoth, withEggOnly], stock, Ingredients, filters, Today);
+
+		Assert.Equal(new[] { 1 }, results.Select(r => r.RecipeId));
+	}
+
+	[Fact]
+	public void Suggest_WantedIngredientMatchesKindsBothWays()
+	{
+		var asksPasta = Recipe(1, new RecipeNeed(1, 400, false));
+		var asksSpaghetti = Recipe(2, new RecipeNeed(2, 400, false));
+		var stock = new[] { new StockLot(2, 500, null) };
+
+		var wantSpaghetti = SuggestionEngine.Suggest([asksPasta], stock, Ingredients, NoFilter with { WantedIngredients = [2] }, Today);
+		var wantPasta = SuggestionEngine.Suggest([asksSpaghetti], stock, Ingredients, NoFilter with { WantedIngredients = [1] }, Today);
+
+		Assert.Single(wantSpaghetti);
+		Assert.Single(wantPasta);
+	}
 }
