@@ -1,5 +1,6 @@
 @page "/households/{HouseholdId:int}"
 @attribute [Authorize]
+@using System.Globalization
 @inject HouseholdApi HouseholdApi
 @inject StockApi StockApi
 @inject CurrentHousehold CurrentHousehold
@@ -58,9 +59,18 @@ else
 		</div>
 	</div>
 
+	<div class="stock-sort mb-2">
+		<label class="form-label mb-0 text-muted small" for="stock-sort">Trier par</label>
+		<select id="stock-sort" class="form-select form-select-sm" @bind="sort">
+			<option value="@StockSort.Name">Ordre alphabétique</option>
+			<option value="@StockSort.Expiry">Date de péremption</option>
+			<option value="@StockSort.Added">Date d'ajout (plus récent d'abord)</option>
+		</select>
+	</div>
+
 	@foreach (var (key, label) in StockLabels.Locations)
 	{
-		var items = stock.Where(item => item.Location == key).ToList();
+		var items = Sorted(stock.Where(item => item.Location == key)).ToList();
 		<h2 class="h5 place-heading">@StockLabels.LocationIcon(key) @label <span class="count">@items.Count</span></h2>
 		@if (items.Count == 0)
 		{
@@ -116,6 +126,11 @@ else
 	private string? addError;
 	private int? editingId;
 	private string? editError;
+	private StockSort sort = StockSort.Name;
+
+	private enum StockSort { Name, Expiry, Added }
+
+	private static readonly StringComparer NameComparer = StringComparer.Create(CultureInfo.GetCultureInfo("fr-FR"), ignoreCase: true);
 
 	private static DateOnly Today => DateOnly.FromDateTime(DateTime.Today);
 
@@ -193,6 +208,19 @@ else
 	{
 		await StockApi.DeleteAsync(HouseholdId, itemId);
 		stock!.RemoveAll(item => item.Id == itemId);
+	}
+
+	/// <summary>
+	/// Orders the batches of one place as chosen: by name, by expiry date (no date last) or newest first.
+	/// </summary>
+	private IEnumerable<StockItemDto> Sorted(IEnumerable<StockItemDto> items)
+	{
+		return sort switch
+		{
+			StockSort.Expiry => items.OrderBy(item => item.ExpiryDate is null).ThenBy(item => item.ExpiryDate).ThenBy(item => item.Ingredient.Name, NameComparer),
+			StockSort.Added => items.OrderByDescending(item => item.AddedAt).ThenBy(item => item.Ingredient.Name, NameComparer),
+			_ => items.OrderBy(item => item.Ingredient.Name, NameComparer).ThenBy(item => item.ExpiryDate is null).ThenBy(item => item.ExpiryDate)
+		};
 	}
 
 	/// <summary>

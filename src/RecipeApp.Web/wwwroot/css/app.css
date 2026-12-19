@@ -527,3 +527,14 @@ code {
 	color: var(--ink-soft);
 	overflow-wrap: anywhere;
 }
+
+/* Sort choice above the stock, label and select on one line */
+.stock-sort {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.stock-sort .form-select {
+	width: auto;
+}
