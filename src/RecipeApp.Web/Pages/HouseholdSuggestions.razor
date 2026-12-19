@@ -66,13 +66,24 @@
 					}
 				</div>
 			}
-			<select id="wanted" class="form-select" value="" @onchange="AddWantedAsync" disabled="@(WantedChoices.Count == 0)">
-				<option value="">@(WantedChoices.Count == 0 && wanted.Count == 0 ? "Stock vide" : "Choisir dans le stock…")</option>
-				@foreach (var ingredient in WantedChoices)
+			<input id="wanted" class="form-control" autocomplete="off" placeholder="@(stockIngredients.Count == 0 ? "Stock vide" : "Un ingrédient du stock (ex. : courgette)")"
+				   disabled="@(stockIngredients.Count == 0)" @bind="wantedQuery" @bind:event="oninput" @onkeydown="OnWantedKeyDown" />
+			@if (WantedMatches is { } matches)
+			{
+				if (matches.Count == 0)
 				{
-					<option value="@ingredient.Id">@ingredient.Name</option>
+					<div class="form-text">Aucun ingrédient de ce nom dans le stock.</div>
 				}
-			</select>
+				else
+				{
+					<div class="list-group mt-1">
+						@foreach (var ingredient in matches)
+						{
+							<button type="button" class="list-group-item list-group-item-action" @onclick="() => AddWantedAsync(ingredient)">@ingredient.Name</button>
+						}
+					</div>
+				}
+			}
 		</div>
 
 		<details class="time-filters mt-3" open="@(ActiveTimeFilters > 0)">
@@ -158,6 +169,9 @@ else
 }
 
 @code {
+	private const double MinMatchScore = 0.6;
+	private const int MaxMatches = 8;
+
 	private static readonly (string Value, string Label)[] DurationChoices =
 	[
 		("", "Peu importe"),
@@ -181,13 +195,30 @@ else
 	private string course = "";
 	private List<IngredientDto> wanted = [];
 	private List<IngredientDto> stockIngredients = [];
+	private string wantedQuery = "";
 	private double? scrollToRestore;
 	private IDisposable? leavingHandler;
 
 	private string ScrollKey => $"suggestions/{HouseholdId}";
 
-	// Ingredients of the stock not chosen yet, by name
-	private List<IngredientDto> WantedChoices => stockIngredients.Where(i => wanted.All(w => w.Id != i.Id)).ToList();
+	// Stock ingredients not chosen yet that match the typed text, best first; null while nothing is typed
+	private List<IngredientDto>? WantedMatches
+	{
+		get
+		{
+			var query = TextNormalizer.Normalize(wantedQuery);
+			if (query.Length == 0)
+				return null;
+			return stockIngredients
+				.Where(i => wanted.All(w => w.Id != i.Id))
+				.Select(i => (Ingredient: i, Score: IngredientMatcher.Score(query, TextNormalizer.Normalize(i.Name))))
+				.Where(match => match.Score >= MinMatchScore)
+				.OrderByDescending(match => match.Score)
+				.Take(MaxMatches)
+				.Select(match => match.Ingredient)
+				.ToList();
+		}
+	}
 
 	private int ActiveTimeFilters => new[] { maxTotal, maxPrep, maxCook }.Count(value => value != "");
 
@@ -246,14 +277,21 @@ else
 	}
 
 	/// <summary>
-	/// Adds the ingredient picked in the list to the wanted ones, then searches again.
+	/// Enter picks the best match, like a tap on the first line.
 	/// </summary>
-	private async Task AddWantedAsync(ChangeEventArgs e)
+	private async Task OnWantedKeyDown(KeyboardEventArgs e)
 	{
-		var ingredient = int.TryParse(e.Value?.ToString(), out var id) ? stockIngredients.FirstOrDefault(i => i.Id == id) : null;
-		if (ingredient is null)
-			return;
+		if (e.Key == "Enter" && WantedMatches is [var first, ..])
+			await AddWantedAsync(first);
+	}
+
+	/// <summary>
+	/// Adds the picked ingredient to the wanted ones, clears the field, then searches again.
+	/// </summary>
+	private async Task AddWantedAsync(IngredientDto ingredient)
+	{
 		wanted.Add(ingredient);
+		wantedQuery = "";
 		await SearchAsync();
 	}
 
