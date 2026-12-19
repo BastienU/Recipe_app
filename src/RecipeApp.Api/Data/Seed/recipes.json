@@ -11054,5 +11054,1745 @@
   ],
   "source": "Adaptée de TheMealDB",
   "sourceUrl": "https://www.themealdb.com/meal/52900"
+ },
+ {
+  "code": "quenelle-tomato-gratin",
+  "title": "Gratin de quenelles à la sauce tomate",
+  "description": "Les quenelles gonflent au four dans une sauce tomate généreuse, sous une couche de gruyère.",
+  "servings": 4,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 35,
+  "difficulty": 1,
+  "course": "Main",
+  "utensils": [
+   "Hob",
+   "Oven"
+  ],
+  "ingredients": [
+   {
+    "code": "quenelle",
+    "quantity": 8,
+    "unit": "Piece"
+   },
+   {
+    "code": "tomato-sauce",
+    "quantity": 500,
+    "unit": "Gram"
+   },
+   {
+    "code": "onion",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "garlic-clove",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "herbes-de-provence",
+    "quantity": 1,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "grated-gruyere",
+    "quantity": 80,
+    "unit": "Gram"
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Préchauffez le four à 200 °C.",
+   "Faites fondre l'oignon haché dans l'huile 5 minutes, ajoutez l'ail, le coulis, les herbes et 20 cl d'eau. Laissez frémir 5 minutes et assaisonnez : la sauce doit rester assez liquide, les quenelles vont l'absorber.",
+   "Versez la moitié de la sauce dans un plat, posez les quenelles en les espaçant bien, puis nappez du reste.",
+   "Parsemez de gruyère et enfournez 25 à 30 minutes, jusqu'à ce que les quenelles aient doublé de volume. Servez aussitôt, avant qu'elles ne retombent."
+  ]
+ },
+ {
+  "code": "quenelles-mushroom-sauce",
+  "title": "Quenelles à la crème et aux champignons",
+  "description": "Une sauce blanche aux champignons, à la muscade, pour des quenelles moelleuses gratinées.",
+  "servings": 4,
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 35,
+  "difficulty": 1,
+  "course": "Main",
+  "utensils": [
+   "Hob",
+   "Oven"
+  ],
+  "ingredients": [
+   {
+    "code": "quenelle",
+    "quantity": 8,
+    "unit": "Piece"
+   },
+   {
+    "code": "mushroom",
+    "quantity": 250,
+    "unit": "Gram"
+   },
+   {
+    "code": "shallot",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "butter",
+    "quantity": 40,
+    "unit": "Gram"
+   },
+   {
+    "code": "flour",
+    "quantity": 40,
+    "unit": "Gram"
+   },
+   {
+    "code": "milk",
+    "quantity": 60,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "cream",
+    "quantity": 10,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "nutmeg",
+    "quantity": 1,
+    "unit": "Pinch"
+   },
+   {
+    "code": "grated-gruyere",
+    "quantity": 60,
+    "unit": "Gram"
+   },
+   {
+    "code": "parsley",
+    "quantity": 1,
+    "unit": "Tablespoon",
+    "optional": true
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Préchauffez le four à 200 °C. Faites revenir les échalotes et les champignons émincés dans 10 g de beurre jusqu'à ce que leur eau s'évapore.",
+   "Dans une casserole, faites fondre le reste du beurre, ajoutez la farine, puis versez le lait petit à petit en fouettant jusqu'à ce que la sauce épaississe.",
+   "Ajoutez la crème, la muscade et les champignons. Salez, poivrez.",
+   "Rangez les quenelles dans un plat beurré, nappez de sauce, parsemez de gruyère et enfournez 25 à 30 minutes. Parsemez de persil."
+  ]
+ },
+ {
+  "code": "quenelles-nantua-style",
+  "title": "Quenelles sauce aux crevettes façon Nantua",
+  "description": "Une version simplifiée de la sauce Nantua, avec des crevettes et une pointe de concentré de tomate.",
+  "servings": 4,
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 35,
+  "difficulty": 2,
+  "course": "Main",
+  "utensils": [
+   "Hob",
+   "Oven"
+  ],
+  "ingredients": [
+   {
+    "code": "quenelle",
+    "quantity": 8,
+    "unit": "Piece"
+   },
+   {
+    "code": "shrimp",
+    "quantity": 200,
+    "unit": "Gram"
+   },
+   {
+    "code": "shallot",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "butter",
+    "quantity": 40,
+    "unit": "Gram"
+   },
+   {
+    "code": "flour",
+    "quantity": 30,
+    "unit": "Gram"
+   },
+   {
+    "code": "vegetable-stock-cube",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "tomato-paste",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "white-wine",
+    "quantity": 10,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "cream",
+    "quantity": 20,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "cayenne",
+    "quantity": 1,
+    "unit": "Pinch"
+   },
+   {
+    "code": "salt"
+   }
+  ],
+  "steps": [
+   "Préchauffez le four à 200 °C. Préparez 40 cl de bouillon avec le cube.",
+   "Faites fondre les échalotes hachées dans le beurre, ajoutez la farine et remuez 1 minute.",
+   "Versez le vin blanc puis le bouillon en fouettant, ajoutez le concentré de tomate et laissez épaissir 5 minutes.",
+   "Ajoutez la crème, le piment et les crevettes décortiquées. Goûtez avant de saler, le bouillon l'est déjà.",
+   "Versez la sauce sur les quenelles dans un plat et enfournez 25 à 30 minutes jusqu'à ce qu'elles soient bien gonflées."
+  ]
+ },
+ {
+  "code": "moules-marinieres",
+  "title": "Moules marinières",
+  "description": "Des moules ouvertes au vin blanc avec échalotes et persil, à servir avec des frites ou du pain.",
+  "servings": 4,
+  "prepTimeMinutes": 20,
+  "cookTimeMinutes": 10,
+  "difficulty": 1,
+  "course": "Main",
+  "utensils": [
+   "Hob",
+   "DutchOven"
+  ],
+  "ingredients": [
+   {
+    "code": "mussels",
+    "quantity": 2,
+    "unit": "Kilogram"
+   },
+   {
+    "code": "shallot",
+    "quantity": 3,
+    "unit": "Piece"
+   },
+   {
+    "code": "garlic-clove",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "white-wine",
+    "quantity": 20,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "butter",
+    "quantity": 30,
+    "unit": "Gram"
+   },
+   {
+    "code": "parsley",
+    "quantity": 3,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "thyme",
+    "quantity": 1,
+    "unit": "Pinch"
+   },
+   {
+    "code": "bay-leaf",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Grattez et rincez les moules, retirez les filaments et jetez celles qui restent ouvertes quand on tape dessus.",
+   "Dans une grande cocotte, faites fondre les échalotes et l'ail hachés dans le beurre 2 minutes.",
+   "Versez le vin, ajoutez le thym et le laurier, portez à ébullition, puis ajoutez les moules.",
+   "Couvrez et laissez cuire 5 à 7 minutes à feu vif en secouant la cocotte, jusqu'à ce qu'elles soient toutes ouvertes.",
+   "Poivrez, parsemez de persil et servez avec le jus de cuisson. Jetez les moules restées fermées."
+  ]
+ },
+ {
+  "code": "scallops-leek-fondue",
+  "title": "Noix de Saint-Jacques sur fondue de poireaux",
+  "description": "Des Saint-Jacques juste saisies, posées sur des poireaux fondus à la crème.",
+  "servings": 4,
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 25,
+  "difficulty": 2,
+  "course": "Main",
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "scallop",
+    "quantity": 16,
+    "unit": "Piece"
+   },
+   {
+    "code": "leek",
+    "quantity": 3,
+    "unit": "Piece"
+   },
+   {
+    "code": "butter",
+    "quantity": 40,
+    "unit": "Gram"
+   },
+   {
+    "code": "cream",
+    "quantity": 15,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "lemon",
+    "quantity": 0.5,
+    "unit": "Piece"
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Émincez finement le blanc et le vert tendre des poireaux, lavez-les bien.",
+   "Faites-les fondre 15 minutes à feu doux et à couvert dans 30 g de beurre, puis ajoutez la crème, salez, poivrez et laissez réduire 5 minutes.",
+   "Séchez les noix de Saint-Jacques avec du papier absorbant.",
+   "Faites chauffer l'huile et le reste du beurre dans une poêle très chaude, saisissez les noix 1 minute de chaque côté sans les bouger.",
+   "Servez-les sur la fondue de poireaux, avec un filet de citron et un peu de sel."
+  ]
+ },
+ {
+  "code": "honey-duck-breast",
+  "title": "Magret de canard au miel",
+  "description": "Le magret saisi côté peau jusqu'à ce qu'elle croustille, puis laqué au miel et au vinaigre balsamique.",
+  "servings": 2,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 20,
+  "difficulty": 2,
+  "course": "Main",
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "duck-breast",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "honey",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "balsamic-vinegar",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Sortez le magret du réfrigérateur 30 minutes avant. Quadrillez la peau au couteau sans entailler la chair.",
+   "Posez-le côté peau dans une poêle froide, puis faites chauffer à feu moyen. Laissez cuire 8 à 10 minutes en retirant la graisse au fur et à mesure.",
+   "Retournez-le et poursuivez 4 à 5 minutes pour une cuisson rosée.",
+   "Enveloppez-le dans du papier aluminium et laissez reposer 5 minutes.",
+   "Videz la graisse, versez le miel et le vinaigre dans la poêle et laissez réduire 1 minute. Tranchez le magret, salez, poivrez et nappez de sauce."
+  ]
+ },
+ {
+  "code": "veal-milanese",
+  "title": "Escalopes de veau à la milanaise",
+  "description": "Des escalopes fines panées au parmesan et dorées au beurre, avec un quartier de citron.",
+  "servings": 4,
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 10,
+  "difficulty": 1,
+  "course": "Main",
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "veal-escalope",
+    "quantity": 4,
+    "unit": "Piece"
+   },
+   {
+    "code": "egg",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "flour",
+    "quantity": 50,
+    "unit": "Gram"
+   },
+   {
+    "code": "breadcrumbs",
+    "quantity": 100,
+    "unit": "Gram"
+   },
+   {
+    "code": "parmesan",
+    "quantity": 30,
+    "unit": "Gram"
+   },
+   {
+    "code": "butter",
+    "quantity": 40,
+    "unit": "Gram"
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "lemon",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Aplatissez les escalopes entre deux feuilles de papier cuisson, puis salez et poivrez.",
+   "Préparez trois assiettes : la farine, les œufs battus, et la chapelure mélangée au parmesan râpé.",
+   "Passez chaque escalope dans la farine, puis dans l'œuf, puis dans la chapelure en appuyant bien.",
+   "Faites-les dorer 2 à 3 minutes de chaque côté dans le beurre et l'huile, à feu moyen.",
+   "Égouttez sur du papier absorbant et servez avec des quartiers de citron."
+  ]
+ },
+ {
+  "code": "pork-tenderloin-mustard",
+  "title": "Filet mignon à la moutarde à l'ancienne",
+  "description": "Un filet mignon doré puis mijoté dans une sauce crémeuse à la moutarde en grains.",
+  "servings": 4,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 30,
+  "difficulty": 1,
+  "course": "Main",
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "pork-tenderloin",
+    "quantity": 600,
+    "unit": "Gram"
+   },
+   {
+    "code": "shallot",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "wholegrain-mustard",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "light-cream",
+    "quantity": 200,
+    "unit": "Gram"
+   },
+   {
+    "code": "white-wine",
+    "quantity": 10,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "butter",
+    "quantity": 15,
+    "unit": "Gram"
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Faites dorer le filet mignon sur toutes ses faces dans le beurre et l'huile, environ 8 minutes.",
+   "Ajoutez les échalotes émincées, puis versez le vin blanc et laissez réduire de moitié.",
+   "Couvrez et laissez cuire 15 minutes à feu doux en retournant la viande à mi-cuisson.",
+   "Retirez le filet, ajoutez la crème et la moutarde dans la sauteuse et laissez épaissir 3 minutes. Salez, poivrez.",
+   "Coupez la viande en médaillons et servez nappée de sauce."
+  ]
+ },
+ {
+  "code": "roast-beef",
+  "title": "Rôti de bœuf au four",
+  "description": "Un rôti saisi puis cuit au four, rosé à cœur, avec son jus à l'ail et au thym.",
+  "servings": 6,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 40,
+  "difficulty": 1,
+  "course": "Main",
+  "utensils": [
+   "Oven"
+  ],
+  "ingredients": [
+   {
+    "code": "beef-roast",
+    "quantity": 1,
+    "unit": "Kilogram"
+   },
+   {
+    "code": "garlic-clove",
+    "quantity": 4,
+    "unit": "Piece"
+   },
+   {
+    "code": "thyme",
+    "quantity": 1,
+    "unit": "Pinch"
+   },
+   {
+    "code": "butter",
+    "quantity": 20,
+    "unit": "Gram"
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Sortez le rôti 1 heure avant la cuisson. Préchauffez le four à 240 °C.",
+   "Posez-le dans un plat avec les gousses d'ail entières, le thym, le beurre et l'huile. Enfournez 10 minutes.",
+   "Baissez à 200 °C et comptez encore 15 à 20 minutes par kilo pour une viande saignante, un peu plus pour à point, en l'arrosant de jus.",
+   "Salez, poivrez, couvrez d'aluminium et laissez reposer 10 minutes hors du four.",
+   "Déglacez le plat avec un peu d'eau chaude en grattant les sucs pour le jus, puis tranchez finement."
+  ]
+ },
+ {
+  "code": "sticky-spare-ribs",
+  "title": "Travers de porc caramélisés",
+  "description": "Des travers marinés au miel et à la sauce soja, longuement rôtis jusqu'à ce qu'ils soient laqués.",
+  "servings": 4,
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 90,
+  "difficulty": 1,
+  "course": "Main",
+  "utensils": [
+   "Oven"
+  ],
+  "ingredients": [
+   {
+    "code": "spare-ribs",
+    "quantity": 1.2,
+    "unit": "Kilogram"
+   },
+   {
+    "code": "honey",
+    "quantity": 4,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "soy-sauce",
+    "quantity": 4,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "ketchup",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "garlic-clove",
+    "quantity": 3,
+    "unit": "Piece"
+   },
+   {
+    "code": "paprika",
+    "quantity": 1,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Mélangez le miel, la sauce soja, le ketchup, l'ail écrasé, le paprika et du poivre.",
+   "Badigeonnez les travers de la moitié de la sauce et laissez mariner au moins 1 heure au frais.",
+   "Préchauffez le four à 160 °C. Posez les travers dans un plat, couvrez d'aluminium et enfournez 1 heure.",
+   "Retirez l'aluminium, montez à 200 °C, badigeonnez du reste de sauce et poursuivez 20 à 30 minutes en les retournant, jusqu'à ce qu'ils soient bien laqués."
+  ]
+ },
+ {
+  "code": "tofu-vegetable-stir-fry",
+  "title": "Tofu sauté aux légumes, sauce soja et gingembre",
+  "description": "Des cubes de tofu dorés à la poêle avec poivron, carotte et brocoli.",
+  "servings": 2,
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 15,
+  "difficulty": 1,
+  "course": "Main",
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "tofu",
+    "quantity": 200,
+    "unit": "Gram"
+   },
+   {
+    "code": "bell-pepper",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "carrot",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "broccoli",
+    "quantity": 0.5,
+    "unit": "Piece"
+   },
+   {
+    "code": "garlic-clove",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "ginger",
+    "quantity": 10,
+    "unit": "Gram"
+   },
+   {
+    "code": "soy-sauce",
+    "quantity": 3,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "honey",
+    "quantity": 1,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "cornstarch",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "vegetable-oil",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "sesame-seeds",
+    "quantity": 1,
+    "unit": "Tablespoon",
+    "optional": true
+   }
+  ],
+  "steps": [
+   "Égouttez le tofu, pressez-le entre deux torchons, coupez-le en cubes et roulez-les dans la fécule.",
+   "Faites-les dorer 6 à 8 minutes dans 1 cuillère d'huile en les retournant, puis réservez.",
+   "Faites sauter les légumes émincés, l'ail et le gingembre râpé 5 minutes à feu vif dans le reste d'huile : ils doivent rester croquants.",
+   "Remettez le tofu, ajoutez la sauce soja et le miel, mélangez 1 minute et parsemez de sésame. Servez avec du riz."
+  ]
+ },
+ {
+  "code": "tortellini-spinach-cream",
+  "title": "Tortellini à la crème et aux épinards",
+  "description": "Un plat de pâtes farcies prêt en un quart d'heure, avec des épinards surgelés.",
+  "servings": 2,
+  "prepTimeMinutes": 5,
+  "cookTimeMinutes": 12,
+  "difficulty": 1,
+  "course": "Main",
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "tortellini",
+    "quantity": 300,
+    "unit": "Gram"
+   },
+   {
+    "code": "frozen-spinach",
+    "quantity": 200,
+    "unit": "Gram"
+   },
+   {
+    "code": "light-cream",
+    "quantity": 200,
+    "unit": "Gram"
+   },
+   {
+    "code": "garlic-clove",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "parmesan",
+    "quantity": 30,
+    "unit": "Gram"
+   },
+   {
+    "code": "nutmeg",
+    "quantity": 1,
+    "unit": "Pinch"
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Faites cuire les épinards dans une poêle à couvert jusqu'à ce qu'ils décongèlent, puis laissez évaporer l'eau.",
+   "Ajoutez l'ail haché, la crème et la muscade, et laissez frémir 3 minutes. Salez, poivrez.",
+   "Faites cuire les tortellini selon le paquet, égouttez-les et mélangez-les à la sauce.",
+   "Servez avec le parmesan râpé."
+  ]
+ },
+ {
+  "code": "farfalle-summer-salad",
+  "title": "Salade de farfalle, tomates cerises et mozzarella",
+  "description": "Une salade de pâtes fraîche au pesto, à préparer à l'avance.",
+  "servings": 4,
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 12,
+  "difficulty": 1,
+  "course": "Main",
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "farfalle",
+    "quantity": 300,
+    "unit": "Gram"
+   },
+   {
+    "code": "cherry-tomato",
+    "quantity": 250,
+    "unit": "Gram"
+   },
+   {
+    "code": "mozzarella",
+    "quantity": 250,
+    "unit": "Gram"
+   },
+   {
+    "code": "pesto",
+    "quantity": 3,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "arugula",
+    "quantity": 50,
+    "unit": "Gram"
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "pine-nuts",
+    "quantity": 2,
+    "unit": "Tablespoon",
+    "optional": true
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Faites cuire les farfalle, égouttez-les, passez-les sous l'eau froide et mélangez-les avec l'huile.",
+   "Coupez les tomates cerises en deux et la mozzarella en dés.",
+   "Mélangez les pâtes avec le pesto, les tomates et la mozzarella. Salez, poivrez.",
+   "Ajoutez la roquette et les pignons grillés au moment de servir."
+  ]
+ },
+ {
+  "code": "quinoa-tabbouleh",
+  "title": "Taboulé de quinoa",
+  "description": "Un taboulé plein d'herbes, au citron, avec du quinoa à la place de la semoule.",
+  "servings": 4,
+  "prepTimeMinutes": 20,
+  "cookTimeMinutes": 15,
+  "difficulty": 1,
+  "course": "Starter",
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "quinoa",
+    "quantity": 150,
+    "unit": "Gram"
+   },
+   {
+    "code": "cucumber",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "tomato",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "red-onion",
+    "quantity": 0.5,
+    "unit": "Piece"
+   },
+   {
+    "code": "parsley",
+    "quantity": 4,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "mint",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "lemon",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 4,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Rincez le quinoa, puis faites-le cuire 12 à 15 minutes dans deux fois son volume d'eau salée. Égouttez et laissez refroidir.",
+   "Coupez le concombre et les tomates en petits dés, émincez l'oignon et hachez les herbes.",
+   "Mélangez le tout avec le jus du citron et l'huile. Salez, poivrez.",
+   "Laissez reposer 30 minutes au frais avant de servir."
+  ]
+ },
+ {
+  "code": "bulgur-chickpea-pilaf",
+  "title": "Boulgour aux pois chiches et à la tomate",
+  "description": "Un plat végétarien complet, parfumé au cumin, en une seule casserole.",
+  "servings": 4,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 20,
+  "difficulty": 1,
+  "course": "Main",
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "bulgur",
+    "quantity": 250,
+    "unit": "Gram"
+   },
+   {
+    "code": "chickpeas",
+    "quantity": 400,
+    "unit": "Gram"
+   },
+   {
+    "code": "onion",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "garlic-clove",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "canned-tomatoes",
+    "quantity": 400,
+    "unit": "Gram"
+   },
+   {
+    "code": "cumin",
+    "quantity": 1,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "paprika",
+    "quantity": 1,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "vegetable-stock-cube",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "coriander",
+    "quantity": 1,
+    "unit": "Tablespoon",
+    "optional": true
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Faites revenir l'oignon haché dans l'huile 5 minutes, puis ajoutez l'ail et les épices.",
+   "Ajoutez le boulgour et remuez 1 minute pour bien l'enrober.",
+   "Versez les tomates, les pois chiches égouttés et 40 cl de bouillon préparé avec le cube.",
+   "Couvrez et laissez cuire 12 à 15 minutes à feu doux, jusqu'à ce que le liquide soit absorbé. Laissez gonfler 5 minutes hors du feu et parsemez de coriandre."
+  ]
+ },
+ {
+  "code": "creamy-polenta-mushrooms",
+  "title": "Polenta crémeuse aux champignons",
+  "description": "Une polenta onctueuse au parmesan, garnie de champignons poêlés à l'ail.",
+  "servings": 4,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 20,
+  "difficulty": 1,
+  "course": "Main",
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "polenta",
+    "quantity": 200,
+    "unit": "Gram"
+   },
+   {
+    "code": "milk",
+    "quantity": 50,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "parmesan",
+    "quantity": 50,
+    "unit": "Gram"
+   },
+   {
+    "code": "butter",
+    "quantity": 40,
+    "unit": "Gram"
+   },
+   {
+    "code": "mushroom",
+    "quantity": 400,
+    "unit": "Gram"
+   },
+   {
+    "code": "garlic-clove",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "thyme",
+    "quantity": 1,
+    "unit": "Pinch"
+   },
+   {
+    "code": "parsley",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Portez le lait et 50 cl d'eau salée à ébullition.",
+   "Versez la polenta en pluie en fouettant, puis laissez cuire à feu doux en remuant, selon le temps indiqué sur le paquet.",
+   "Hors du feu, ajoutez 20 g de beurre et le parmesan. La polenta doit rester souple : ajoutez un peu d'eau chaude si elle épaissit trop.",
+   "Faites dorer les champignons émincés dans le reste du beurre avec l'ail et le thym, puis salez, poivrez et ajoutez le persil.",
+   "Servez la polenta garnie des champignons."
+  ]
+ },
+ {
+  "code": "green-beans-bacon",
+  "title": "Haricots verts à l'ail et aux lardons",
+  "description": "Des haricots verts croquants, revenus avec des lardons et de l'ail.",
+  "servings": 4,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 15,
+  "difficulty": 1,
+  "course": "Main",
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "green-beans",
+    "quantity": 600,
+    "unit": "Gram"
+   },
+   {
+    "code": "bacon-lardons",
+    "quantity": 150,
+    "unit": "Gram"
+   },
+   {
+    "code": "garlic-clove",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "butter",
+    "quantity": 15,
+    "unit": "Gram"
+   },
+   {
+    "code": "parsley",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Équeutez les haricots et faites-les cuire 6 à 8 minutes dans l'eau bouillante salée, puis plongez-les dans l'eau froide.",
+   "Faites dorer les lardons sans matière grasse, puis ajoutez le beurre et l'ail haché.",
+   "Ajoutez les haricots égouttés et faites-les sauter 3 minutes.",
+   "Poivrez, parsemez de persil et servez, seuls ou en accompagnement."
+  ]
+ },
+ {
+  "code": "braised-red-cabbage-apples",
+  "title": "Chou rouge braisé aux pommes",
+  "description": "Un accompagnement doux et acidulé, parfait avec un rôti ou des saucisses.",
+  "servings": 6,
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 60,
+  "difficulty": 1,
+  "course": "Main",
+  "utensils": [
+   "Hob",
+   "DutchOven"
+  ],
+  "ingredients": [
+   {
+    "code": "red-cabbage",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "apple",
+    "quantity": 2,
+    "unit": "Piece"
+   },
+   {
+    "code": "onion",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "cider-vinegar",
+    "quantity": 5,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "brown-sugar",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "butter",
+    "quantity": 30,
+    "unit": "Gram"
+   },
+   {
+    "code": "bay-leaf",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "cinnamon",
+    "quantity": 1,
+    "unit": "Pinch"
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Retirez le trognon du chou et émincez-le finement. Coupez les pommes en dés et l'oignon en lamelles.",
+   "Faites fondre l'oignon dans le beurre, puis ajoutez le chou, les pommes, le vinaigre, la cassonade, le laurier et la cannelle.",
+   "Ajoutez 10 cl d'eau, salez, poivrez, couvrez et laissez braiser 50 minutes à 1 heure à feu doux en remuant de temps en temps.",
+   "Le chou doit être fondant et brillant : retirez le couvercle les dernières minutes pour évaporer le jus."
+  ]
+ },
+ {
+  "code": "chard-gratin",
+  "title": "Gratin de blettes",
+  "description": "Les côtes et les feuilles de blettes nappées de béchamel et gratinées au fromage.",
+  "servings": 4,
+  "prepTimeMinutes": 25,
+  "cookTimeMinutes": 30,
+  "difficulty": 1,
+  "course": "Main",
+  "utensils": [
+   "Hob",
+   "Oven"
+  ],
+  "ingredients": [
+   {
+    "code": "chard",
+    "quantity": 1,
+    "unit": "Kilogram"
+   },
+   {
+    "code": "butter",
+    "quantity": 40,
+    "unit": "Gram"
+   },
+   {
+    "code": "flour",
+    "quantity": 40,
+    "unit": "Gram"
+   },
+   {
+    "code": "milk",
+    "quantity": 50,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "nutmeg",
+    "quantity": 1,
+    "unit": "Pinch"
+   },
+   {
+    "code": "grated-gruyere",
+    "quantity": 80,
+    "unit": "Gram"
+   },
+   {
+    "code": "garlic-clove",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Séparez les côtes des feuilles. Coupez les côtes en tronçons et faites-les cuire 10 minutes dans l'eau salée, puis ajoutez les feuilles émincées pour 2 minutes. Égouttez bien.",
+   "Préchauffez le four à 200 °C et frottez un plat avec la gousse d'ail.",
+   "Préparez une béchamel : faites fondre le beurre, ajoutez la farine, puis le lait en fouettant jusqu'à épaississement. Ajoutez la muscade, salez, poivrez.",
+   "Mélangez les blettes avec la béchamel, versez dans le plat, parsemez de gruyère et enfournez 20 minutes jusqu'à ce que le dessus soit doré."
+  ]
+ },
+ {
+  "code": "warm-goat-cheese-salad",
+  "title": "Salade de chèvre chaud",
+  "description": "Des toasts de chèvre fondant au miel sur une salade aux noix.",
+  "servings": 4,
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 8,
+  "difficulty": 1,
+  "course": "Starter",
+  "utensils": [
+   "Oven"
+  ],
+  "ingredients": [
+   {
+    "code": "goat-cheese",
+    "quantity": 200,
+    "unit": "Gram"
+   },
+   {
+    "code": "baguette",
+    "quantity": 0.5,
+    "unit": "Piece"
+   },
+   {
+    "code": "honey",
+    "quantity": 2,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "lamb-lettuce",
+    "quantity": 150,
+    "unit": "Gram"
+   },
+   {
+    "code": "walnuts",
+    "quantity": 40,
+    "unit": "Gram"
+   },
+   {
+    "code": "wine-vinegar",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "mustard",
+    "quantity": 1,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 3,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Préchauffez le four à 200 °C. Coupez la baguette en tranches et posez une rondelle de chèvre sur chacune.",
+   "Arrosez d'un filet de miel et enfournez 6 à 8 minutes, jusqu'à ce que le fromage soit doré.",
+   "Préparez la vinaigrette avec la moutarde, le vinaigre, l'huile, du sel et du poivre.",
+   "Mélangez la salade avec la vinaigrette et les noix, puis posez les toasts chauds dessus."
+  ]
+ },
+ {
+  "code": "baked-camembert",
+  "title": "Camembert rôti au four",
+  "description": "Un camembert entier, piqué d'ail et de thym, à partager en y trempant du pain.",
+  "servings": 4,
+  "prepTimeMinutes": 5,
+  "cookTimeMinutes": 20,
+  "difficulty": 1,
+  "course": "Starter",
+  "utensils": [
+   "Oven"
+  ],
+  "ingredients": [
+   {
+    "code": "camembert",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "garlic-clove",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "thyme",
+    "quantity": 1,
+    "unit": "Pinch"
+   },
+   {
+    "code": "honey",
+    "quantity": 1,
+    "unit": "Tablespoon",
+    "optional": true
+   },
+   {
+    "code": "baguette",
+    "quantity": 1,
+    "unit": "Piece"
+   }
+  ],
+  "steps": [
+   "Préchauffez le four à 180 °C. Retirez l'emballage plastique et remettez le camembert dans sa boîte en bois, ou dans un petit plat.",
+   "Entaillez le dessus en croisillons et glissez-y des lamelles d'ail et le thym.",
+   "Arrosez de miel si vous aimez et enfournez 15 à 20 minutes, jusqu'à ce que le cœur soit coulant.",
+   "Servez aussitôt avec la baguette en morceaux pour tremper."
+  ]
+ },
+ {
+  "code": "celeriac-soup",
+  "title": "Velouté de céleri-rave",
+  "description": "Une soupe d'hiver douce et crémeuse, avec une pomme de terre pour le liant.",
+  "servings": 4,
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 30,
+  "difficulty": 1,
+  "course": "Starter",
+  "utensils": [
+   "Hob",
+   "HandBlender"
+  ],
+  "ingredients": [
+   {
+    "code": "celeriac",
+    "quantity": 0.5,
+    "unit": "Piece"
+   },
+   {
+    "code": "potato",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "onion",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "vegetable-stock-cube",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "cream",
+    "quantity": 10,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "butter",
+    "quantity": 20,
+    "unit": "Gram"
+   },
+   {
+    "code": "nutmeg",
+    "quantity": 1,
+    "unit": "Pinch"
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Épluchez le céleri et la pomme de terre, et coupez-les en cubes. Émincez l'oignon.",
+   "Faites revenir l'oignon dans le beurre 3 minutes, ajoutez les légumes et 1 L de bouillon préparé avec le cube.",
+   "Laissez cuire 25 minutes, jusqu'à ce que le céleri soit très tendre.",
+   "Mixez finement, ajoutez la crème et la muscade, puis rectifiez l'assaisonnement."
+  ]
+ },
+ {
+  "code": "beetroot-salad",
+  "title": "Salade de betteraves à l'échalote",
+  "description": "Une entrée simple et colorée, avec des betteraves cuites et une vinaigrette à l'échalote.",
+  "servings": 4,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 0,
+  "difficulty": 1,
+  "course": "Starter",
+  "utensils": [],
+  "ingredients": [
+   {
+    "code": "beetroot",
+    "quantity": 4,
+    "unit": "Piece"
+   },
+   {
+    "code": "shallot",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "wine-vinegar",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "mustard",
+    "quantity": 1,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "olive-oil",
+    "quantity": 3,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "chives",
+    "quantity": 1,
+    "unit": "Tablespoon",
+    "optional": true
+   },
+   {
+    "code": "salt"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Épluchez les betteraves cuites et coupez-les en dés.",
+   "Hachez finement l'échalote et mélangez-la avec la moutarde, le vinaigre, l'huile, du sel et du poivre.",
+   "Versez la vinaigrette sur les betteraves, mélangez et parsemez de ciboulette. Servez frais."
+  ]
+ },
+ {
+  "code": "mackerel-rillettes",
+  "title": "Rillettes de maquereau",
+  "description": "Une tartinade express à base de maquereau en conserve et de fromage frais, pour l'apéritif.",
+  "servings": 4,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 0,
+  "difficulty": 1,
+  "course": "Starter",
+  "utensils": [],
+  "ingredients": [
+   {
+    "code": "canned-mackerel",
+    "quantity": 250,
+    "unit": "Gram"
+   },
+   {
+    "code": "cream-cheese",
+    "quantity": 100,
+    "unit": "Gram"
+   },
+   {
+    "code": "lemon",
+    "quantity": 0.5,
+    "unit": "Piece"
+   },
+   {
+    "code": "chives",
+    "quantity": 1,
+    "unit": "Tablespoon"
+   },
+   {
+    "code": "mustard",
+    "quantity": 1,
+    "unit": "Teaspoon"
+   },
+   {
+    "code": "pepper"
+   }
+  ],
+  "steps": [
+   "Égouttez le maquereau, retirez la peau et les arêtes visibles.",
+   "Écrasez-le à la fourchette avec le fromage frais, la moutarde et le jus de citron.",
+   "Ajoutez la ciboulette ciselée et poivrez.",
+   "Réservez au frais et servez sur du pain grillé ou des crackers."
+  ]
+ },
+ {
+  "code": "rice-pudding",
+  "title": "Riz au lait à la vanille",
+  "description": "Le dessert de grand-mère, cuit doucement dans le lait vanillé jusqu'à être crémeux.",
+  "servings": 6,
+  "prepTimeMinutes": 5,
+  "cookTimeMinutes": 45,
+  "difficulty": 1,
+  "course": "Dessert",
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "round-rice",
+    "quantity": 120,
+    "unit": "Gram"
+   },
+   {
+    "code": "milk",
+    "quantity": 1,
+    "unit": "Liter"
+   },
+   {
+    "code": "sugar",
+    "quantity": 80,
+    "unit": "Gram"
+   },
+   {
+    "code": "vanilla-pod",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "butter",
+    "quantity": 10,
+    "unit": "Gram",
+    "optional": true
+   }
+  ],
+  "steps": [
+   "Portez le lait à frémissement avec la gousse de vanille fendue et grattée.",
+   "Ajoutez le riz, sans le rincer, et laissez cuire à feu très doux 40 à 45 minutes en remuant souvent pour qu'il n'attache pas.",
+   "Quand le riz est tendre et crémeux, ajoutez le sucre et le beurre, puis retirez la gousse.",
+   "Servez tiède ou froid : il épaissit en refroidissant."
+  ]
+ },
+ {
+  "code": "berry-panna-cotta",
+  "title": "Panna cotta au coulis de fruits rouges",
+  "description": "Une crème italienne vanillée, prise à la gélatine, sous un coulis de fruits rouges.",
+  "servings": 6,
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 10,
+  "difficulty": 1,
+  "course": "Dessert",
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "cream",
+    "quantity": 50,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "milk",
+    "quantity": 10,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "sugar",
+    "quantity": 80,
+    "unit": "Gram"
+   },
+   {
+    "code": "gelatin",
+    "quantity": 3,
+    "unit": "Piece"
+   },
+   {
+    "code": "vanilla-pod",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "frozen-berries",
+    "quantity": 250,
+    "unit": "Gram"
+   }
+  ],
+  "steps": [
+   "Faites ramollir la gélatine 10 minutes dans de l'eau froide.",
+   "Faites chauffer la crème, le lait, 50 g de sucre et la vanille fendue jusqu'à frémissement, puis retirez du feu.",
+   "Ajoutez la gélatine essorée, mélangez jusqu'à ce qu'elle fonde et retirez la gousse.",
+   "Répartissez dans 6 verrines et laissez prendre au moins 4 heures au réfrigérateur.",
+   "Faites cuire les fruits rouges 5 minutes avec le reste du sucre, mixez, filtrez si vous voulez et versez sur les crèmes avant de servir."
+  ]
+ },
+ {
+  "code": "cherry-clafoutis",
+  "title": "Clafoutis aux cerises",
+  "description": "Une variante du clafoutis aux fruits rouges : la version traditionnelle du Limousin, avec les cerises entières et leur noyau.",
+  "servings": 6,
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 40,
+  "difficulty": 1,
+  "course": "Dessert",
+  "utensils": [
+   "Oven"
+  ],
+  "ingredients": [
+   {
+    "code": "cherries",
+    "quantity": 500,
+    "unit": "Gram"
+   },
+   {
+    "code": "egg",
+    "quantity": 3,
+    "unit": "Piece"
+   },
+   {
+    "code": "flour",
+    "quantity": 80,
+    "unit": "Gram"
+   },
+   {
+    "code": "sugar",
+    "quantity": 80,
+    "unit": "Gram"
+   },
+   {
+    "code": "milk",
+    "quantity": 30,
+    "unit": "Centiliter"
+   },
+   {
+    "code": "butter",
+    "quantity": 20,
+    "unit": "Gram"
+   },
+   {
+    "code": "salt",
+    "quantity": 1,
+    "unit": "Pinch"
+   },
+   {
+    "code": "icing-sugar",
+    "quantity": 1,
+    "unit": "Tablespoon",
+    "optional": true
+   }
+  ],
+  "steps": [
+   "Préchauffez le four à 180 °C et beurrez un plat. Lavez et équeutez les cerises : gardez les noyaux, ils parfument le clafoutis.",
+   "Fouettez les œufs avec le sucre et le sel, ajoutez la farine, puis le lait petit à petit pour obtenir une pâte lisse.",
+   "Répartissez les cerises dans le plat et versez la pâte par-dessus.",
+   "Enfournez 35 à 40 minutes, jusqu'à ce que le clafoutis soit doré et pris. Saupoudrez de sucre glace tiède et prévenez pour les noyaux."
+  ]
+ },
+ {
+  "code": "rhubarb-compote",
+  "title": "Compote de rhubarbe",
+  "description": "Une compote acidulée, à manger nature, sur un yaourt ou avec une boule de glace.",
+  "servings": 4,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 15,
+  "difficulty": 1,
+  "course": "Dessert",
+  "utensils": [
+   "Hob"
+  ],
+  "ingredients": [
+   {
+    "code": "rhubarb",
+    "quantity": 600,
+    "unit": "Gram"
+   },
+   {
+    "code": "sugar",
+    "quantity": 100,
+    "unit": "Gram"
+   },
+   {
+    "code": "vanilla-sugar",
+    "quantity": 1,
+    "unit": "Piece",
+    "optional": true
+   }
+  ],
+  "steps": [
+   "Épluchez les tiges de rhubarbe si elles sont filandreuses et coupez-les en tronçons de 2 cm.",
+   "Mettez-les dans une casserole avec le sucre, le sucre vanillé et 3 cuillères à soupe d'eau.",
+   "Laissez cuire 15 minutes à feu doux en remuant de temps en temps, jusqu'à ce que la rhubarbe se défasse.",
+   "Goûtez et ajoutez un peu de sucre si elle est trop acide. Servez tiède ou froide."
+  ]
+ },
+ {
+  "code": "apricot-puff-tart",
+  "title": "Tarte fine aux abricots",
+  "description": "Des abricots en lamelles sur une pâte feuilletée, caramélisés au four.",
+  "servings": 6,
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 30,
+  "difficulty": 1,
+  "course": "Dessert",
+  "utensils": [
+   "Oven"
+  ],
+  "ingredients": [
+   {
+    "code": "puff-pastry",
+    "quantity": 1,
+    "unit": "Piece"
+   },
+   {
+    "code": "apricot",
+    "quantity": 10,
+    "unit": "Piece"
+   },
+   {
+    "code": "sugar",
+    "quantity": 40,
+    "unit": "Gram"
+   },
+   {
+    "code": "butter",
+    "quantity": 20,
+    "unit": "Gram"
+   },
+   {
+    "code": "almond-powder",
+    "quantity": 30,
+    "unit": "Gram",
+    "optional": true
+   }
+  ],
+  "steps": [
+   "Préchauffez le four à 200 °C. Déroulez la pâte sur une plaque et piquez-la à la fourchette.",
+   "Saupoudrez-la de poudre d'amande, qui absorbera le jus des fruits.",
+   "Coupez les abricots en quartiers et rangez-les serrés sur la pâte.",
+   "Saupoudrez de sucre, parsemez de beurre en petits morceaux et enfournez 25 à 30 minutes, jusqu'à ce que la pâte soit dorée."
+  ]
  }
 ]
