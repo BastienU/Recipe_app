@@ -7,7 +7,7 @@
   "variables": {
     "appName": "recipe-app-api",
     "identityName": "recipe-app-github",
-    "contributorRole": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions', 'b24988ac-6180-42a0-ab88-20f7382dd24c')]"
+    "contributorRole": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '358470bc-b998-42bd-ab17-a7e34c199c0f')]"
   },
   "resources": [
     {
