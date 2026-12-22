@@ -6,10 +6,11 @@ WORKDIR /source
 COPY src/RecipeApp.Domain/RecipeApp.Domain.csproj src/RecipeApp.Domain/
 COPY src/RecipeApp.Shared/RecipeApp.Shared.csproj src/RecipeApp.Shared/
 COPY src/RecipeApp.Api/RecipeApp.Api.csproj src/RecipeApp.Api/
-RUN dotnet restore src/RecipeApp.Api/RecipeApp.Api.csproj
+RUN dotnet restore src/RecipeApp.Api/RecipeApp.Api.csproj -r linux-x64 -p:PublishReadyToRun=true
 
 COPY src/ src/
-RUN dotnet publish src/RecipeApp.Api/RecipeApp.Api.csproj -c Release -o /app --no-restore
+# ReadyToRun: compiled ahead of time, so the API starts faster on a slow CPU
+RUN dotnet publish src/RecipeApp.Api/RecipeApp.Api.csproj -c Release -r linux-x64 --self-contained false -p:PublishReadyToRun=true -o /app --no-restore
 
 FROM mcr.microsoft.com/dotnet/aspnet:10.0
 WORKDIR /app
