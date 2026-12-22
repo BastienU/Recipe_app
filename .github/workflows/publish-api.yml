@@ -3,7 +3,7 @@ name: Publish API image
 # Builds the API image and stores it on GitHub's registry, where the host picks it up
 on:
   push:
-    branches: [main, ci/publish-api-image]
+    branches: [main]
     paths:
       - src/RecipeApp.Api/**
       - src/RecipeApp.Domain/**
