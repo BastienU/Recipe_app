@@ -29,7 +29,7 @@ Site qui propose des repas à partir de ce qu'il y a réellement dans le frigo, 
 
 ## Hébergement
 
-- API : Azure Container Apps (quota gratuit, abonnement Azure for Students, une seule instance). Elle se met en veille après 5 minutes sans requête et se réveille en 6 à 7 secondes. L'image est construite par `publish-api.yml` et stockée sur le registre de GitHub ; il faut ensuite créer une nouvelle révision dans Azure pour l'utiliser.
+- API : Azure Container Apps (quota gratuit, abonnement Azure for Students, une seule instance). Elle se met en veille après 5 minutes sans requête et se réveille en 6 à 7 secondes. `publish-api.yml` construit l'image, la stocke sur le registre de GitHub et la déploie à chaque push sur `main`, avec l'identité Azure décrite dans `infra/github-deploy.json`.
 - API de secours : Render (offre gratuite), sur la même base de données. Pour y revenir, mettre son adresse dans la variable GitHub Actions `API_BASE_URL`, puis relancer `deploy-web.yml`.
 - Front : GitHub Pages (workflow `deploy-web.yml`)
 - Base de données : Neon (PostgreSQL, offre gratuite)
