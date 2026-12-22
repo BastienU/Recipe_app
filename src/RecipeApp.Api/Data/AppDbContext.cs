@@ -23,6 +23,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
 	public DbSet<HouseholdUtensil> HouseholdUtensils => Set<HouseholdUtensil>();
 	public DbSet<RecipeUtensil> RecipeUtensils => Set<RecipeUtensil>();
 	public DbSet<DataProtectionKey> DataProtectionKeys => Set<DataProtectionKey>();
+	public DbSet<DatabaseState> DatabaseStates => Set<DatabaseState>();
 
 	/// <summary>
 	/// Applies the Identity mapping, then every IEntityTypeConfiguration of this assembly.

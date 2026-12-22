@@ -47,17 +47,14 @@ builder.Services.AddScoped<InviteCodeGenerator>();
 builder.Services.AddScoped<StockConsumer>();
 builder.Services.AddScoped<IngredientSeeder>();
 builder.Services.AddScoped<RecipeSeeder>();
+builder.Services.AddScoped<DatabaseInitializer>();
 builder.Services.AddSingleton<IngredientCatalog>();
 
 var app = builder.Build();
 
-// At each start: brings the database schema up to date, then syncs the shipped ingredients and recipes
+// First start of a new build: brings the schema and the shipped ingredients and recipes up to date
 using (var scope = app.Services.CreateScope())
-{
-	await scope.ServiceProvider.GetRequiredService<AppDbContext>().Database.MigrateAsync();
-	await scope.ServiceProvider.GetRequiredService<IngredientSeeder>().SeedAsync();
-	await scope.ServiceProvider.GetRequiredService<RecipeSeeder>().SeedAsync();
-}
+	await scope.ServiceProvider.GetRequiredService<DatabaseInitializer>().InitializeAsync();
 
 // In production, Render handles HTTPS in front of the API and forwards plain HTTP
 if (app.Environment.IsDevelopment())
