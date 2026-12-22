@@ -1,0 +1,28 @@
+name: Publish API image
+
+# Builds the API image and stores it on GitHub's registry, where the host picks it up
+on:
+  push:
+    branches: [main, ci/publish-api-image]
+    paths:
+      - src/RecipeApp.Api/**
+      - src/RecipeApp.Domain/**
+      - src/RecipeApp.Shared/**
+      - .github/workflows/publish-api.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      IMAGE: ghcr.io/bastienu/recipe-app-api
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io --username ${{ github.actor }} --password-stdin
+      # The source label links the package to this repository
+      - run: docker build --file src/RecipeApp.Api/Dockerfile --label org.opencontainers.image.source=https://github.com/${{ github.repository }} --tag $IMAGE:latest --tag $IMAGE:${{ github.sha }} .
+      - run: docker push --all-tags $IMAGE
