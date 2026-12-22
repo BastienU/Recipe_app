@@ -243,6 +243,21 @@ namespace RecipeApp.Api.Data.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
+            modelBuilder.Entity("RecipeApp.Api.Data.DatabaseState", b =>
+                {
+                    b.Property<int>("Id")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("BuildFingerprint")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("DatabaseStates");
+                });
+
             modelBuilder.Entity("RecipeApp.Domain.Entities.ConsumptionLog", b =>
                 {
                     b.Property<int>("Id")
