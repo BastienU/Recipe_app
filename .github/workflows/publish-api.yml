@@ -25,4 +25,5 @@ jobs:
       - run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io --username ${{ github.actor }} --password-stdin
       # The source label links the package to this repository
       - run: docker build --file src/RecipeApp.Api/Dockerfile --label org.opencontainers.image.source=https://github.com/${{ github.repository }} --tag $IMAGE:latest --tag $IMAGE:${{ github.sha }} .
-      - run: docker push --all-tags $IMAGE
+      # One tag after the other: sent together, the registry refused the second one
+      - run: docker push $IMAGE:${{ github.sha }} && docker push $IMAGE:latest
